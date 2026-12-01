@@ -4,7 +4,9 @@
 ## START HERE (updated 2026-11-24, session 15 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `11-25 v2 – New Verify laptop mockup` (see the 2026-11-25 entry). Everything through 11-25 v1 (refresh keeps your place) is pushed; Max to confirm that fix in Safari on staging.
+**Pending push:** `11-30 v1 – Even logo spacing` (see 2026-11-30). Everything through 11-25 v2 (new Verify laptop) is pushed. Max to confirm the refresh fix in Safari on staging.
+
+**In progress (2026-11-30):** new homepage from Figma 152:930: carousel (node 152:941, 5 frames: Alex keynote, Alex entry+wall art split, State of Fandom keynote, Coffee Cultures wall, Unite + Ignite billboard; play/pause + progress bar; 4s; slow scale-up), case-study rows with one image each, hover montage and an Open pill cursor, three motion styles (one per row) for Max to pick; softer scroll snap. Later: Max may lay out the logo sheets larger (originals needed to enlarge; the sheets are only 1200px).
 
 **Open, in rough order:**
 0. Max reviews the Alex page on staging (section 1 order: animation, social carousel, wall art, lockups, colors, type, billboard; Verify in the laptop; hiring-sequence frame with no letterbox; check the Screen step, Claude's screenshots missed it).
@@ -19,6 +21,12 @@ Launch comes first. Post-launch ideas are parked in Project doc `claude/post-lau
 
 **How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it doesn't survive between calls), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For later rounds stage only the changed files.
 <!-- END START HERE -->
+
+## 2026-11-30 — Even logo spacing
+
+- **Problem (Max).** On Client Brands, Trademarks & Monograms and Logotypes & Lockups showed bigger gaps between the logo sheets than between logos, side to side and row to row.
+- **Cause and fix.** Each sheet (logos-1..6.jpg, 1200 square) is a 3x3 grid of 400px cells with every logo centered in its cell, so sheets line up evenly only when they touch. The page put its 28px gutter between them. Both blocks now have `gap: 0` in client-brands.yml.
+- **Checked.** At 1440 sheets are 456.7 square and touch exactly (x 498.7 / 955.3; rows 15432 / 15888.7). At 390 they stack and touch (358 each). Desktop screenshot checked: even spacing.
 
 ## 2026-11-25 — New Verify laptop mockup
 

@@ -98,6 +98,7 @@ sections:
   ground: white
   blocks:
   - layout: grid-2
+    gap: 0   # logo sheets butt together: each is a 3x3 grid of 400px cells with the logos centered, so edge to edge the spacing stays even (Max 2026-11-30)
     items:
     - img: logos-1.jpg
       alt: Client logos and marks
@@ -226,6 +227,7 @@ sections:
   ground: white
   blocks:
   - layout: grid-2
+    gap: 0   # logo sheets butt together: each is a 3x3 grid of 400px cells with the logos centered, so edge to edge the spacing stays even (Max 2026-11-30)
     items:
     - img: logos-3.jpg
       alt: Client logos and marks
