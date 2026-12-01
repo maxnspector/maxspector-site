@@ -897,35 +897,7 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .dock-ready .is-docked .foot-icon[aria-label="LinkedIn"]{transition:transform .35s var(--ease) 140ms,color .2s var(--ease);}
 @media(prefers-reduced-motion:reduce){ .dock-ready .foot-icon,.dock-ready .is-docked .foot-icon[aria-label]{transition:color .2s var(--ease);} }
 
-/* ===== FEATURED SLIDESHOW, FILL THE WINDOW (Max 2026-11-23, Figma 148:651) =====
-   Wider screens: the slideshow plus its caption row fill the browser window with the
-   page's side margin (28 at 1440) on all four sides; the art crops to fill whatever shape
-   the window is. A light scroll snap (proximity: only when you stop near it, easy to
-   scroll past) settles the section into that view; the hero's down arrow lands there too.
-   Caption row (Figma): FEATURED WORK + dots at left; at right the italic title, then 28,
-   then the description (16px, the hero's Ex text style) ending on the right margin;
-   all on one baseline, 28 below the image. The Fig. counter isn't in the new design. */
-.home .h-fig{display:none;}
-@media (min-width:861px){
-  html:has(body.home){scroll-snap-type:y proximity;}
-  #featured.h-featured{scroll-snap-align:start;box-sizing:border-box;height:100vh;height:100svh;padding:var(--wide-edge) 0;display:flex;flex-direction:column;}
-  #featured .h-wrap{display:flex;flex-direction:column;flex:1;min-height:0;width:var(--wide);}
-  .home #featured .h-slider{flex:1;min-height:0;}
-  .home #featured .slides{aspect-ratio:auto;height:100%;}
-  .home #featured .h-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-top:28px;}
-  .home #featured .h-foot-left{flex-direction:row;align-items:flex-end;gap:0;}
-  .home #featured .h-foot-left .h-label{flex:none;width:181px;white-space:nowrap;}   /* dots start 181 in, as in Figma */
-  .home #featured .h-foot .dots{height:9px;align-items:flex-start;}   /* 9px box sitting on the text baseline; the taller click areas overflow without making the row taller */
-  .home #featured .h-foot .dots button{margin-top:-7.5px;}   /* dash center 4.5 above the baseline, as in Figma */
-  .home #featured .h-foot-mid{flex-direction:row;align-items:flex-end;justify-content:flex-end;gap:28px;min-width:0;}
-  .home #featured .h-cap-title{text-align:right;white-space:nowrap;}
-  .home #featured .h-cap{white-space:nowrap;}
-}
-.home #featured .h-cap{font-variation-settings:'opsz' 10,'wdth' 103,'wght' 300;font-size:16px;letter-spacing:.16px;}  /* the hero's 16px Ex text (Max 11-23) */
-/* Phones and narrow windows: a square slideshow (Max 2026-11-23); no snap. */
-@media (max-width:860px){
-  .home #featured .slides{aspect-ratio:1/1;}
-}
+/* (11-23 window-filling slideshow and its scroll snap removed 2026-11-30: see HOMEPAGE v4 at the end) */
 
 /* ===== FOOTER CREDIT + NEXT v2 (Max 2026-11-24, Figma 110:592 / 150:885 / 150:918) =====
    Credit "Design by Max · Code by Claude" (roles italic, names roman; Playfair Light 16,
@@ -958,3 +930,95 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .cs-img.cs-device{border:0;background:none;}
 .cs-img.cs-device .device-frame{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:2;}
 .cs-img.is-embed.device-screen{position:absolute;aspect-ratio:auto;border:0;z-index:1;}
+
+
+/* ===== HOMEPAGE v4 (Max 2026-11-30, Figma 152:930) =====
+   Hero: centered in the window minus 32px, so the top of the carousel shows (the page clearly
+   continues). No scroll snap any more (Max: too much resistance at the carousel).
+   Carousel 152:941: full width (1384 at 1440), 1384:778; Featured work + play/pause + progress
+   bar top left (28 in); arrows 14 in from the sides; caption bottom left (31 in, 35 up).
+   Rows: label / 60 title / 20 description in cols 1-3; one image in cols 5-12 (913 at 1440);
+   hover plays a montage (js/home-montage.js) and the cursor becomes the Open pill. */
+.home .h-hero{min-height:calc(100vh - 32px);min-height:calc(100svh - 32px);padding:142px 0 100px;}   /* Figma: centered between the 42 nav band and the carousel, 100 clear above and below */
+.home .h-hero-inner{grid-column:5 / -1;max-width:none;gap:60px;}
+.home .h-hero-inner .t-display{margin:0 0 20px;}            /* 60 + 20 = 80 from the headline to the Ex row */
+.home .h-ex{gap:50px;}
+.home .h-ex .col{width:auto;flex:1 1 0;min-width:0;}
+.home .h-down{margin:0;}                                     /* 60 below the Ex row = the column gap */
+#featured.hc{padding:0 0 110px;}                             /* 110 + the row's 107 = 217 from the carousel to Case Study */
+.home .hc-slider{grid-column:1 / -1;position:relative;}
+.home .hc .slides{aspect-ratio:1384/778;}
+.home .hc .slide{transition:opacity .9s var(--ease);}
+.home .hc .slide.active{z-index:2;}
+.home .hc .slide.leaving{opacity:1;visibility:visible;z-index:1;transition:none;}               /* outgoing slide stays solid under the incoming one, so the page never shows through */
+.home .hc .slide img{transform:scale(1);transition:transform 0s linear 1s;}                      /* reset only once it is hidden */
+.home .hc .slide.active img{transform:scale(1.06);transition:transform 6.5s cubic-bezier(.25,.1,.35,1);}  /* slow push in while showing */
+.home .hc .slides::after{content:"";position:absolute;inset:auto 0 0;height:150px;z-index:2;pointer-events:none;
+  background:linear-gradient(to top,rgba(13,17,10,.38),rgba(13,17,10,0));}                      /* keeps the caption readable on light frames */
+.home .hc-top{position:absolute;left:28px;top:28px;z-index:4;display:flex;align-items:center;gap:18px;}
+.home .hc-top .h-label{color:var(--paper);white-space:nowrap;}
+.home .hc-play{display:block;width:18px;height:18px;padding:0;border:0;background:none;color:#F7F7F1;cursor:pointer;position:relative;transition:color .2s var(--ease);}
+.home .hc-play::before{content:"";position:absolute;inset:-13px;}                              /* 44px tap area */
+.home .hc-play svg{display:block;}
+.home .hc-play .i-play{display:none;}
+.home .paused .hc-play .i-play{display:block;}
+.home .paused .hc-play .i-pause{display:none;}
+.home .hc-play:hover{color:var(--coral);}
+.home .hc-play:focus-visible{outline:1px solid var(--coral);outline-offset:4px;border-radius:50%;}
+.home .hc-bar{position:relative;display:block;width:50px;height:2px;margin-left:-12px;background:rgba(255,255,255,.33);}  /* 6 after the button, as in Figma */
+.home .hc-bar span{position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left center;}
+.home .hc-bar span.run{animation:dotfill 4s linear forwards;}
+.home .hc-bar span.hold{animation-play-state:paused;}
+.home .paused .hc-bar span{transform:scaleX(0);}
+.home .hc-cap{position:absolute;left:31px;bottom:35px;z-index:4;margin:0;display:flex;align-items:flex-end;gap:18px;color:#F7F7F1;white-space:nowrap;pointer-events:none;}
+.home .hc-cap i{font-family:var(--serif);font-style:italic;font-variation-settings:'opsz' 10,'wdth' 103,'wght' 550;font-size:16px;line-height:18px;letter-spacing:.5px;text-box-trim:trim-both;text-box-edge:cap alphabetic;}
+.home .hc-cap span{font-family:var(--serif);font-variation-settings:'opsz' 35,'wdth' 103,'wght' 300;font-size:30px;line-height:1.25;letter-spacing:-.45px;text-box-trim:trim-both;text-box-edge:cap alphabetic;}
+.home .hc .slider-arrow{top:50%;width:44px;height:44px;transform:translateY(-50%);}
+.home .hc .slider-arrow svg{width:16.12px;height:29.41px;}
+.home .hc .slider-arrow.prev{left:0;}                     /* arrow drawn 14 in from the edge, as in Figma */
+.home .hc .slider-arrow.next{right:0;}
+/* rows */
+.home .hr{padding:107px 0;}                                /* 214 between rows (Figma 213.5 to 217) */
+.home .hm{grid-column:5 / -1;position:relative;display:block;overflow:hidden;aspect-ratio:var(--ar);background:var(--bg-soft);color:inherit;}
+.home .hm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.home .hm-cover{transition:transform 1.4s var(--ease);}
+.home .hm-hover .hm-cover{transform:scale(1.03);}
+.home .hm-frame{opacity:0;}
+.home .hm-leaving .hm-frame{opacity:0!important;transition:opacity .35s var(--ease)!important;}
+/* A: drift (Alex) - soft crossfade, each image slides slowly sideways */
+.home .hm-drift .hm-frame{transition:opacity .6s var(--ease);}
+.home .hm-drift .hm-frame.on{opacity:1;animation:hmDrift 1.9s linear forwards;}
+@keyframes hmDrift{from{transform:scale(1.08) translateX(-2.2%);}to{transform:scale(1.08) translateX(2.2%);}}
+/* B: cut (Fandom) - quick hard cuts, each image settles in from a little larger */
+.home .hm-cut .hm-frame.on{opacity:1;animation:hmPop .5s cubic-bezier(.2,.7,.2,1) forwards;}
+@keyframes hmPop{from{transform:scale(1.08);}to{transform:scale(1);}}
+/* C: wipe (Client Brands) - each image wipes up over the last while it settles */
+.home .hm-wipe .hm-frame{opacity:1;clip-path:inset(100% 0 0 0);}
+.home .hm-wipe .hm-frame.on{animation:hmWipe .85s cubic-bezier(.65,0,.35,1) forwards;}
+@keyframes hmWipe{from{clip-path:inset(100% 0 0 0);transform:scale(1.12);}to{clip-path:inset(0 0 0 0);transform:scale(1);}}
+/* Open pill: follows the pointer and replaces the cursor (Figma 152:1285) */
+.home .hm-live{cursor:none;}
+.home .hm-cursor{position:absolute;left:0;top:0;z-index:100000;pointer-events:none;display:flex;align-items:center;gap:6px;padding:8px 10px;
+  background:rgba(10,25,0,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);color:var(--paper);
+  opacity:0;scale:.85;transition:opacity .2s var(--ease),scale .2s var(--ease);}
+.home .hm-cursor > span{font-family:var(--serif);font-style:italic;font-variation-settings:'opsz' 10,'wdth' 103,'wght' 300;font-size:15px;line-height:18px;letter-spacing:.5px;
+  text-box-trim:trim-both;text-box-edge:cap alphabetic;}
+.home .hm-arr{display:block;width:9.24px;height:9.47px;margin:1.4px;transform:rotate(-135deg);}
+.home .hm-hover .hm-cursor{opacity:1;scale:1;}
+.home .hr:has(.hm:hover) .h-title{color:var(--coral);}
+@media (max-width:860px){
+  .home .h-hero-inner{grid-column:1;}
+  .home .h-hero{padding:140px 0 64px;}
+  .home .h-ex{gap:32px;}
+  .home .h-ex .col{flex:1 1 100%;}
+  .home .hc-slider,.home .hm{grid-column:1;}
+  .home .hr{padding:64px 0;}
+  #featured.hc{padding-bottom:40px;}
+  .home .hc-top{left:16px;top:16px;}
+  .home .hc-cap{left:16px;bottom:18px;gap:12px;}
+  .home .hc-cap span{font-size:22px;}
+  .home .hc .slides::after{height:110px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .home .hc .slide.active img,.home .hm-hover .hm-cover{transform:none;}
+}

@@ -35,89 +35,90 @@
   </nav>
 </div>
 
-<!-- HERO (Figma 115:3107, Max 2026-11-10): centered in the window, arrow under the Ex row -->
+<!-- HERO (Figma 152:930, Max 2026-11-30): centered in the window minus 32, so the top of the carousel shows below it -->
 <section class="hero h-hero" id="top">
   <div class="h-wrap">
     <div class="h-hero-inner">
       <p class="h-label">Max Spector</p>
-      <h1 class="t-display">Intention with taste,<br>for the benefit of<br>people <span class="amp">&amp;</span> products.</h1>
+      <h1 class="t-display">Design with purpose <span class="amp">&amp;</span> play, for the benefit of people <span class="amp">&amp;</span> products.</h1>
       <div class="h-ex">
-        <div class="col reveal"><p class="h-k">Ex. A</p><h3 class="h-label">Lead Designer</h3><p class="h-ex-body">Unlocking originality through curiosity, partnership, and play.</p></div>
-        <div class="col reveal"><p class="h-k">Ex. B</p><h3 class="h-label">Design Leader</h3><p class="h-ex-body">Leading with clarity and trust, shaping culture, having fun.</p></div>
-        <div class="col reveal"><p class="h-k">Ex. C</p><h3 class="h-label">Agentic Process</h3><p class="h-ex-body">Directing AI models to accelerate and expand what’s possible.</p></div>
-        <div class="col reveal"><p class="h-k">Ex. D</p><h3 class="h-label">Impact-Focused</h3><p class="h-ex-body">Turning ideas into outcomes in awareness, growth, and revenue.</p></div>
+        <div class="col reveal"><p class="h-k">Ex. A</p><h3 class="h-label">Lead Designer</h3><p class="h-ex-body">Using concept, invention, and idiosyncrasy as tools of the craft. Combining hands-on experience with machine intelligence.</p></div>
+        <div class="col reveal"><p class="h-k">Ex. B</p><h3 class="h-label">Design Leader</h3><p class="h-ex-body">Directing AI agents and human teams to their best work. Assessing what works, articulating why, and creating consensus.</p></div>
+        <div class="col reveal"><p class="h-k">Ex. C</p><h3 class="h-label">Agentic Builder</h3><p class="h-ex-body">Developing systems with subject matter expertise: tools that act and react in live environments, operating organization-wide.</p></div>
       </div>
       <a class="h-down" href="#featured" aria-label="Scroll to featured work"><svg viewBox="0 0 13.7886 29.061" width="13.79" height="29.06" aria-hidden="true"><path d="M0.5303 21.6363L6.8943 28.0003L13.2583 21.6363" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6.1443" width="1.5" height="28" fill="currentColor"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- FEATURED WORK -->
-<section id="featured" class="h-featured">
-  <div class="h-wrap" data-rise="180"><!-- rise moved off the section (Max 11-23): the snap measures the section, so it must never be drawn out of place -->
-    <div class="slider h-slider" id="slider">
+<!-- FEATURED WORK: carousel (Figma 152:941, Max 2026-11-30). Order balances projects and color;
+     data-kind = italic word in the caption, data-title = the project name. -->
+<section id="featured" class="hc">
+  <div class="h-wrap">
+    <div class="slider hc-slider" id="slider">
       <div class="slides" id="slides">
-        <!-- SLIDES: href = page or section (e.g. /fandom-brand.html#state-of-fandom); data-title = italic
-             line under the slideshow; data-caption = the description below it. -->
-        <a class="slide active" href="/alex.html#brand-identity" data-title="Alex AI" data-caption="Brand identity, from the Alex AI case study"><img src="/assets/home/slides/alex-billboard.jpg" alt="Alex billboard in a subway station: Interview everyone, hire the best"></a>
-        <a class="slide" href="/client-brands.html#coffee-cultures" data-title="Coffee Cultures" data-caption="Brand system, from the Client Brands collection"><img src="/assets/home/slides/cb-coffee-cultures.jpg" alt="Coffee Cultures marks, badges and patterns" loading="lazy"></a>
-        <a class="slide" href="/fandom-brand.html#state-of-fandom" data-title="State of Fandom" data-caption="Keynote presentation, from the Fandom case study"><img src="/assets/home/slides/fandom-sof-keynote.jpg" alt="State of Fandom What&rsquo;s Next slide on a keynote stage" loading="lazy"></a>
-        <a class="slide" href="/client-brands.html#verve-coffee-roasters" data-title="Verve Coffee Roasters" data-caption="Storefront identity, from the Client Brands collection"><video muted loop playsinline preload="none" poster="/assets/client-brands/v2/verve-reel-poster.jpg" aria-label="Verve brand reel"><source src="/assets/client-brands/v2/verve-reel.mp4" type="video/mp4"></video></a>
-        <a class="slide" href="/alex.html#extended-design-system" data-title="Alex Verify" data-caption="Product imagery, from the Alex AI case study"><img src="/assets/home/slides/alex-verify.jpg" alt="Alex identity verification card beside a candidate on her phone" loading="lazy"></a>
-        <a class="slide" href="/client-brands.html#the-brownie-and-madam-optical-co" data-title="The Brownie &amp; Madam Optical Co." data-caption="Packaging, from the Client Brands collection"><img src="/assets/home/slides/cb-brownie-madam.jpg" alt="Brownie &amp; Madam glasses in their branded case" loading="lazy"></a>
-        <a class="slide" href="/fandom-brand.html#gamespot" data-title="GameSpot" data-caption="Review motion graphics, from the Fandom case study"><video muted loop playsinline preload="none" poster="/assets/fandom-brand/gs-review-anim-poster.jpg" aria-label="GameSpot review score animation"><source src="/assets/fandom-brand/gs-review-anim.mp4" type="video/mp4"></video></a>
-        <a class="slide" href="/client-brands.html#unite-ignite" data-title="Unite + Ignite" data-caption="Capital campaign brochure, from the Client Brands collection"><img src="/assets/home/slides/cb-unite-ignite.jpg" alt="Brochure spread: Let us merge our lights in unity" loading="lazy"></a>
+        <a class="slide active" href="/alex.html" data-kind="Keynote" data-title="Alex AI"><img src="/assets/home/carousel/alex-keynote.jpg" alt="Alex keynote on a conference stage: a candidate smiling at her phone beside the Alex logo"></a>
+        <a class="slide" href="/client-brands.html#coffee-cultures" data-kind="Brand system" data-title="Coffee Cultures"><img src="/assets/home/carousel/cb-coffee-cultures.jpg" alt="Coffee Cultures posters and patterns pasted on a concrete wall" loading="lazy"></a>
+        <a class="slide" href="/fandom-brand.html#state-of-fandom" data-kind="Keynote" data-title="State of Fandom"><img src="/assets/home/carousel/fandom-sof-keynote.jpg" alt="State of Fandom What&rsquo;s Next slide on a keynote stage" loading="lazy"></a>
+        <a class="slide" href="/alex.html#extended-design-system" data-kind="Identity" data-title="Alex AI"><img src="/assets/home/carousel/alex-entry-wall.jpg" alt="Alex entry signage in a lobby, beside Alex brand art panels on a wood wall" loading="lazy"></a>
+        <a class="slide" href="/client-brands.html#unite-ignite" data-kind="Campaign" data-title="Unite + Ignite"><img src="/assets/home/carousel/cb-unite-ignite.jpg" alt="Unite + Ignite campaign art on an LED billboard: Let us merge our lights in unity" loading="lazy"></a>
       </div>
-      <button class="slider-arrow prev" id="prev" aria-label="Previous"><svg viewBox="0 0 15 29" width="15" height="29" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 1L1 14.5 14 28"/></svg></button>
-      <button class="slider-arrow next" id="next" aria-label="Next"><svg viewBox="0 0 15 29" width="15" height="29" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l13 13.5L1 28"/></svg></button>
-    </div>
-    <div class="h-foot">
-      <div class="h-foot-left"><p class="h-label">Featured Work</p><div class="dots" id="dots"></div></div>
-      <div class="h-foot-mid"><p class="h-cap-title" id="slideTitle"></p><p class="h-cap" id="slideCaption" aria-live="polite"></p></div>
-      <p class="h-fig" id="slideFig"></p>
+      <div class="hc-top">
+        <p class="h-label">Featured work</p>
+        <button class="hc-play" id="hcPlay" aria-label="Pause slideshow" aria-pressed="false">
+          <svg class="i-play" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M9 0C4.03714 0 0 4.03714 0 9C0 13.9629 4.03714 18 9 18C13.9629 18 18 13.9629 18 9C18 4.03714 13.9629 0 9 0ZM9 16.7143C4.74557 16.7143 1.28571 13.2544 1.28571 9C1.28571 4.74557 4.74557 1.28571 9 1.28571C13.2544 1.28571 16.7143 4.74557 16.7143 9C16.7143 13.2544 13.2544 16.7143 9 16.7143Z" fill="currentColor"/><path d="M12.4869 9C12.4867 9.09662 12.4612 9.1915 12.4129 9.27519C12.3646 9.35889 12.2953 9.42847 12.2117 9.477L7.668 12.1024C7.54242 12.1748 7.40003 12.2128 7.2551 12.2128C7.11016 12.2128 6.96779 12.1747 6.84224 12.1022C6.7167 12.0298 6.61239 11.9257 6.53979 11.8003C6.46718 11.6748 6.42883 11.5325 6.42857 11.3876V6.61371C6.42857 5.97729 7.11771 5.58 7.668 5.89886L12.2117 8.52429C12.2951 8.57271 12.3643 8.64209 12.4126 8.72553C12.4608 8.80898 12.4865 8.9036 12.4869 9Z" fill="currentColor"/></svg>
+          <svg class="i-pause" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M9 0C4.03714 0 0 4.03714 0 9C0 13.9629 4.03714 18 9 18C13.9629 18 18 13.9629 18 9C18 4.03714 13.9629 0 9 0ZM9 16.7143C4.74557 16.7143 1.28571 13.2544 1.28571 9C1.28571 4.74557 4.74557 1.28571 9 1.28571C13.2544 1.28571 16.7143 4.74557 16.7143 9C16.7143 13.2544 13.2544 16.7143 9 16.7143Z" fill="currentColor"/><rect x="6.3" y="5.6" width="1.6" height="6.8" rx=".5" fill="currentColor"/><rect x="10.1" y="5.6" width="1.6" height="6.8" rx=".5" fill="currentColor"/></svg>
+        </button>
+        <span class="hc-bar" aria-hidden="true"><span id="hcFill"></span></span>
+      </div>
+      <p class="hc-cap" aria-live="polite"><i id="hcKind"></i><span id="hcTitle"></span></p>
+      <button class="slider-arrow prev" id="prev" aria-label="Previous"><svg viewBox="0 0 16.1213 29.4142" width="16.12" height="29.41" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.4142 0.707107L1.41421 14.7071L15.4142 28.7071"/></svg></button>
+      <button class="slider-arrow next" id="next" aria-label="Next"><svg viewBox="0 0 16.1213 29.4142" width="16.12" height="29.41" fill="none" stroke="currentColor" stroke-width="2"><path d="M0.707107 0.707107L14.7071 14.7071L0.707107 28.7071"/></svg></button>
     </div>
   </div>
 </section>
 
-<!-- PROJECT ROWS: only the title and the image group are links (Max 11-09); hovering either turns the title coral -->
-<div class="h-row reveal" id="alex-ai">
+<!-- PROJECT ROWS (Figma 152:930, Max 2026-11-30): one image each; hovering plays a montage and the
+     cursor becomes the Open pill. Each row has a different motion style for Max to pick from:
+     Alex = drift, Fandom = cut, Client Brands = wipe. Montage images are stand-ins until Max picks them. -->
+<div class="h-row hr reveal" id="alex-ai">
   <div class="h-wrap">
     <div class="h-meta">
       <p class="h-label">Case Study</p>
       <h3 class="h-title"><a href="/alex.html">Alex AI</a></h3>
       <p class="h-desc">Alex is an end to end AI recruiter that lives in the ATS, interviews every applicant, and takes over the busywork so hiring teams can focus on getting people job offers.</p>
     </div>
-    <a class="h-media h-alex row-in stagger" href="/alex.html" tabindex="-1" aria-label="Alex AI">
-      <div class="h-img big"><img src="/assets/home/alex-big.jpg" alt="Alex logo mark over a blurred office, behind vertical lines" loading="lazy"></div>
-      <div class="h-col"><div class="h-img"><img src="/assets/home/alex-top.jpg" alt="Alex reaching candidates by SMS, video, WhatsApp, email and phone" loading="lazy"></div><div class="h-img"><img src="/assets/home/alex-bottom.jpg" alt="Candidate on her phone with an Alex interview message" loading="lazy"></div></div>
+    <a class="hm hm-drift" href="/alex.html" tabindex="-1" aria-label="Alex AI" style="--ar:913/547" data-montage="/assets/home/montage/alex-1.jpg,/assets/home/montage/alex-2.jpg,/assets/home/montage/alex-3.jpg">
+      <img class="hm-cover" src="/assets/home/montage/alex-0.jpg" alt="Alex logo over a blurred office" loading="lazy">
+      <span class="hm-cursor" aria-hidden="true"><span>Open</span><svg class="hm-arr" viewBox="0 0 9.23835 9.46877" width="9.24" height="9.47" aria-hidden="true"><path d="M0.355321 4.49427L4.61918 8.75813L8.88303 4.49427" fill="none" stroke="currentColor" stroke-width="1.005"/><rect x="4.12086" width="1.005" height="8.75425" fill="currentColor"/></svg></span>
     </a>
   </div>
 </div>
 
-<div class="h-row reveal" id="fandom">
+<div class="h-row hr reveal" id="fandom">
   <div class="h-wrap">
     <div class="h-meta">
       <p class="h-label">Case Study</p>
       <h3 class="h-title"><a href="/fandom-brand.html">Fandom</a></h3>
       <p class="h-desc">The in-house creation and launch of a vibrant brand identity; brought to life across social channels, marketing initiatives, and the core product platform.</p>
     </div>
-    <a class="h-media h-even row-in stagger" href="/fandom-brand.html" tabindex="-1" aria-label="Fandom">
-      <div class="h-img big"><img src="/assets/home/fandom-big.jpg" alt="Fandom logo with the For the Love of Fans tagline" loading="lazy"></div>
-      <div class="h-col"><div class="h-img"><img src="/assets/home/fandom-top.jpg" alt="Fandom brand campaign art" loading="lazy"></div><div class="h-img"><img src="/assets/home/fandom-bottom.jpg" alt="Fandom SDCC welcome wall" loading="lazy"></div></div>
+    <a class="hm hm-cut" href="/fandom-brand.html" tabindex="-1" aria-label="Fandom" style="--ar:913/560" data-montage="/assets/home/montage/fandom-1.jpg,/assets/home/montage/fandom-2.jpg,/assets/home/montage/fandom-3.jpg,/assets/home/montage/fandom-4.jpg,/assets/home/montage/fandom-5.jpg">
+      <img class="hm-cover" src="/assets/home/montage/fandom-0.jpg" alt="Fandom logo with the For the Love of Fans tagline" loading="lazy">
+      <span class="hm-cursor" aria-hidden="true"><span>Open</span><svg class="hm-arr" viewBox="0 0 9.23835 9.46877" width="9.24" height="9.47" aria-hidden="true"><path d="M0.355321 4.49427L4.61918 8.75813L8.88303 4.49427" fill="none" stroke="currentColor" stroke-width="1.005"/><rect x="4.12086" width="1.005" height="8.75425" fill="currentColor"/></svg></span>
     </a>
   </div>
 </div>
 
-<div class="h-row h-cb reveal" id="client-brands">
+<div class="h-row hr reveal" id="client-brands">
   <div class="h-wrap">
     <div class="h-meta">
       <p class="h-label">Collection</p>
       <h3 class="h-title"><a href="/client-brands.html">Client Brands</a></h3>
       <p class="h-desc">Agency-side and independent work, building brand stories and sparking curiosity across tech, retail, entertainment, and culture.</p>
     </div>
-    <a class="h-media h-even row-in stagger" href="/client-brands.html" tabindex="-1" aria-label="Client Brands">
-      <div class="h-img big"><img src="/assets/home/cb-big.jpg" alt="Coffee Cultures carved wooden sign hanging outside the cafe" loading="lazy"></div>
-      <div class="h-col"><div class="h-img"><img src="/assets/home/cb-top.jpg" alt="Craftsman and Wolves wolf crest on gold" loading="lazy"></div><div class="h-img"><img src="/assets/home/cb-bottom.jpg" alt="Brownie &amp; Madam Optical Co. kraft eyeglass box" loading="lazy"></div></div>
+    <a class="hm hm-wipe" href="/client-brands.html" tabindex="-1" aria-label="Client Brands" style="--ar:913/547" data-montage="/assets/home/montage/cb-1.jpg,/assets/home/montage/cb-2.jpg,/assets/home/montage/cb-3.jpg,/assets/home/montage/cb-4.jpg">
+      <img class="hm-cover" src="/assets/home/montage/cb-0.jpg" alt="Craftsman and Wolves wordmark over the Rebel Within muffin" loading="lazy">
+      <span class="hm-cursor" aria-hidden="true"><span>Open</span><svg class="hm-arr" viewBox="0 0 9.23835 9.46877" width="9.24" height="9.47" aria-hidden="true"><path d="M0.355321 4.49427L4.61918 8.75813L8.88303 4.49427" fill="none" stroke="currentColor" stroke-width="1.005"/><rect x="4.12086" width="1.005" height="8.75425" fill="currentColor"/></svg></span>
     </a>
   </div>
 </div>
@@ -150,42 +151,34 @@ function rise(){const vh=innerHeight,maxS=Math.max(1,document.documentElement.sc
 if(risers.length&&!reduceMotion){addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(rise);ticking=true;}},{passive:true});addEventListener('resize',rise,{passive:true});rise();}
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
 document.querySelectorAll('.reveal,.rise-in').forEach(el=>io.observe(el));
-const slides=[...document.querySelectorAll('#slides .slide')];const dotsWrap=document.getElementById('dots');let idx=0,timer;
-slides.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Go to slide '+(i+1));b.addEventListener('click',()=>{go(i);reset();});dotsWrap.appendChild(b);});
-const dots=[...dotsWrap.children];
-const caption=document.getElementById('slideCaption'),slider=document.getElementById('slider');
-function go(i){slides[idx].classList.remove('active');slides[idx].tabIndex=-1;dots[idx].classList.remove('active');idx=(i+slides.length)%slides.length;slides[idx].classList.add('active');slides[idx].tabIndex=0;dots[idx].classList.add('active');caption.textContent=slides[idx].dataset.caption||'';slideVideos();}
-// Video slides play only while showing, never with reduced motion (Max 11-08).
-function slideVideos(){const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;slides.forEach((s,k)=>{const v=s.querySelector('video');if(!v)return;if(k===idx&&!rm){v.play().catch(()=>{});}else{v.pause();}});}
-// Autoplay (Max 11-09, revised 11-23): every 4s, driven by the progress fill in the
-// active dot (its animationend advances). No pause on mouse hover (the slideshow fills
-// the screen, so it was paused all the time). Pauses only for keyboard focus inside the
-// slideshow, or while it's off screen. Arrows and dots restart the full 4s.
-let paused=false,offscreen=false;
-function reset(){if(reduceMotion)return;dots.forEach(d=>d.classList.remove('run'));void dotsWrap.offsetWidth;dots[idx].classList.add('run');hold();}
-function hold(){dotsWrap.classList.toggle('hold',paused||offscreen);}
-dots.forEach(d=>d.addEventListener('animationend',e=>{if(e.target===d&&d.classList.contains('run')){go(idx+1);reset();}}));
-slider.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')){paused=true;hold();}});
-slider.addEventListener('focusout',()=>{paused=false;hold();});
+// CAROUSEL (Max 2026-11-30, Figma 152:941): 4s per slide, plays on load; the play button
+// toggles to pause. Progress bar under the button fills over each slide. Stops while off
+// screen or while a keyboard user is inside it; never autoplays with reduced motion.
+const slides=[...document.querySelectorAll('#slides .slide')],slider=document.getElementById('slider');
+const playBtn=document.getElementById('hcPlay'),fill=document.getElementById('hcFill');
+const kindEl=document.getElementById('hcKind'),titleEl=document.getElementById('hcTitle');
+let idx=0,playing=!reduceMotion,offscreen=false,focusHold=false;
+let leaveT;function go(i){clearTimeout(leaveT);slides.forEach(x=>x.classList.remove('leaving'));const out=slides[idx];out.classList.add('leaving');out.classList.remove('active');out.tabIndex=-1;leaveT=setTimeout(()=>out.classList.remove('leaving'),950);idx=(i+slides.length)%slides.length;
+  slides[idx].classList.add('active');slides[idx].tabIndex=0;kindEl.textContent=slides[idx].dataset.kind||'';titleEl.textContent=slides[idx].dataset.title||'';}
+function restart(){fill.classList.remove('run');void fill.offsetWidth;if(playing)fill.classList.add('run');hold();}
+function hold(){fill.classList.toggle('hold',offscreen||focusHold);}
+function setPlaying(p){playing=p;slider.classList.toggle('paused',!p);playBtn.setAttribute('aria-pressed',String(!p));
+  playBtn.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');if(p)restart();else fill.classList.remove('run');}
+fill.addEventListener('animationend',()=>{if(playing){go(idx+1);restart();}});
+playBtn.addEventListener('click',()=>setPlaying(!playing));
+slider.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&e.target!==playBtn){focusHold=true;hold();}});
+slider.addEventListener('focusout',()=>{focusHold=false;hold();});
 new IntersectionObserver(es=>{offscreen=!es[0].isIntersecting;hold();},{threshold:.35}).observe(slider);
-document.getElementById('next').addEventListener('click',()=>{go(idx+1);reset();});
-document.getElementById('prev').addEventListener('click',()=>{go(idx-1);reset();});
-if(reduceMotion)dotsWrap.classList.add('static');
-go(0);reset();
-// Down arrow (Max 11-23): land exactly on the slideshow's snapped view. A plain #featured
-// link could overshoot while the slideshow was still rising.
+document.getElementById('next').addEventListener('click',()=>{go(idx+1);restart();});
+document.getElementById('prev').addEventListener('click',()=>{go(idx-1);restart();});
+slides[0].classList.add('active');kindEl.textContent=slides[0].dataset.kind;titleEl.textContent=slides[0].dataset.title;setPlaying(playing);
+// Down arrow: smooth scroll to the carousel.
 document.querySelector('.h-down').addEventListener('click',e=>{e.preventDefault();const f=document.getElementById('featured');
-  const y=f.getBoundingClientRect().top+scrollY;scrollTo({top:y,behavior:reduceMotion?'auto':'smooth'});});
-</script>
-<script>
-/* Slide title + Fig. counter under the slideshow (Max 2026-11-08, Figma 110:1762). */
-(function(){const sl=[...document.querySelectorAll('#slides .slide')],t=document.getElementById('slideTitle'),f=document.getElementById('slideFig');
- const pad=n=>String(n).padStart(2,'0');
- function upd(){const i=Math.max(0,sl.findIndex(s=>s.classList.contains('active')));t.textContent=sl[i].dataset.title||'';f.textContent='Fig. '+pad(i+1)+' / '+pad(sl.length);}
- sl.forEach(s=>new MutationObserver(upd).observe(s,{attributes:true,attributeFilter:['class']}));upd();})();
+  scrollTo({top:f.getBoundingClientRect().top+scrollY-28,behavior:reduceMotion?'auto':'smooth'});});
 </script>
 <script src="/js/slide-arrows.js" defer></script>
 <script src="/js/row-in.js" defer></script>
+<script src="/js/home-montage.js" defer></script>
 <script src="/js/footer-dock.js" defer></script>
 <script src="/js/nav-up.js" defer></script>
 </body>

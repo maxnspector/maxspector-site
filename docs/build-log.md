@@ -1,26 +1,29 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-11-24, session 15 wrap)
+## START HERE (updated 2026-11-30, session 16 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `11-30 v1 – Even logo spacing` (see 2026-11-30). Everything through 11-25 v2 (new Verify laptop) is pushed. Max to confirm the refresh fix in Safari on staging.
-
-**In progress (2026-11-30):** new homepage from Figma 152:930: carousel (node 152:941, 5 frames: Alex keynote, Alex entry+wall art split, State of Fandom keynote, Coffee Cultures wall, Unite + Ignite billboard; play/pause + progress bar; 4s; slow scale-up), case-study rows with one image each, hover montage and an Open pill cursor, three motion styles (one per row) for Max to pick; softer scroll snap. Later: Max may lay out the logo sheets larger (originals needed to enlarge; the sheets are only 1200px).
+**Pending push:** `11-30 v2 – New homepage: carousel and hover rows` (index.html, css/styles.css, js/home-montage.js, assets/home/carousel/, assets/home/montage/). Everything through 11-30 v1 (even logo spacing) is pushed.
 
 **Open, in rough order:**
-0. Max reviews the Alex page on staging (section 1 order: animation, social carousel, wall art, lockups, colors, type, billboard; Verify in the laptop; hiring-sequence frame with no letterbox; check the Screen step, Claude's screenshots missed it).
-1. Questions for Max: new Alex cover OK on phones (bubble cut at the right edge)? extra Next spacing on phones too (suggested about half)? "Identity & Design Language" wraps to two lines at 1440, OK? Homepage slide caption still says "Brand identity", update? Billboard slide link now lands on the animation, re-point to the billboard?
-2. Footer: bottom 42 below the icons (site) vs 53 (Figma)? Phone placement of the credit OK?
-3. Homepage: review the 11-23 scroll snap + phone square slideshow; Fig. counter stays hidden?; video slides at 4s.
-4. Alex page: "How can Alex help?" animation, recolored to 11c colors (ground #082900, cards #EEF2E1 / #ADDABC / #6CC396, #009B58 accent; mapping not confirmed); placement, full-width vs in-grid, what its ending reveals.
-5. Reel direction C-E for the homepage (may be moot with the window-filling slideshow).
+0. Max reviews the new homepage on staging (Figma 152:930) and picks ONE row motion: drift (Alex row), cut (Fandom row) or wipe (Client Brands row); then apply it to all three rows.
+1. Questions for Max: keep the soft bottom gradient on the carousel (not in Figma, added so the cream caption reads on the light Coffee Cultures frame)? caption words are placeholders (Keynote / Brand system / Keynote / Identity / Campaign); carousel plays on load, OK or start paused? Client Brands row image (Craftsman and Wolves) is a stand-in, no Figma frame. Montage images on all rows are stand-ins until Max picks them. Phones: no hover, rows are plain links; carousel is 16:9 on phones (was square).
+2. Max to confirm the refresh fix (11-25 v1) in Safari on staging.
+3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files (sheets are only 1200px, about 200px per logo).
+4. Older questions still open: Alex cover bubble cut on phones; extra Next spacing on phones; footer bottom 42 vs Figma 53; phone credit placement; "How can Alex help?" animation (11c colors, placement).
 Launch comes first. Post-launch ideas are parked in Project doc `claude/post-launch-ideas.md`.
 
-**New tools this session:** `device:` option for embeds (animation inside a mockup image; see alex-ai.yml Verify block). Lesson: measure an animation's own stage before sizing its frame (anim-hero-v11 letterboxes a 1440:767 stage).
-
-**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it doesn't survive between calls), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For later rounds stage only the changed files.
+**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). Headless Chrome reports hover even at phone width, so hover-only code can't be checked for phones there.
 <!-- END START HERE -->
+
+## 2026-11-30 — New homepage: carousel and hover rows (Figma 152:930)
+
+- **Scroll snap removed (Max: too much resistance at the carousel).** The 11-23 window-filling slideshow block and its snap are gone from styles.css. The hero is now 100svh minus 32, so the top 32px of the carousel shows below it (the page visibly continues). Hero copy and 3-column Ex row from Figma (decided copy).
+- **Carousel (node 152:941).** Full width, 1384:778. Five frames built from Max's Figma layers with his crops (assets/home/carousel/, 2400x1349, JPG q84). Order (Claude, for project and color mix, recruiter appeal first): Alex keynote, Coffee Cultures wall, State of Fandom keynote, Alex entry + wall art split, Unite + Ignite billboard. Featured work label + play/pause (plays on load, shows pause) + 50px progress bar top left at 28; arrows 14 in; caption bottom left (italic kind 16 + title 30, cream). 4s per slide; each slide slowly pushes in (scale 1 to 1.06 over 6.5s); the outgoing slide stays solid under the incoming fade. Holds while off screen or keyboard-focused. Soft bottom gradient added for caption contrast (not in Figma, Max to OK).
+- **Rows.** One image each in cols 5-12 (913 wide at 1440; Alex 913x547, Fandom 913x560 per Figma, Client Brands 913x547). Hovering hides the cursor and shows the Open pill (Figma 152:1285) following the pointer; a montage plays (js/home-montage.js; images assets/home/montage/{alex,fandom,cb}-N.jpg, stand-ins). Three motions for Max to choose from: drift (Alex), cut (Fandom), wipe (Client Brands). Moving off fades back to the row image. No montage on touch or with reduced motion.
+- **Measured at 1440 against Figma:** hero label 162 (Figma ~163); carousel 28,868 1384x778 (exact); label/button/bar/caption/arrows within about 1px; Alex row label 1863, title 1907 (1908), image 1863 913x547; Fandom row 2624. Advances every 4s when on screen; pause/play toggles; hover checked on all three rows. No page errors. Phone (390) checked by screenshot.
+- Built in the cloud copy while Max's Mac was offline, then copied in; repo files verified byte-identical (md5) to the tested build.
 
 ## 2026-11-30 — Even logo spacing
 
