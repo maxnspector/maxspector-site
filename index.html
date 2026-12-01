@@ -51,17 +51,21 @@
   </div>
 </section>
 
-<!-- FEATURED WORK: carousel (Figma 152:941, Max 2026-11-30). Order balances projects and color;
+<!-- FEATURED WORK: carousel (Figma 152:941; slides from Max's frames Carousel 1-8, his crops and captions, 2026-11-30).
+     Order is Claude's (Max asked): projects and light/dark alternate, strongest recruiter pieces early.
      data-kind = italic word in the caption, data-title = the project name. -->
 <section id="featured" class="hc">
   <div class="h-wrap">
-    <div class="slider hc-slider" id="slider">
+    <div class="slider hc-slider hc-wait" id="slider">
       <div class="slides" id="slides">
-        <a class="slide active" href="/alex.html" data-kind="Keynote" data-title="Alex AI"><img src="/assets/home/carousel/alex-keynote.jpg" alt="Alex keynote on a conference stage: a candidate smiling at her phone beside the Alex logo"></a>
-        <a class="slide" href="/client-brands.html#coffee-cultures" data-kind="Brand system" data-title="Coffee Cultures"><img src="/assets/home/carousel/cb-coffee-cultures.jpg" alt="Coffee Cultures posters and patterns pasted on a concrete wall" loading="lazy"></a>
-        <a class="slide" href="/fandom-brand.html#state-of-fandom" data-kind="Keynote" data-title="State of Fandom"><img src="/assets/home/carousel/fandom-sof-keynote.jpg" alt="State of Fandom What&rsquo;s Next slide on a keynote stage" loading="lazy"></a>
-        <a class="slide" href="/alex.html#extended-design-system" data-kind="Identity" data-title="Alex AI"><img src="/assets/home/carousel/alex-entry-wall.jpg" alt="Alex entry signage in a lobby, beside Alex brand art panels on a wood wall" loading="lazy"></a>
+        <a class="slide active" href="/alex.html" data-kind="Brand" data-title="Alex AI"><img src="/assets/home/carousel/alex-keynote.jpg" alt="Alex keynote on a conference stage: a candidate smiling at her phone beside the Alex logo"></a>
+        <a class="slide hc-glow" href="/client-brands.html#coffee-cultures" data-kind="Brand" data-title="Coffee Cultures" data-cap="dark"><img src="/assets/home/carousel/cb-coffee-cultures.jpg" alt="Coffee Cultures posters and patterns pasted on a concrete wall" loading="lazy"></a>
+        <a class="slide" href="/fandom-brand.html#state-of-fandom" data-kind="Research study" data-title="State of Fandom"><img src="/assets/home/carousel/fandom-sof-keynote.jpg" alt="State of Fandom What&rsquo;s Next slide on a keynote stage" loading="lazy"></a>
+        <a class="slide" href="/client-brands.html#verve-coffee-roasters" data-kind="Brand" data-title="Verve Coffee Roasters"><img src="/assets/home/carousel/cb-verve.jpg" alt="Verve wordmark over ripe coffee cherries on the branch" loading="lazy"></a>
+        <a class="slide" href="/alex.html#extended-design-system" data-kind="Environment" data-title="Alex AI Headquarters" data-cap="dark"><img src="/assets/home/carousel/alex-hq.jpg" alt="Alex entry signage in a lobby, beside Alex brand art panels on a wood wall" loading="lazy"></a>
         <a class="slide" href="/client-brands.html#unite-ignite" data-kind="Campaign" data-title="Unite + Ignite"><img src="/assets/home/carousel/cb-unite-ignite.jpg" alt="Unite + Ignite campaign art on an LED billboard: Let us merge our lights in unity" loading="lazy"></a>
+        <a class="slide" href="/fandom-brand.html" data-kind="Brand" data-title="Fandom" data-cap="dark" data-label="dark"><img src="/assets/home/carousel/fandom-brand.jpg" alt="Fandom wordmark with its burst of shapes and dot patterns" loading="lazy"></a>
+        <a class="slide" href="/client-brands.html#craftsman-and-wolves" data-kind="Brand" data-title="Craftsman &amp; Wolves"><img src="/assets/home/carousel/cb-craftsman-wolves.jpg" alt="Craftsman and Wolves gold crest beside the bakery&rsquo;s pastry counter" loading="lazy"></a>
       </div>
       <div class="hc-top">
         <p class="h-label">Featured work</p>
@@ -80,7 +84,7 @@
 
 <!-- PROJECT ROWS (Figma 152:930, Max 2026-11-30): one image each; hovering plays a montage and the
      cursor becomes the Open pill. Each row has a different motion style for Max to pick from:
-     Alex = drift, Fandom = cut, Client Brands = wipe. Montage images are stand-ins until Max picks them. -->
+     Alex = iris (from the pointer), Fandom = cut (slowed), Client Brands = wipe. Montage images are stand-ins until Max picks them. -->
 <div class="h-row hr reveal" id="alex-ai">
   <div class="h-wrap">
     <div class="h-meta">
@@ -88,7 +92,7 @@
       <h3 class="h-title"><a href="/alex.html">Alex AI</a></h3>
       <p class="h-desc">Alex is an end to end AI recruiter that lives in the ATS, interviews every applicant, and takes over the busywork so hiring teams can focus on getting people job offers.</p>
     </div>
-    <a class="hm hm-drift" href="/alex.html" tabindex="-1" aria-label="Alex AI" style="--ar:913/547" data-montage="/assets/home/montage/alex-1.jpg,/assets/home/montage/alex-2.jpg,/assets/home/montage/alex-3.jpg">
+    <a class="hm hm-iris" href="/alex.html" tabindex="-1" aria-label="Alex AI" style="--ar:913/547" data-montage="/assets/home/montage/alex-1.jpg,/assets/home/montage/alex-2.jpg,/assets/home/montage/alex-3.jpg">
       <img class="hm-cover" src="/assets/home/montage/alex-0.jpg" alt="Alex logo over a blurred office" loading="lazy">
       <span class="hm-cursor" aria-hidden="true"><span>Open</span><svg class="hm-arr" viewBox="0 0 9.23835 9.46877" width="9.24" height="9.47" aria-hidden="true"><path d="M0.355321 4.49427L4.61918 8.75813L8.88303 4.49427" fill="none" stroke="currentColor" stroke-width="1.005"/><rect x="4.12086" width="1.005" height="8.75425" fill="currentColor"/></svg></span>
     </a>
@@ -151,7 +155,7 @@ function rise(){const vh=innerHeight,maxS=Math.max(1,document.documentElement.sc
 if(risers.length&&!reduceMotion){addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(rise);ticking=true;}},{passive:true});addEventListener('resize',rise,{passive:true});rise();}
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
 document.querySelectorAll('.reveal,.rise-in').forEach(el=>io.observe(el));
-// CAROUSEL (Max 2026-11-30, Figma 152:941): 4s per slide, plays on load; the play button
+// CAROUSEL (Max 2026-11-30, Figma 152:941): 4s per slide, starts when it comes on screen; the play button
 // toggles to pause. Progress bar under the button fills over each slide. Stops while off
 // screen or while a keyboard user is inside it; never autoplays with reduced motion.
 const slides=[...document.querySelectorAll('#slides .slide')],slider=document.getElementById('slider');
@@ -159,8 +163,10 @@ const playBtn=document.getElementById('hcPlay'),fill=document.getElementById('hc
 const kindEl=document.getElementById('hcKind'),titleEl=document.getElementById('hcTitle');
 let idx=0,playing=!reduceMotion,offscreen=false,focusHold=false;
 let leaveT;function go(i){clearTimeout(leaveT);slides.forEach(x=>x.classList.remove('leaving'));const out=slides[idx];out.classList.add('leaving');out.classList.remove('active');out.tabIndex=-1;leaveT=setTimeout(()=>out.classList.remove('leaving'),950);idx=(i+slides.length)%slides.length;
-  slides[idx].classList.add('active');slides[idx].tabIndex=0;kindEl.textContent=slides[idx].dataset.kind||'';titleEl.textContent=slides[idx].dataset.title||'';}
-function restart(){fill.classList.remove('run');void fill.offsetWidth;if(playing)fill.classList.add('run');hold();}
+  slides[idx].classList.add('active');slides[idx].tabIndex=0;kindEl.textContent=slides[idx].dataset.kind||'';titleEl.textContent=slides[idx].dataset.title||'';tone(slides[idx]);}
+// Dark green caption/label on the light frames, as in Max's Figma (Carousel 2, 4, 8).
+function tone(sl){slider.classList.toggle('cap-dark',sl.dataset.cap==='dark');slider.classList.toggle('label-dark',sl.dataset.label==='dark');}
+function restart(){fill.classList.remove('run');void fill.offsetWidth;if(playing&&started)fill.classList.add('run');hold();}
 function hold(){fill.classList.toggle('hold',offscreen||focusHold);}
 function setPlaying(p){playing=p;slider.classList.toggle('paused',!p);playBtn.setAttribute('aria-pressed',String(!p));
   playBtn.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');if(p)restart();else fill.classList.remove('run');}
@@ -168,10 +174,15 @@ fill.addEventListener('animationend',()=>{if(playing){go(idx+1);restart();}});
 playBtn.addEventListener('click',()=>setPlaying(!playing));
 slider.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&e.target!==playBtn){focusHold=true;hold();}});
 slider.addEventListener('focusout',()=>{focusHold=false;hold();});
-new IntersectionObserver(es=>{offscreen=!es[0].isIntersecting;hold();},{threshold:.35}).observe(slider);
+// Waits until the carousel is mostly on screen, then starts from the first slide, so a visitor
+// always sees slide 1 (Max 11-30). After that it holds whenever it is scrolled away.
+let started=false;offscreen=true;
+new IntersectionObserver(es=>{offscreen=!es[0].isIntersecting;
+  if(!offscreen&&!started){started=true;slider.classList.remove('hc-wait');if(playing)restart();}
+  hold();},{threshold:.6}).observe(slider);
 document.getElementById('next').addEventListener('click',()=>{go(idx+1);restart();});
 document.getElementById('prev').addEventListener('click',()=>{go(idx-1);restart();});
-slides[0].classList.add('active');kindEl.textContent=slides[0].dataset.kind;titleEl.textContent=slides[0].dataset.title;setPlaying(playing);
+slides[0].classList.add('active');tone(slides[0]);kindEl.textContent=slides[0].dataset.kind;titleEl.textContent=slides[0].dataset.title;setPlaying(playing);
 // Down arrow: smooth scroll to the carousel.
 document.querySelector('.h-down').addEventListener('click',e=>{e.preventDefault();const f=document.getElementById('featured');
   scrollTo({top:f.getBoundingClientRect().top+scrollY-28,behavior:reduceMotion?'auto':'smooth'});});

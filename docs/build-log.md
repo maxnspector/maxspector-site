@@ -1,14 +1,17 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-11-30, session 16 wrap)
+## START HERE (updated 2026-11-30, session 17 start)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `11-30 v2 – New homepage: carousel and hover rows` (index.html, css/styles.css, js/home-montage.js, assets/home/carousel/, assets/home/montage/). Everything through 11-30 v1 (even logo spacing) is pushed.
+**Pushed:** `11-30 v2 – New homepage: carousel and hover rows` pushed (checked 2026-11-30 session 17: main matches origin/main, nothing uncommitted).
+
+**Session 17 findings (2026-11-30):** The 11-30 homepage build missed part of Max's brief. Max's carousel frames are `Carousel 1`-`Carousel 9` (separate frames to the right of 152:930); the build used only the 5 images stacked inside 152:941 and never used `Carousel 6` (Verve), `7` (Craftsman & Wolves), `8` (Fandom motion hero) or `9` (Fandom brand page p4). The captions in Max's frames are correct and should replace Claude's placeholder words. Frame numbers are not the intended order: Claude picks the order (good mix, most attractive to hiring managers first, not all Alex up front). The Client Brands row has no Figma frame (Max confirmed; stand-in is fine). Fix done, not pushed: "Featured work" label was Beige, now Cream like the rest of the carousel text (Max: all carousel text is Cream).
+**Pending push:** `11-30 v3 – Carousel from Max's frames, wide hero, row motions` (index.html, css/styles.css, js/home-montage.js, assets/home/carousel/*). Built and checked this session; details in the 11-30 v3 entry below.
 
 **Open, in rough order:**
-0. Max reviews the new homepage on staging (Figma 152:930) and picks ONE row motion: drift (Alex row), cut (Fandom row) or wipe (Client Brands row); then apply it to all three rows.
-1. Questions for Max: keep the soft bottom gradient on the carousel (not in Figma, added so the cream caption reads on the light Coffee Cultures frame)? caption words are placeholders (Keynote / Brand system / Keynote / Identity / Campaign); carousel plays on load, OK or start paused? Client Brands row image (Craftsman and Wolves) is a stand-in, no Figma frame. Montage images on all rows are stand-ins until Max picks them. Phones: no hover, rows are plain links; carousel is 16:9 on phones (was square).
+0. Max reviews 11-30 v3 on staging: row motions iris (Alex, new), cut (Fandom, slowed), wipe (Client Brands, his current favorite); he picks one for all three rows.
+1. Questions for Max: keep the soft bottom gradient on the carousel (not in Figma)? Client Brands row image (Craftsman and Wolves) is a stand-in, no Figma frame. Montage images on all rows are stand-ins until Max picks them. Phones: no hover, rows are plain links; carousel is 16:9 on phones (was square).
 2. Max to confirm the refresh fix (11-25 v1) in Safari on staging.
 3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files (sheets are only 1200px, about 200px per logo).
 4. Older questions still open: Alex cover bubble cut on phones; extra Next spacing on phones; footer bottom 42 vs Figma 53; phone credit placement; "How can Alex help?" animation (11c colors, placement).
@@ -16,6 +19,15 @@ Launch comes first. Post-launch ideas are parked in Project doc `claude/post-lau
 
 **How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). Headless Chrome reports hover even at phone width, so hover-only code can't be checked for phones there.
 <!-- END START HERE -->
+
+## 2026-11-30 (session 17) — 11-30 v3: carousel from Max's frames, wide hero, row motions
+
+- **Carousel rebuilt from Max's frames `Carousel 1`-`Carousel 8`** (beside 152:930; `Carousel 9` is an alternate Fandom frame, left out per Max). Each slide's art exported from Figma at 2x with his crops (Verve logotype included), saved 2400x1349 JPG q84 in assets/home/carousel/ (alex-keynote, cb-coffee-cultures, fandom-sof-keynote, cb-verve, alex-hq, cb-unite-ignite, fandom-brand, cb-craftsman-wolves). `alex-entry-wall.jpg` now unused. Captions are Max's, from the frames: Brand / Alex AI; Brand / Coffee Cultures; Research study / State of Fandom; Brand / Verve Coffee Roasters; Environment / Alex AI Headquarters; Campaign / Unite + Ignite; Brand / Fandom; Brand / Craftsman & Wolves. Order (Claude, per Max's brief): that list, alternating projects and dark/light. Carousel text Cream #F7F7F1 (label was Beige), except the dark-green captions Max set in Figma (next bullet).
+- **Caption color per slide (Max: dark green as in Figma):** Coffee Cultures and Alex AI Headquarters captions are Dark #25341B (label stays Cream); Fandom label, play button and caption are Dark. Set by data-cap / data-label on the slide; the dark bottom gradient turns off on those three. Coffee Cultures also gets Max's Figma "Ellipse 8" (soft light glow behind the caption, #E8E5DD at 70%, blur 74). Checked colors on all five sampled slides and by screenshot.
+- **Starts on screen:** the carousel now waits on slide 1, unzoomed, with the bar empty, until 60% of it is on screen; then it starts from slide 1 (push-in and bar). After that it holds whenever it is scrolled away, as before.
+- **Row motions:** drift removed (Max: strict left-to-right not elegant). Alex row now `iris`: each image opens as a circle from wherever the pointer is (Web Animations clip-path, .9s), which also ties the reveal's direction to the visitor instead of an arbitrary edge. Cut slowed: 1s per image (was .55), settle .9s (was .5). Wipe unchanged.
+- **Wide hero:** above 1440 the hero keeps its 1440 composition and scales with the window (--u = 1px at 1440 up to 1.333px at 1920: type, letter-spacing, gaps, padding, arrow). Past 1920 the grid stops at its cap and centers, so extra width becomes side margin.
+- **Checked (Playwright + Chrome):** 1440 unchanged (label 162, headline 499,231 913x219 at 90px, carousel 28,868 1384x778). 1920: headline 120px, body 21.3px, carousel 1864x1048. 2560: same as 1920, centered (headline x 979, carousel x 348). 390 unchanged. Before scrolling: slide 1, bar held; after scrolling to it: runs, all 8 captions in order at 4s. Label and caption computed color rgb(247,247,241). Iris hover: circle clip from the pointer, one frame on after 1.5s. No page errors. Slides 2, 5, 7 and iris checked by screenshot. Not checked in Safari.
 
 ## 2026-11-30 — New homepage: carousel and hover rows (Figma 152:930)
 

@@ -945,6 +945,22 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .h-ex{gap:50px;}
 .home .h-ex .col{width:auto;flex:1 1 0;min-width:0;}
 .home .h-down{margin:0;}                                     /* 60 below the Ex row = the column gap */
+/* Wide windows (Max 11-30): above 1440 the hero keeps its 1440 composition and scales up with the
+   window instead of spreading out: --u is 1px at 1440 and grows to 1.333px at 1920. Past 1920 the grid
+   stops growing (1920 cap) and is centered, so extra width becomes margin on both sides. */
+@media (min-width:1441px){
+  .home .h-hero{--u:clamp(1px, calc(100vw / 1440), 1.3333px);padding:calc(142 * var(--u)) 0 calc(100 * var(--u));}
+  .home .h-hero .t-display{font-size:calc(90 * var(--u));}
+  .home .h-hero-inner{gap:calc(60 * var(--u));}
+  .home .h-hero-inner .t-display{margin-bottom:calc(20 * var(--u));}
+  .home .h-hero .h-ex{gap:calc(50 * var(--u));}
+  .home .h-hero .h-ex .col{gap:calc(20 * var(--u));}
+  .home .h-hero .h-label{font-size:calc(16 * var(--u));line-height:calc(18 * var(--u));letter-spacing:calc(1.5 * var(--u));}
+  .home .h-hero .h-k{font-size:calc(14 * var(--u));line-height:calc(18 * var(--u));letter-spacing:calc(1.5 * var(--u));}
+  .home .h-hero .h-ex-body{font-size:calc(16 * var(--u));letter-spacing:calc(.16 * var(--u));}
+  .home .h-hero .h-down{width:calc(13.79 * var(--u));}
+  .home .h-hero .h-down svg{width:100%;height:auto;}
+}
 #featured.hc{padding:0 0 110px;}                             /* 110 + the row's 107 = 217 from the carousel to Case Study */
 .home .hc-slider{grid-column:1 / -1;position:relative;}
 .home .hc .slides{aspect-ratio:1384/778;}
@@ -953,10 +969,11 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .hc .slide.leaving{opacity:1;visibility:visible;z-index:1;transition:none;}               /* outgoing slide stays solid under the incoming one, so the page never shows through */
 .home .hc .slide img{transform:scale(1);transition:transform 0s linear 1s;}                      /* reset only once it is hidden */
 .home .hc .slide.active img{transform:scale(1.06);transition:transform 6.5s cubic-bezier(.25,.1,.35,1);}  /* slow push in while showing */
+.home .hc-wait .slide.active img{transform:scale(1);transition:none;}                              /* first slide waits, unzoomed, until the carousel is on screen */
 .home .hc .slides::after{content:"";position:absolute;inset:auto 0 0;height:150px;z-index:2;pointer-events:none;
   background:linear-gradient(to top,rgba(13,17,10,.38),rgba(13,17,10,0));}                      /* keeps the caption readable on light frames */
 .home .hc-top{position:absolute;left:28px;top:28px;z-index:4;display:flex;align-items:center;gap:18px;}
-.home .hc-top .h-label{color:var(--paper);white-space:nowrap;}
+.home .hc-top .h-label{color:var(--paper-2);white-space:nowrap;}   /* Cream, like the caption and play button (Max 11-30: all carousel text is Cream) */
 .home .hc-play{display:block;width:18px;height:18px;padding:0;border:0;background:none;color:#F7F7F1;cursor:pointer;position:relative;transition:color .2s var(--ease);}
 .home .hc-play::before{content:"";position:absolute;inset:-13px;}                              /* 44px tap area */
 .home .hc-play svg{display:block;}
@@ -971,6 +988,14 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .hc-bar span.hold{animation-play-state:paused;}
 .home .paused .hc-bar span{transform:scaleX(0);}
 .home .hc-cap{position:absolute;left:31px;bottom:35px;z-index:4;margin:0;display:flex;align-items:flex-end;gap:18px;color:#F7F7F1;white-space:nowrap;pointer-events:none;}
+.home .hc-cap,.home .hc-top .h-label,.home .hc-play{transition:color .5s var(--ease);}
+.home .hc .slides::after{transition:opacity .5s var(--ease);}
+.home .cap-dark .hc-cap{color:#25341B;}                         /* Dark caption on light frames (Figma Carousel 2, 4, 8) */
+.home .cap-dark .slides::after{opacity:0;}                      /* no dark gradient under dark text */
+.home .label-dark .hc-top .h-label,.home .label-dark .hc-play{color:#25341B;}   /* Fandom frame: label and button dark too */
+.home .hc .slide.hc-glow::after{content:"";position:absolute;left:-23%;top:87.3%;width:80.4%;height:19.7%;border-radius:50%;
+  background:rgba(232,229,221,.7);filter:blur(calc(74 / 1384 * 100cqw));z-index:1;pointer-events:none;}   /* Figma Carousel 2 "Ellipse 8": soft light glow behind the caption */
+.home .hc .slides{container-type:inline-size;}
 .home .hc-cap i{font-family:var(--serif);font-style:italic;font-variation-settings:'opsz' 10,'wdth' 103,'wght' 550;font-size:16px;line-height:18px;letter-spacing:.5px;text-box-trim:trim-both;text-box-edge:cap alphabetic;}
 .home .hc-cap span{font-family:var(--serif);font-variation-settings:'opsz' 35,'wdth' 103,'wght' 300;font-size:30px;line-height:1.25;letter-spacing:-.45px;text-box-trim:trim-both;text-box-edge:cap alphabetic;}
 .home .hc .slider-arrow{top:50%;width:44px;height:44px;transform:translateY(-50%);}
@@ -985,12 +1010,10 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .hm-hover .hm-cover{transform:scale(1.03);}
 .home .hm-frame{opacity:0;}
 .home .hm-leaving .hm-frame{opacity:0!important;transition:opacity .35s var(--ease)!important;}
-/* A: drift (Alex) - soft crossfade, each image slides slowly sideways */
-.home .hm-drift .hm-frame{transition:opacity .6s var(--ease);}
-.home .hm-drift .hm-frame.on{opacity:1;animation:hmDrift 1.9s linear forwards;}
-@keyframes hmDrift{from{transform:scale(1.08) translateX(-2.2%);}to{transform:scale(1.08) translateX(2.2%);}}
-/* B: cut (Fandom) - quick hard cuts, each image settles in from a little larger */
-.home .hm-cut .hm-frame.on{opacity:1;animation:hmPop .5s cubic-bezier(.2,.7,.2,1) forwards;}
+/* A: iris (Alex) - each image opens as a circle from the pointer (clip-path animated in home-montage.js) */
+.home .hm-iris .hm-frame.on{opacity:1;}
+/* B: cut (Fandom) - hard cuts, each image settles in from a little larger (slowed 11-30: 1s hold, .9s settle) */
+.home .hm-cut .hm-frame.on{opacity:1;animation:hmPop .9s cubic-bezier(.2,.7,.2,1) forwards;}
 @keyframes hmPop{from{transform:scale(1.08);}to{transform:scale(1);}}
 /* C: wipe (Client Brands) - each image wipes up over the last while it settles */
 .home .hm-wipe .hm-frame{opacity:1;clip-path:inset(100% 0 0 0);}
