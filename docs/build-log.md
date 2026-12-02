@@ -4,12 +4,12 @@
 ## START HERE (updated 2026-12-01, session 17 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `12-01 v2 – Quieter row motions, tighter footer gap` (also carries the session-17 build-log wrap). Details: the 2026-12-01 (session 18) entry below.
+**Pending push:** `12-01 v2 – Settle motion on all rows, tighter footer gap` (also carries the session-17 build-log wrap). Details: the 2026-12-01 (session 18) entry below.
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941. Session 16 missed this.
 
 **Open, in rough order:**
-0. Max reviews the three NEW row motions on staging (settle = Alex row, dissolve = Fandom row, reveal = Client Brands row) and picks ONE for all rows. (Iris, cut and wipe were rejected 12-01 as clunky / too cute.)
+0. Row motion DECIDED (Max 12-01): settle on all three rows, faster cycle. Max reviews the pace on staging.
 1. Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images on all rows and the Client Brands row image (Craftsman and Wolves, no Figma frame) are stand-ins until Max picks them. Phones: no hover, rows are plain links.
 2. Max to confirm in Safari: the refresh fix (11-25 v1) and the new row motions.
 3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files.
@@ -27,6 +27,7 @@ Launch comes first. Post-launch ideas are parked in Project doc `claude/post-lau
   - **Reveal (Client Brands row, `.hm-reveal`):** sharp edge left to right (clip-path inset), image drifts 24px left as it comes in, 1.1s, cubic-bezier(.65,0,.35,1); next image every 2.6s.
   - First image starts 300ms into the hover (was 180). Fandom montage trimmed to 4 images (fandom-5.jpg dropped from the list, file kept).
 - **Checked (Chrome 1440):** settle opacity .07 → .64 → .96 → 1 at 450/800/1200ms, scale 1.028 → 1; dissolve opacity .05 → .53 → .99, no transform; reveal clip 97% → 50% → 0%, drift 23 → 12 → 0px. Older frames cleared after each entrance; all frames off after leaving. No page errors. Not checked in Safari.
+- **Decided (Max, same session): settle on all three rows, cycling faster.** Dissolve and reveal code removed; rows are plain `.hm`. New image every 1.8s (was 2.8), entrance 1.2s (was 1.4). Checked in Chrome on all three rows: each image reaches opacity 1 / scale 1 before the next starts at 1.8s; no page errors.
 - **Homepage footer gap (Max: about 100px too much).** Last row image to footer icons was 267 (row padding 107 + footer padding 160). New `.home .dock-foot{padding-top:60px}` (desktop only) makes it 167. Measured at 1440: image bottom 3946, icons 4113. Case-study pages unchanged (Alex 361, includes the Next line). Phones unchanged. No sideways scroll at 1440 or 390.
 
 
