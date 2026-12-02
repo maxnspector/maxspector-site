@@ -764,6 +764,7 @@ body.cs-page.menu-open .nav .menu-btn span{background:var(--paper-2);}
   .nav-inner{padding-left:42px;padding-right:42px;padding-top:42px;}
   .nav.scrolled .nav-inner{padding-top:20px;}
   .dock-foot{padding-left:42px;padding-right:42px;padding-bottom:42px;}
+  .home .dock-foot{padding-top:60px;}   /* homepage: last row image to footer icons 167 (was 267; Max 12-01: ~100 too much) */
   .dock-top{position:fixed;right:42px;bottom:calc(42px + (36px - 19.06px) / 2);z-index:40;}
   .dock-ready .dock-top{transform:translateY(140px);}
   .dock-ready .nav-up .dock-top,.dock-ready .is-docked .dock-top{transform:none;pointer-events:auto;}
@@ -1010,16 +1011,8 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .hm-hover .hm-cover{transform:scale(1.03);}
 .home .hm-frame{opacity:0;}
 .home .hm-leaving .hm-frame{opacity:0!important;transition:opacity .35s var(--ease)!important;}
-/* Motions are driven from home-montage.js; these registered properties let the soft-edged masks animate (12-01). */
-@property --hm-r{syntax:'<length>';inherits:false;initial-value:0px;}
-@property --hm-p{syntax:'<percentage>';inherits:false;initial-value:0%;}
-/* A: iris (Alex) - soft-edged circle opens from the pointer while fading up */
-.home .hm-iris .hm-frame.on{opacity:1;}
-/* B: cut (Fandom) - hard cuts, each image settles in slowly from a little larger (12-01: 1.3s hold, 1.2s settle) */
-.home .hm-cut .hm-frame.on{opacity:1;animation:hmPop 1.2s cubic-bezier(.2,.7,.2,1) forwards;}
-@keyframes hmPop{from{transform:scale(1.08);}to{transform:scale(1);}}
-/* C: wipe (Client Brands) - soft-edged wipe, a different direction each image */
-.home .hm-wipe .hm-frame.on{opacity:1;}
+/* Motions (settle / dissolve / reveal, 12-01 session 18) are driven from home-montage.js with Web Animations. */
+.home .hm-frame.on{opacity:1;}
 /* Open pill: follows the pointer and replaces the cursor (Figma 152:1285) */
 .home .hm-live{cursor:none;}
 .home .hm-cursor{position:absolute;left:0;top:0;z-index:100000;pointer-events:none;display:flex;align-items:center;gap:6px;padding:8px 10px;

@@ -1,24 +1,34 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-11-30, session 17 start)
+## START HERE (updated 2026-12-01, session 17 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pushed:** `11-30 v2 – New homepage: carousel and hover rows` pushed (checked 2026-11-30 session 17: main matches origin/main, nothing uncommitted).
+**Pending push:** `12-01 v2 – Quieter row motions, tighter footer gap` (also carries the session-17 build-log wrap). Details: the 2026-12-01 (session 18) entry below.
 
-**Session 17 findings (2026-11-30):** The 11-30 homepage build missed part of Max's brief. Max's carousel frames are `Carousel 1`-`Carousel 9` (separate frames to the right of 152:930); the build used only the 5 images stacked inside 152:941 and never used `Carousel 6` (Verve), `7` (Craftsman & Wolves), `8` (Fandom motion hero) or `9` (Fandom brand page p4). The captions in Max's frames are correct and should replace Claude's placeholder words. Frame numbers are not the intended order: Claude picks the order (good mix, most attractive to hiring managers first, not all Alex up front). The Client Brands row has no Figma frame (Max confirmed; stand-in is fine). Fix done, not pushed: "Featured work" label was Beige, now Cream like the rest of the carousel text (Max: all carousel text is Cream).
-**Pending push:** `11-30 v3 – Carousel from Max's frames, wide hero, row motions` (index.html, css/styles.css, js/home-montage.js, assets/home/carousel/*). Built and checked this session; details in the 11-30 v3 entry below.
+**Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941. Session 16 missed this.
 
 **Open, in rough order:**
-0. Max reviews 11-30 v3 on staging: row motions iris (soft, fading), cut (slower), wipe (soft, random directions); he picks one for all three rows.
-1. Questions for Max: keep the soft bottom gradient on the carousel (not in Figma)? Client Brands row image (Craftsman and Wolves) is a stand-in, no Figma frame. Montage images on all rows are stand-ins until Max picks them. Phones: no hover, rows are plain links; carousel is 16:9 on phones (was square).
-2. Max to confirm the refresh fix (11-25 v1) in Safari on staging.
-3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files (sheets are only 1200px, about 200px per logo).
+0. Max reviews the three NEW row motions on staging (settle = Alex row, dissolve = Fandom row, reveal = Client Brands row) and picks ONE for all rows. (Iris, cut and wipe were rejected 12-01 as clunky / too cute.)
+1. Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images on all rows and the Client Brands row image (Craftsman and Wolves, no Figma frame) are stand-ins until Max picks them. Phones: no hover, rows are plain links.
+2. Max to confirm in Safari: the refresh fix (11-25 v1) and the new row motions.
+3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files.
 4. Older questions still open: Alex cover bubble cut on phones; extra Next spacing on phones; footer bottom 42 vs Figma 53; phone credit placement; "How can Alex help?" animation (11c colors, placement).
 Launch comes first. Post-launch ideas are parked in Project doc `claude/post-launch-ideas.md`.
 
-**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). Headless Chrome reports hover even at phone width, so hover-only code can't be checked for phones there.
+**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it stops between turns), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For code-only changes, tar with `--exclude=assets` too and extract over the earlier copy. Figma art: `download_assets` with scale 2 on the image node returns an export already clipped to its frame.
 <!-- END START HERE -->
+
+## 2026-12-01 (session 18) — Three new row motions, homepage footer gap
+
+- **Row motions replaced (Max: iris, cut, wipe all "clunky," "too cute," "trying too hard").** New rule for the set: one direction, one easing family, no randomness, no pointer tricks, slower. All Web Animations in js/home-montage.js; the soft-edge masks and `@property --hm-r / --hm-p` are gone from styles.css.
+  - **Settle (Alex row, `.hm-settle`):** fade in while easing 103% to 100%, 1.4s, cubic-bezier(.33,0,.2,1); next image every 2.8s.
+  - **Dissolve (Fandom row, `.hm-dissolve`):** plain crossfade 1.2s, cubic-bezier(.45,0,.55,1); next image every 3.7s. No movement.
+  - **Reveal (Client Brands row, `.hm-reveal`):** sharp edge left to right (clip-path inset), image drifts 24px left as it comes in, 1.1s, cubic-bezier(.65,0,.35,1); next image every 2.6s.
+  - First image starts 300ms into the hover (was 180). Fandom montage trimmed to 4 images (fandom-5.jpg dropped from the list, file kept).
+- **Checked (Chrome 1440):** settle opacity .07 → .64 → .96 → 1 at 450/800/1200ms, scale 1.028 → 1; dissolve opacity .05 → .53 → .99, no transform; reveal clip 97% → 50% → 0%, drift 23 → 12 → 0px. Older frames cleared after each entrance; all frames off after leaving. No page errors. Not checked in Safari.
+- **Homepage footer gap (Max: about 100px too much).** Last row image to footer icons was 267 (row padding 107 + footer padding 160). New `.home .dock-foot{padding-top:60px}` (desktop only) makes it 167. Measured at 1440: image bottom 3946, icons 4113. Case-study pages unchanged (Alex 361, includes the Next line). Phones unchanged. No sideways scroll at 1440 or 390.
+
 
 ## 2026-12-01 (session 17, cont.) — Row motions round 2 (Max)
 
@@ -27,7 +37,7 @@ Launch comes first. Post-launch ideas are parked in Project doc `claude/post-lau
 - **Wipe (Client Brands):** soft-edged wipe (30% feathered linear mask) from a different direction each image, picked at random from 8 (sides and diagonals), never repeating or reversing the last one; 1.05s; holds 1.25s.
 - Masks animate through registered CSS properties `--hm-r` / `--hm-p` (@property in styles.css, Web Animations in home-montage.js). Older frames are cleared only after the new one fully covers.
 - **Checked (Chrome 1440):** mid-reveal iris mask radial with a soft edge, opacity ramps; wipe directions seen 225, 90, 315, 270, 0; screenshots mid-motion; no page errors. Not checked in Safari (it needs @property, Safari 16.4+).
-- Still part of the pending `11-30 v3` push.
+- Pushed in the second `11-30 v3` commit (051146b).
 
 ## 2026-11-30 (session 17) — 11-30 v3: carousel from Max's frames, wide hero, row motions
 
