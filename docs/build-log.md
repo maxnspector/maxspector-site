@@ -10,7 +10,7 @@ Read only this block at session start. Everything below is history: search it (g
 **Pending push:** `11-30 v3 – Carousel from Max's frames, wide hero, row motions` (index.html, css/styles.css, js/home-montage.js, assets/home/carousel/*). Built and checked this session; details in the 11-30 v3 entry below.
 
 **Open, in rough order:**
-0. Max reviews 11-30 v3 on staging: row motions iris (Alex, new), cut (Fandom, slowed), wipe (Client Brands, his current favorite); he picks one for all three rows.
+0. Max reviews 11-30 v3 on staging: row motions iris (soft, fading), cut (slower), wipe (soft, random directions); he picks one for all three rows.
 1. Questions for Max: keep the soft bottom gradient on the carousel (not in Figma)? Client Brands row image (Craftsman and Wolves) is a stand-in, no Figma frame. Montage images on all rows are stand-ins until Max picks them. Phones: no hover, rows are plain links; carousel is 16:9 on phones (was square).
 2. Max to confirm the refresh fix (11-25 v1) in Safari on staging.
 3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files (sheets are only 1200px, about 200px per logo).
@@ -19,6 +19,15 @@ Launch comes first. Post-launch ideas are parked in Project doc `claude/post-lau
 
 **How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). Headless Chrome reports hover even at phone width, so hover-only code can't be checked for phones there.
 <!-- END START HERE -->
+
+## 2026-12-01 (session 17, cont.) — Row motions round 2 (Max)
+
+- **Iris (Alex):** soft edge (140px feathered radial mask instead of a hard clip) and the image fades up over the first half of the reveal; entrance 1.3s (was .9), each image holds 1.65s (was 1.15, Max: half a second longer).
+- **Cut (Fandom):** slower: 1.3s per image (was 1.0), settle 1.2s (was .9).
+- **Wipe (Client Brands):** soft-edged wipe (30% feathered linear mask) from a different direction each image, picked at random from 8 (sides and diagonals), never repeating or reversing the last one; 1.05s; holds 1.25s.
+- Masks animate through registered CSS properties `--hm-r` / `--hm-p` (@property in styles.css, Web Animations in home-montage.js). Older frames are cleared only after the new one fully covers.
+- **Checked (Chrome 1440):** mid-reveal iris mask radial with a soft edge, opacity ramps; wipe directions seen 225, 90, 315, 270, 0; screenshots mid-motion; no page errors. Not checked in Safari (it needs @property, Safari 16.4+).
+- Still part of the pending `11-30 v3` push.
 
 ## 2026-11-30 (session 17) — 11-30 v3: carousel from Max's frames, wide hero, row motions
 
