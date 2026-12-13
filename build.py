@@ -14,7 +14,7 @@ ASSETS = '/assets/{slug}/'
 
 # Link previews + favicon (launch prep, 2026-12-13). SITE is the public address that
 # share cards point to; change it here if the site settles on www.maxspector.com.
-SITE = 'https://maxspector.com'
+SITE = 'https://www.maxspector.com'
 def share_tags(title, description, path, image, alt):
     e = lambda t: str(t).replace('&', '&amp;').replace('"', '&quot;')
     return '\n'.join([

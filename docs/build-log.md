@@ -1,29 +1,34 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-12-13, session 19)
+## START HERE (updated 2026-12-13, session 19 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `12-13 v5 – Link previews and favicon` (also carries the AVIF-checked build-log line). `12-13 v4` is pushed (53e0fff) and checked on staging.
+**Pending push:** `12-13 v6 – Homepage share text, www address` (homepage description = hero line; share cards point to www.maxspector.com). Everything before it is pushed (`12-13 v5`, 35a0b3f).
 
-**Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941.
+**Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930, not the layers stacked inside 152:941.
 
-**404 finding (staging, 2026-12-13):** with no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist, URL unchanged. A 404 page fixes this; it is on the launch list.
-
-**NEXT: LAUNCH plan, remaining items in order:** 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
-Launch fixes 1-3 are DONE (2026-12-13, entry below). Search blocking no longer needs to be switched off at launch: staging hosts send noindex by header, maxspector.com won't.
+**NEXT SESSION: LAUNCH plan, remaining items in order:**
+1. **404 page.** With no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist. Max designs layouts, so ask him for a Figma frame or his OK on a plain one built from site parts.
+2. **Analytics:** Max decides (Cloudflare Web Analytics is the no-cookie option; not yet discussed).
+3. **The switch:** back up WordPress; add www.maxspector.com and maxspector.com as custom domains on the maxspector-site Pages project; www is the main address (DECIDED Max 2026-12-13), maxspector.com redirects to it; check email (Google Workspace MX) still works; then test share cards with LinkedIn Post Inspector and the old /project/* redirects on the real domain.
+4. Consider a preview branch so pushes stop going straight live.
+Done this session: search blocking, old-site redirects, test pages removed, drafted subheads, AVIF images, link previews + favicon (entries below).
 
 **Open, in rough order:**
-- **Max to review (later): Claude-drafted subheads**, placed 2026-12-13 (marked `# Claude draft 2026-12-13, Max to review` in the yml): State of Fandom "Research into how fans behave, made to be presented: on stage, in client decks, and one stat at a time on social."; Kayu "Handmade bags from Southeast Asia. Postcards, a catalog, and packaging that feel like a trip somewhere warm."; Unite + Ignite "A capital campaign for Congregation Beth Sholom, a 100-year-old congregation. Told in print and on the glass doors of its own courtyard." Facts unchecked: Kayu bags from Southeast Asia and Beth Sholom 100 years old come from the earlier drafts, not from a source.
-0. Row motion DECIDED (Max 12-01): settle on all three rows, faster cycle. Max reviews the pace on staging.
-1. Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images on all rows and the Client Brands row image (Craftsman and Wolves, no Figma frame) are stand-ins until Max picks them. Phones: no hover, rows are plain links.
-2. Max to confirm in Safari: the refresh fix (11-25 v1) and the row motions.
-3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files.
-4. Older questions still open: Alex cover bubble cut on phones; extra Next spacing on phones; footer bottom 42 vs Figma 53; phone credit placement; "How can Alex help?" animation (11c colors, placement).
-Post-launch ideas are parked in Project doc `claude/post-launch-ideas.md`.
+- **Max to review (later): Claude-drafted subheads** (yml lines marked `# Claude draft 2026-12-13, Max to review`): State of Fandom "Research into how fans behave, made to be presented: on stage, in client decks, and one stat at a time on social."; Kayu "Handmade bags from Southeast Asia. Postcards, a catalog, and packaging that feel like a trip somewhere warm."; Unite + Ignite "A capital campaign for Congregation Beth Sholom, a 100-year-old congregation. Told in print and on the glass doors of its own courtyard." Facts unchecked: Kayu from Southeast Asia, Beth Sholom 100 years old.
+- Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images and the Client Brands row image are stand-ins until Max picks them.
+- Max to confirm in Safari: refresh fix, row motions, AVIF images.
+- Logo collections: larger layout needs the original logo files.
+- Older: Alex cover bubble cut on phones; extra Next spacing on phones; footer bottom 42 vs Figma 53; phone credit placement; "How can Alex help?" animation.
+Post-launch ideas: Project doc `claude/post-launch-ideas.md`.
 
-**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it stops between turns), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For code-only changes, tar with `--exclude=assets` too. To test `_redirects` / `_headers`: `npm i wrangler@4` in the container, `npx wrangler pages dev site --port 8788`, then curl with `-H "Host: ..."` and `--noproxy '*'`. Figma art: `download_assets` with scale 2 on the image node returns an export already clipped to its frame.
+**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (same command as Playwright), measure with Playwright + /usr/bin/google-chrome. `_redirects` / `_headers`: `npm i wrangler@4`, `npx wrangler pages dev site --port 8788`, curl with `-H "Host: ..."` and `--noproxy '*'`. New images: make the AVIF with `_scratch/launch-fixes/enc.py` (local only), then rebuild; hand-built pages: `python3 build.py --avif index about`. Live staging checks: the built-in browser (the cloud shell can't reach work.maxspector.com).
 <!-- END START HERE -->
+
+## 2026-12-13 (session 19, wrap) — Homepage share text, www
+
+- **Decided (Max):** homepage meta description and share text = the hero line "Design with purpose & play, for the benefit of people & products." **www.maxspector.com is the main address** (Max's lean; Claude agreed: the old site and its search listings already use www, so the switch changes fewer addresses). build.py `SITE` set to www; rebuilt; index/about updated. No apex addresses left in the pages.
 
 ## 2026-12-13 (session 19, cont.) — Link previews and favicon
 
