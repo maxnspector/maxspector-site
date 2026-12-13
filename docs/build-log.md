@@ -4,12 +4,16 @@
 ## START HERE (updated 2026-12-13, session 19 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `12-13 v6 – Homepage share text, www address` (homepage description = hero line; share cards point to www.maxspector.com). Everything before it is pushed (`12-13 v5`, 35a0b3f).
+**Pushed:** everything through `12-13 v6 – Homepage share text, www address` (6f318dc; checked session 20: main matches origin/main). Session 20 (2026-12-13): no 404 frame in Figma `New site design` page (checked); asked Max how to build it. **DECIDED (Max, session 20): 404 = plain page from site parts (Claude builds, Max reviews on staging); analytics = Cloudflare Web Analytics.**
+
+**Pending push:** `12-13 v7 – 404 page` (404.html + this log).
+
+**NEXT (session 20):** Max reviews the 404 on staging (https://work.maxspector.com/nope) (copy now Max's: "Four / Oh / Four" in display type, then "This page could not be found." and the link "Continue to the Homepage."); Max turns on Cloudflare Web Analytics (dash.cloudflare.com → Workers & Pages → maxspector-site → Metrics → Enable under Web Analytics; no code, snippet added on next deploy) or tells Claude to do it in the built-in browser; then THE SWITCH (item 3 below).
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930, not the layers stacked inside 152:941.
 
-**NEXT SESSION: LAUNCH plan, remaining items in order:**
-1. **404 page.** With no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist. Max designs layouts, so ask him for a Figma frame or his OK on a plain one built from site parts.
+**LAUNCH plan, remaining items in order:**
+1. **404 page (BUILT session 20, pending push/review).** With no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist. Max designs layouts, so ask him for a Figma frame or his OK on a plain one built from site parts.
 2. **Analytics:** Max decides (Cloudflare Web Analytics is the no-cookie option; not yet discussed).
 3. **The switch:** back up WordPress; add www.maxspector.com and maxspector.com as custom domains on the maxspector-site Pages project; www is the main address (DECIDED Max 2026-12-13), maxspector.com redirects to it; check email (Google Workspace MX) still works; then test share cards with LinkedIn Post Inspector and the old /project/* redirects on the real domain.
 4. Consider a preview branch so pushes stop going straight live.
@@ -25,6 +29,15 @@ Post-launch ideas: Project doc `claude/post-launch-ideas.md`.
 
 **How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (same command as Playwright), measure with Playwright + /usr/bin/google-chrome. `_redirects` / `_headers`: `npm i wrangler@4`, `npx wrangler pages dev site --port 8788`, curl with `-H "Host: ..."` and `--noproxy '*'`. New images: make the AVIF with `_scratch/launch-fixes/enc.py` (local only), then rebuild; hand-built pages: `python3 build.py --avif index about`. Live staging checks: the built-in browser (the cloud shell can't reach work.maxspector.com).
 <!-- END START HERE -->
+
+## 2026-12-13 (session 20) — 404 page; analytics choice
+
+- **Decided (Max):** 404 = plain page from site parts (no Figma frame exists; checked page `New site design`); analytics = Cloudflare Web Analytics.
+- **404.html** (hand-built, root): About's nav, menu, hero type and footer. Label "Page not found"; headline "This page doesn't exist, or it moved when the site was rebuilt." (Claude draft, Max to review); coral links Home, Alex AI, Fandom, Client Brands, About (Playfair Light 36, 28 on phones; hover Coral Hover). `noindex` meta, no share tags. All paths absolute so it works at any depth.
+- **Fix for one-screen pages:** footer-dock.js docks the footer at once on a short page, which tucks the top nav (and its +) away. On the 404 only: top nav stays, footer logo and up arrow hidden (one logo on screen, nothing to scroll). Shared code unchanged.
+- **Checked (wrangler pages dev + Playwright/Chrome):** /does-not-exist, /nope/x, /some/deep/path/x.html → status 404 with this page; /, /about 200; /project/* still 301 (so /project/anything goes home, not 404). Label and headline at 499,100 / 499,149 at 1440 and 16,100 / 16,149 at 390, same as About; logo 42,42 and + at top; menu opens; no sideways scroll; no page errors; no failed files. Not checked in Safari or on live staging.
+- **Max, same session: keep the 404** (Claude's case: old WordPress addresses will hit the new site at the switch). **Copy replaced with Max's:** headline "Four / Oh / Four" (t-display, one word per line, no label above), then "This page could not be found." (Beige) and "Continue to the Homepage." (coral link to /), both Playfair Light 36 (28 on phones); then Max: "make this smaller" → About bio style, Playfair Light 20 at all widths, 20 apart (text 459, link 506 at 1440). The five-link list is gone. Phones: headline starts at 149 like About's (it touched the logo at 100). Checked: status 404; desktop headline 499,100, text 459, link 517; phone headline 16,149; one screen, no sideways scroll, no errors.
+- **Analytics:** no code. Cloudflare docs: Workers & Pages → project → Metrics → Enable under Web Analytics; Cloudflare adds the snippet on the next deploy. Counts staging visits too (filter by hostname).
 
 ## 2026-12-13 (session 19, wrap) — Homepage share text, www
 
