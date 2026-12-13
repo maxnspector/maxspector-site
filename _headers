@@ -1,0 +1,17 @@
+# Keep staging out of search (launch prep, 2026-12-13). These hosts send
+# "noindex" with every page; maxspector.com and www.maxspector.com do not.
+https://work.maxspector.com/*
+  X-Robots-Tag: noindex
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+# The no-nav Alex interview copy repeats /alex, so it stays out of search everywhere.
+/alex-ai
+  X-Robots-Tag: noindex
+
+/alex-ai.html
+  X-Robots-Tag: noindex

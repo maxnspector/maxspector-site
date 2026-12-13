@@ -1,23 +1,35 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-12-01, session 17 wrap)
+## START HERE (updated 2026-12-13, session 19)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `12-13 v1 – New About closing line`. Details: the 2026-12-13 entry below. (`12-01 v2` is pushed, 05003eb.)
+**Pending push:** `12-13 v2 – Launch prep: search, redirects, test pages removed` (also carries the session 18 build-log wrap). `12-13 v1` is pushed (4fc4424).
 
-**Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941. Session 16 missed this.
+**Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941.
+
+**After the push, check on staging (built-in browser):** work.maxspector.com/project/events should land on Fandom's Events section; work.maxspector.com/home-reel-a should land on the homepage.
+
+**NEXT: LAUNCH plan, remaining items in order:** DRAFT copy from Max (State of Fandom, Kayu, Beth Sholom subheads); image compression (Fandom 20.8 MB, Client Brands 17.2 MB per page); og share tags + favicon; 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
+Launch fixes 1-3 are DONE (2026-12-13, entry below). Search blocking no longer needs to be switched off at launch: staging hosts send noindex by header, maxspector.com won't.
 
 **Open, in rough order:**
 0. Row motion DECIDED (Max 12-01): settle on all three rows, faster cycle. Max reviews the pace on staging.
 1. Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images on all rows and the Client Brands row image (Craftsman and Wolves, no Figma frame) are stand-ins until Max picks them. Phones: no hover, rows are plain links.
-2. Max to confirm in Safari: the refresh fix (11-25 v1) and the new row motions.
+2. Max to confirm in Safari: the refresh fix (11-25 v1) and the row motions.
 3. Logo collections: Max may lay the logos out larger in Figma; to enlarge cleanly Claude needs the original logo files.
 4. Older questions still open: Alex cover bubble cut on phones; extra Next spacing on phones; footer bottom 42 vs Figma 53; phone credit placement; "How can Alex help?" animation (11c colors, placement).
-Launch comes first. Post-launch ideas are parked in Project doc `claude/post-launch-ideas.md`.
+Post-launch ideas are parked in Project doc `claude/post-launch-ideas.md`.
 
-**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it stops between turns), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For code-only changes, tar with `--exclude=assets` too and extract over the earlier copy. Figma art: `download_assets` with scale 2 on the image node returns an export already clipped to its frame.
+**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it stops between turns), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For code-only changes, tar with `--exclude=assets` too. To test `_redirects` / `_headers`: `npm i wrangler@4` in the container, `npx wrangler pages dev site --port 8788`, then curl with `-H "Host: ..."` and `--noproxy '*'`. Figma art: `download_assets` with scale 2 on the image node returns an export already clipped to its frame.
 <!-- END START HERE -->
+
+## 2026-12-13 (session 19) — Launch fixes 1-3: search, old-site redirects, test pages
+
+- **Search.** The `noindex, nofollow` meta tag is removed from templates/case-study.html and from index, about, alex, alex-ai, fandom-brand, client-brands (no rebuild; one line each). robots.txt now allows everything. New `_headers` sends `X-Robots-Tag: noindex` on work.maxspector.com, any *.pages.dev address and preview addresses, so staging stays out of search while maxspector.com and www will be indexable with no change at the switch. /alex-ai (the no-nav interview copy, duplicates /alex) sends noindex on every host.
+- **Redirects** (`_redirects`, permanent 301): /project/fandom-brand → /fandom-brand; /project/fandom-family-brands → /fandom-brand#show-formats-and-sub-brands; /project/presentations → #presentation-design; /project/events → #events; /project/campaigns_and_content and /project/client-brands → /client-brands; each with and without the trailing slash; any other /project/* → home; /about/ → /about (/about itself is the new page). Old URL list taken from the live maxspector.com homepage links (which use www). File reordered so exact rules come before wildcard ones (Cloudflare's local server flagged the old order as slower).
+- **Test pages removed** (deleted from the repo): home-reel-a..e, campaigns, fandom-full-width, fandom-rail. Redirects: /home-reel-* → home, /campaigns → /client-brands (fandom-full-width and fandom-rail already redirected). Nothing on the site linked to them. Kept: content/campaigns.yml, fandom-full-width.yml, fandom-rail.yml (not public; /content/* redirects home). Correction to the 12-13 launch findings: _layouts.html and _arrangements-preview.html were never public (they're in .gitignore, so never pushed); case-study.html already redirects home.
+- **Checked** with Cloudflare's own local server (wrangler 4.173.1 `pages dev`): 26 redirect rules and 5 header rules parse; every redirect above returns 301 to the right address; /about, /, /fandom-brand, /client-brands, /robots.txt return 200; noindex header present for work.maxspector.com, maxspector-site.pages.dev, abc123.maxspector-site.pages.dev and /alex-ai; absent for maxspector.com and www. Not checked on the live staging site yet (this session's network can't reach it).
 
 ## 2026-12-13 — About closing line (Max)
 

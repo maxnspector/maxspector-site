@@ -1,3 +1,5 @@
-# STAGING — block all crawlers. Replace with an allow rule at public launch.
+# Search engines may crawl the whole site (launch prep, 2026-12-13).
+# Staging hosts (work.maxspector.com, *.pages.dev) and the /alex-ai interview copy
+# stay out of search through the X-Robots-Tag header in _headers.
 User-agent: *
-Disallow: /
+Allow: /

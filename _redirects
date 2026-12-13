@@ -1,10 +1,10 @@
+# Cloudflare Pages redirects. Exact addresses first, wildcard (*) rules last:
+# the first matching line wins, and exact lines are faster when they come first.
+
 # /alex-ai is the no-nav interview copy of the Alex page again (Max 2026-11-18),
 # built from content/alex-ai-share.yml. The old 301 to /alex was removed.
 
 # Working files that live in the repo but shouldn't be readable on the web (Max 2026-10-31).
-/docs/* / 302
-/content/* / 302
-/templates/* / 302
 /build.py / 302
 /case-study.html / 302
 
@@ -15,3 +15,30 @@
 # The rail test became the site layout (Max 2026-11-08).
 /fandom-rail /fandom-brand 301
 /fandom-rail.html /fandom-brand 301
+
+# Test pages removed before launch (2026-12-13).
+/campaigns /client-brands 301
+/campaigns.html /client-brands 301
+
+# Old WordPress addresses on maxspector.com (launch prep, 2026-12-13),
+# each with and without the trailing slash.
+/project/fandom-brand /fandom-brand 301
+/project/fandom-brand/ /fandom-brand 301
+/project/fandom-family-brands /fandom-brand#show-formats-and-sub-brands 301
+/project/fandom-family-brands/ /fandom-brand#show-formats-and-sub-brands 301
+/project/presentations /fandom-brand#presentation-design 301
+/project/presentations/ /fandom-brand#presentation-design 301
+/project/events /fandom-brand#events 301
+/project/events/ /fandom-brand#events 301
+/project/campaigns_and_content /client-brands 301
+/project/campaigns_and_content/ /client-brands 301
+/project/client-brands /client-brands 301
+/project/client-brands/ /client-brands 301
+/about/ /about 301
+
+# Wildcard rules.
+/docs/* / 302
+/content/* / 302
+/templates/* / 302
+/home-reel-* / 301
+/project/* / 301
