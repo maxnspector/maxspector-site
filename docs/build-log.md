@@ -4,13 +4,13 @@
 ## START HERE (updated 2026-12-13, session 19)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `12-13 v4 – Faster images (AVIF), drafted subheads`. `12-13 v3` is pushed (08cbb46).
+**Pending push:** only `12-13 v5 – Build log: AVIF checked live`. `12-13 v4` is pushed (53e0fff) and checked on staging: Client Brands serves all 49 images as AVIF (image/avif, 200), none broken, cover uses image-set, new subheads live.
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941.
 
 **404 finding (staging, 2026-12-13):** with no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist, URL unchanged. A 404 page fixes this; it is on the launch list.
 
-**NEXT: LAUNCH plan, remaining items in order:** after the v4 push, check one page on staging loads AVIF; og share tags + favicon; 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
+**NEXT: LAUNCH plan, remaining items in order:** og share tags + favicon; 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
 Launch fixes 1-3 are DONE (2026-12-13, entry below). Search blocking no longer needs to be switched off at launch: staging hosts send noindex by header, maxspector.com won't.
 
 **Open, in rough order:**
