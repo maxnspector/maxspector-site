@@ -394,7 +394,7 @@ sections:
 
 - heading: State of Fandom
   id: state-of-fandom
-  subhead: "DRAFT — Fandom's annual research report on the fan mindset, designed for the keynote stage, the sales deck, and social."
+  subhead: "Research into how fans behave, made to be presented: on stage, in client decks, and one stat at a time on social."   # Claude draft 2026-12-13, Max to review
   ground: '#294148'
   flush_bottom: true   # the 66% / 74% pair runs to the section's end
   blocks:

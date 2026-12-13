@@ -4,16 +4,17 @@
 ## START HERE (updated 2026-12-13, session 19)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** only `12-13 v3 – Build log: launch fixes checked live`. `12-13 v2` is pushed (d359f4c) and checked on staging.
+**Pending push:** `12-13 v4 – Faster images (AVIF), drafted subheads`. `12-13 v3` is pushed (08cbb46).
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941.
 
 **404 finding (staging, 2026-12-13):** with no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist, URL unchanged. A 404 page fixes this; it is on the launch list.
 
-**NEXT: LAUNCH plan, remaining items in order:** DRAFT copy from Max (State of Fandom, Kayu, Beth Sholom subheads); image compression (Fandom 20.8 MB, Client Brands 17.2 MB per page); og share tags + favicon; 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
+**NEXT: LAUNCH plan, remaining items in order:** after the v4 push, check one page on staging loads AVIF; og share tags + favicon; 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
 Launch fixes 1-3 are DONE (2026-12-13, entry below). Search blocking no longer needs to be switched off at launch: staging hosts send noindex by header, maxspector.com won't.
 
 **Open, in rough order:**
+- **Max to review (later): Claude-drafted subheads**, placed 2026-12-13 (marked `# Claude draft 2026-12-13, Max to review` in the yml): State of Fandom "Research into how fans behave, made to be presented: on stage, in client decks, and one stat at a time on social."; Kayu "Handmade bags from Southeast Asia. Postcards, a catalog, and packaging that feel like a trip somewhere warm."; Unite + Ignite "A capital campaign for Congregation Beth Sholom, a 100-year-old congregation. Told in print and on the glass doors of its own courtyard." Facts unchecked: Kayu bags from Southeast Asia and Beth Sholom 100 years old come from the earlier drafts, not from a source.
 0. Row motion DECIDED (Max 12-01): settle on all three rows, faster cycle. Max reviews the pace on staging.
 1. Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images on all rows and the Client Brands row image (Craftsman and Wolves, no Figma frame) are stand-ins until Max picks them. Phones: no hover, rows are plain links.
 2. Max to confirm in Safari: the refresh fix (11-25 v1) and the row motions.
@@ -23,6 +24,13 @@ Post-launch ideas are parked in Project doc `claude/post-launch-ideas.md`.
 
 **How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it stops between turns), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For code-only changes, tar with `--exclude=assets` too. To test `_redirects` / `_headers`: `npm i wrangler@4` in the container, `npx wrangler pages dev site --port 8788`, then curl with `-H "Host: ..."` and `--noproxy '*'`. Figma art: `download_assets` with scale 2 on the image node returns an export already clipped to its frame.
 <!-- END START HERE -->
+
+## 2026-12-13 (session 19, cont.) — Drafted subheads, AVIF images
+
+- **Subheads (Max: Claude drafts and places them, Max reviews later; on the open list).** State of Fandom, Kayu, Unite + Ignite. The yml lines carry `# Claude draft 2026-12-13, Max to review`.
+- **AVIF.** 153 AVIF files (quality 60, Pillow) sit beside the JPGs and PNGs used on the homepage, About, Alex, Fandom and Client Brands, covers, phone covers and montage art included. The originals are untouched and stay as the fallback. 20 images that were wider than their largest use (2x the slot at a 1920 window, 3x on a 390 phone) are smaller in their AVIF (e.g. sof-slide-02 1440 to 1000). One (swag-set) is skipped: AVIF saved under 10%. Script: `_scratch/launch-fixes/enc.py` (local only). Before encoding, crops of a photo, a halftone graphic and a logo sheet were compared at full size: no visible difference at q50 or q60.
+- **Markup.** build.py `avify()` wraps every /assets/ JPG or PNG `<img>` that has an .avif beside it in `<picture>` with the AVIF first, and adds `image-set()` after the plain `url()` on covers. Runs on every build; hand-built pages with `python3 build.py --avif index about`. styles.css: `picture{display:contents}`, so layout is unchanged.
+- **Checked (Playwright + Chrome, old HTML vs new, 1440 and 390):** every image loads, all served as AVIF except SVGs, the webp laptop mockup and swag-set; every image box and every page height identical; no page errors; covers use image-set. Image bytes per page at 1440: homepage 3.39 → 1.40 MB, Alex 4.63 → 1.87, Fandom 10.31 → 4.74, Client Brands 12.51 → 5.73, About 0.11 → 0.05. Videos not included (they load only when played). Not checked in Safari or in a browser without AVIF.
 
 ## 2026-12-13 (session 19) — Launch fixes 1-3: search, old-site redirects, test pages
 

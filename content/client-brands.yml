@@ -242,7 +242,7 @@ sections:
       alt: Client logos and marks
       aspect: 1/1
 - heading: Kayu
-  subhead: 'DRAFT — A brand world for handmade bags from Southeast Asia: postcards, catalog, and packaging.'
+  subhead: 'Handmade bags from Southeast Asia. Postcards, a catalog, and packaging that feel like a trip somewhere warm.'   # Claude draft 2026-12-13, Max to review
   ground: cream
   blocks:
   - layout: full
@@ -273,7 +273,7 @@ sections:
       aspect: 2400/1553
     space: 14
 - heading: Unite + Ignite
-  subhead: 'DRAFT — A campaign brand for Congregation Beth Sholom, a 100-year-old congregation: brochure, courtyard and capital campaign.'
+  subhead: 'A capital campaign for Congregation Beth Sholom, a 100-year-old congregation. Told in print and on the glass doors of its own courtyard.'   # Claude draft 2026-12-13, Max to review
   ground: cream
   blocks:
   - layout: full

@@ -11,6 +11,33 @@ import sys, yaml, pathlib, re
 ROOT = pathlib.Path(__file__).parent
 ASSETS = '/assets/{slug}/'
 
+
+# AVIF (launch prep, 2026-12-13): every /assets/ JPG or PNG that has a same-named .avif
+# beside it is served as <picture> with the AVIF first and the original as the fallback
+# for browsers without AVIF. Covers (CSS backgrounds) get image-set() after the plain
+# url(), so browsers that can't read image-set keep the original. `picture` is
+# display:contents in styles.css, so the <img> lays out exactly as before.
+# Make the .avif files with _scratch/launch-fixes/enc.py (Pillow, quality 60).
+_PIC_IMG = re.compile(r'<img\b[^>]*?\bsrc="(/assets/[^"]+\.(?:jpe?g|png))"[^>]*>', re.I)
+def _avif_of(url):
+    a = re.sub(r'\.(jpe?g|png)$', '.avif', url, flags=re.I)
+    return a if (ROOT / a.lstrip('/')).exists() else None
+def avify(html):
+    def pic(m):
+        a = _avif_of(m.group(1))
+        if not a or html[max(0, m.start() - 60):m.start()].rstrip().endswith('type="image/avif">'):
+            return m.group(0)
+        return f'<picture><source srcset="{a}" type="image/avif">{m.group(0)}</picture>'
+    html = _PIC_IMG.sub(pic, html)
+    def bg(m):
+        url, rest = m.group(2), m.group(3)
+        a = _avif_of(url)
+        if not a: return m.group(0)
+        ext = 'png' if url.lower().endswith('png') else 'jpeg'
+        return (f"{m.group(1)}url('{url}'){rest};{m.group(1)}image-set(url('{a}') type('image/avif'), "
+                f"url('{url}') type('image/{ext}')){rest}")
+    return re.sub(r"(background-image:)url\('(/assets/[^']+\.(?:jpe?g|png))'\)((?:!important)?)(?!;background-image:image-set)", bg, html)
+
 def esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
@@ -524,6 +551,7 @@ def build(slug):
         out = out.replace('</head>', f'<style>\n{page["css"]}\n</style>\n</head>', 1)
     # `output:` names the published file (and so the URL) if it differs from the content file.
     dest = ROOT / f"{page.get('output', slug)}.html"
+    out = avify(out)
     dest.write_text(out)
     n_img = out.count('<img src="/assets/'); n_vid = out.count('<video')
     print(f'built {dest.name}  —  {len(page["sections"])} sections, {n_img} images, {n_vid} videos')
@@ -555,6 +583,11 @@ def check_home_links():
 
 
 if __name__ == '__main__':
+    # `python3 build.py --avif index about` adds the AVIF <picture> wrappers to hand-built pages.
+    if sys.argv[1:2] == ['--avif']:
+        for name in sys.argv[2:]:
+            f = ROOT / f'{name}.html'; f.write_text(avify(f.read_text())); print('avif:', f.name)
+        sys.exit()
     slugs = sys.argv[1:] or ['fandom-brand']
     for slug in slugs:
         build(slug)
