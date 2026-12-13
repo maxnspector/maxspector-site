@@ -4,7 +4,7 @@
 ## START HERE (updated 2026-12-01, session 17 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** `12-01 v2 – Settle motion on all rows, tighter footer gap` (also carries the session-17 build-log wrap). Details: the 2026-12-01 (session 18) entry below.
+**Pending push:** `12-13 v1 – New About closing line`. Details: the 2026-12-13 entry below. (`12-01 v2` is pushed, 05003eb.)
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941. Session 16 missed this.
 
@@ -18,6 +18,12 @@ Launch comes first. Post-launch ideas are parked in Project doc `claude/post-lau
 
 **How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it stops between turns), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For code-only changes, tar with `--exclude=assets` too and extract over the earlier copy. Figma art: `download_assets` with scale 2 on the image node returns an export already clipped to its frame.
 <!-- END START HERE -->
+
+## 2026-12-13 — About closing line (Max)
+
+- **Locked (Max):** "I work with teams that explore unusual ideas, work unsolvable problems, and make life better for humans." Replaces "If you're trying something that's never been done, working an unsolvable problem, or making someone's life better, let's talk." Max dropped the old line because the reader-addressed "If you're…, let's talk" shape is all over designers' LinkedIn profiles and reads as AI-written; he wants a first-person statement, without "my mission is" (the page already opens with "My purpose is").
+- about.html only (`.ab-lead` above the footer); no other page carried the line. Checked: 2 lines at 1440 (was 3), 3 lines at 390, no sideways scroll, no page errors.
+
 
 ## 2026-12-01 (session 18) — Three new row motions, homepage footer gap
 
