@@ -4,13 +4,13 @@
 ## START HERE (updated 2026-12-13, session 19)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pending push:** only `12-13 v5 – Build log: AVIF checked live`. `12-13 v4` is pushed (53e0fff) and checked on staging: Client Brands serves all 49 images as AVIF (image/avif, 200), none broken, cover uses image-set, new subheads live.
+**Pending push:** `12-13 v5 – Link previews and favicon` (also carries the AVIF-checked build-log line). `12-13 v4` is pushed (53e0fff) and checked on staging.
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930 (his crops, captions, text colors), not the layers stacked inside 152:941.
 
 **404 finding (staging, 2026-12-13):** with no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist, URL unchanged. A 404 page fixes this; it is on the launch list.
 
-**NEXT: LAUNCH plan, remaining items in order:** og share tags + favicon; 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
+**NEXT: LAUNCH plan, remaining items in order:** 404 page; analytics (Max to decide); then the switch: back up WordPress, add maxspector.com + www as custom domains on the maxspector-site Pages project, redirect one to the other (old site uses www), check email still works. Consider a preview branch so pushes stop going straight live.
 Launch fixes 1-3 are DONE (2026-12-13, entry below). Search blocking no longer needs to be switched off at launch: staging hosts send noindex by header, maxspector.com won't.
 
 **Open, in rough order:**
@@ -24,6 +24,14 @@ Post-launch ideas are parked in Project doc `claude/post-launch-ideas.md`.
 
 **How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (start it in the same command as Playwright; it stops between turns), measure with Playwright + /usr/bin/google-chrome (getBoundingClientRect, not eyeballing). For code-only changes, tar with `--exclude=assets` too. To test `_redirects` / `_headers`: `npm i wrangler@4` in the container, `npx wrangler pages dev site --port 8788`, then curl with `-H "Host: ..."` and `--noproxy '*'`. Figma art: `download_assets` with scale 2 on the image node returns an export already clipped to its frame.
 <!-- END START HERE -->
+
+## 2026-12-13 (session 19, cont.) — Link previews and favicon
+
+- **Decided (Max):** each page's share card uses its own cover; the homepage uses the first carousel slide (Alex keynote); favicon is the circle MAX monogram.
+- **Files (assets/share/):** alex.jpg, fandom-brand.jpg, client-brands.jpg, home.jpg (1200x630 center crops of the covers / carousel slide 1, JPG q84, 103-241 KB; LinkedIn doesn't read AVIF); favicon.svg (copy of Max_logo_icon_01.svg, coral), favicon-32.png, apple-touch-icon.png (180, coral mark on Dark #25341B). About uses home.jpg (it has no cover). /alex-ai uses alex.jpg.
+- **Markup:** build.py `share_tags()` + `{{SHARE}}` in templates/case-study.html after the description: favicon links, og:type/site_name/title/description/url/image (+ width, height, alt), twitter:card summary_large_image. Title and description come from each content file; `share:` / `share_alt:` keys in the yml. index.html and about.html got the same 13 lines once (hand-built). Diffs: 13 lines added per page, nothing else changed.
+- **Host:** `SITE = 'https://maxspector.com'` in build.py. The old WordPress site uses www as its main address; decide apex vs www at the switch and change SITE if needed (one line, then rebuild + rerun on index/about). Share cards can't be tested until maxspector.com serves the new site; test then with LinkedIn's Post Inspector.
+- **Open for Max:** the homepage meta description still says "Design across brand and product, for people and purpose." (older line, not the current hero); it is now also the share-card text.
 
 ## 2026-12-13 (session 19, cont.) — Drafted subheads, AVIF images
 

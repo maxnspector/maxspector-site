@@ -12,6 +12,27 @@ ROOT = pathlib.Path(__file__).parent
 ASSETS = '/assets/{slug}/'
 
 
+# Link previews + favicon (launch prep, 2026-12-13). SITE is the public address that
+# share cards point to; change it here if the site settles on www.maxspector.com.
+SITE = 'https://maxspector.com'
+def share_tags(title, description, path, image, alt):
+    e = lambda t: str(t).replace('&', '&amp;').replace('"', '&quot;')
+    return '\n'.join([
+        '<link rel="icon" href="/assets/share/favicon.svg" type="image/svg+xml" />',
+        '<link rel="icon" href="/assets/share/favicon-32.png" sizes="32x32" type="image/png" />',
+        '<link rel="apple-touch-icon" href="/assets/share/apple-touch-icon.png" />',
+        '<meta property="og:type" content="website" />',
+        '<meta property="og:site_name" content="Max Spector" />',
+        f'<meta property="og:title" content="{e(title)}" />',
+        f'<meta property="og:description" content="{e(description)}" />',
+        f'<meta property="og:url" content="{SITE}{path}" />',
+        f'<meta property="og:image" content="{SITE}/assets/share/{image}" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        f'<meta property="og:image:alt" content="{e(alt)}" />',
+        '<meta name="twitter:card" content="summary_large_image" />'])
+
+
 # AVIF (launch prep, 2026-12-13): every /assets/ JPG or PNG that has a same-named .avif
 # beside it is served as <picture> with the AVIF first and the original as the fallback
 # for browsers without AVIF. Covers (CSS backgrounds) get image-set() after the plain
@@ -491,6 +512,8 @@ def build(slug):
                  # `lead:` is one headless section placed directly after the intro.
                  ('INTRO', intro(page) + ('\n\n' + section(page['lead'], art) if page.get('lead') else '')),
                  ('SECTIONS', '\n\n'.join(section(s, art) for s in page['sections'])),
+                 ('SHARE', share_tags(page['title'], page['description'], '/' + str(page.get('output', slug)),
+                                      page.get('share', f"{page.get('output', slug)}.jpg"), page.get('share_alt', page['title']))),
                  ('NEXT', ''), ('FOOTER', (ROOT / 'templates' / 'footer.html').read_text().replace('<!--NEXT-->\n', next_up(page, site)))]:
         out = out.replace('{{%s}}' % k, v)
     # `frames: off` at the top of a content file drops the hairline round every piece.

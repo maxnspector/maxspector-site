@@ -9,6 +9,7 @@
 title: Client Brands — Max Spector
 description: 'Brand identities for independent clients: Coffee Cultures, Verve Coffee Roasters, Venus Spirits, Craftsman and Wolves, The Brownie & Madam Optical Co., Kayu and Congregation Beth Sholom.'
 cover: cover-kayu.jpg
+share_alt: "Kayu postcard: a yellow handmade bag under palm leaves"   # link-preview image is assets/share/client-brands.jpg
 frames: 'off'
 style: wide          # full-width layout, the site design (Max 2026-10-31)
 layout: rail         # sticky label rail, the site layout (Max 2026-11-08)
