@@ -1,12 +1,14 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-12-13, session 23 wrap)
+## START HERE (updated 2026-12-13, session 24 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
 **THE SITE IS LIVE at https://www.maxspector.com** (switched session 21, 2026-12-13). maxspector.com 301s to www (Cloudflare Redirect Rule "maxspector.com to www (301)", query string kept). work.maxspector.com stays as noindex staging. **Every push now goes straight to the live site.**
 
-**Pushed:** everything through `12-13 v10 – New menu, gentler wide hero, tighter rows` (1759c3d; session 22: overlay menu, wide hero option C, 28px homepage rows). Unpushed: this wrap's log edits only (`12-13 v11 – Build log wrap`). Not yet checked on the live site. Pushes go straight to main and the live site; work.maxspector.com is not a step before live.
+**Pushed:** everything through `12-13 v15 – Venus barrel photo, Kayu line` (9f58d22). Unpushed: this wrap only (`12-13 v16 – Build log wrap`). Pushes go straight to main and the live site. **v13 to v15 checked live (session 24):** pages carry the new barrel square, Kayu line, cb-venus and the new Fandom order; all 7 new files return 200; no page errors.
+
+**SESSION 24 (2026-12-13), WRAPPED. NEXT SESSION:** (1) Max refreshes the homepage in LinkedIn Post Inspector; (2) Safari check (refresh fix, row motions, AVIF, 404, new hovers); (3) the open list below. Fandom 20 original RECEIVED (no longer waiting). Session 24 details are in the SESSION 24 paragraph just below.
 
 **Done session 21:** WordPress backed up (UpdraftPlus → Dropbox `WordPress backup 2026-12-13`, incl. db.gz); custom domains www + apex added to Pages project maxspector-site; redirect rule; checked live (apex→www with path+query, old /project/* redirects, 404, no noindex on real domain, /alex-ai noindex); Max checked email and LinkedIn card; homepage title "Max Spector — Designer · Builder". Old site = DreamHost, Boris's account (Max guest user); canceling it is Boris's call. UNDO for the switch: remove the 2 custom domains, A www and @ back to 173.236.247.115 (proxied), delete the redirect rule.
 
