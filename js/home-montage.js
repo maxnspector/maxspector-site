@@ -4,7 +4,9 @@
    first image. Motion (Max 12-01, session 18, picked from settle / dissolve / reveal): settle on
    every row: each image fades in while easing from 103% to 100%, then holds briefly.
    (Iris / cut / wipe were rejected earlier the same day as too cute.)
-   Touch screens and reduced motion: no montage, no custom cursor; the image is a link. */
+   Touch screens and reduced motion: no montage, no custom cursor; the image is a link.
+   Video frames (Max 12-13, Fandom row): an .mp4 in data-montage plays muted from the start
+   and holds until it ends, then the montage moves on; stills hold for STEP. */
 (function(){
   const canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -16,32 +18,40 @@
     const pill=link.querySelector('.hm-cursor');
     const urls=(link.dataset.montage||'').split(',').filter(Boolean);
     let frames=null,i=-1,z=2,timer=null,first=null,leave=null;
+    const isVid=u=>/\.mp4(\?|$)/i.test(u);
 
     // The row image stays underneath. Montage frames (fetched on the first hover) play on
     // top of it; the last frame is a copy of the row image so the loop comes back round.
     function build(){
-      frames=urls.concat([cover.currentSrc||cover.src]).map(u=>{const im=new Image();im.src=u;im.alt='';
-        im.className='hm-frame';im.decoding='async';link.insertBefore(im,pill);return im;});
+      frames=urls.concat([cover.currentSrc||cover.src]).map(u=>{let im;
+        if(isVid(u)){im=document.createElement('video');im.muted=true;im.playsInline=true;im.preload='auto';
+          im.setAttribute('muted','');im.setAttribute('playsinline','');im.src=u;}
+        else{im=new Image();im.alt='';im.decoding='async';im.src=u;}
+        im.className='hm-frame';im.setAttribute('aria-hidden','true');link.insertBefore(im,pill);return im;});
     }
     function show(n){
       i=n;const el=frames[i];el.style.zIndex=++z;
+      if(el.tagName==='VIDEO'){try{el.currentTime=0;}catch(e){}const pr=el.play();if(pr)pr.catch(()=>{});}
       el.classList.remove('on');void el.offsetWidth;el.classList.add('on');   // restart its motion
       if(el._a)el._a.cancel();
       el._a=el.animate([{opacity:0,transform:'scale(1.03)'},{opacity:1,transform:'scale(1)'}],
                        {duration:DUR,easing:'cubic-bezier(.33,0,.2,1)',fill:'forwards'});
-      setTimeout(()=>{if(frames[i]===el)frames.forEach(f=>{if(f!==el){f.classList.remove('on');if(f._a){f._a.cancel();f._a=null;}}});},DUR+80);   // only after the new one fully covers
+      setTimeout(()=>{if(frames[i]===el)frames.forEach(f=>{if(f!==el){f.classList.remove('on');if(f._a){f._a.cancel();f._a=null;}if(f.tagName==='VIDEO')f.pause();}});},DUR+80);   // only after the new one fully covers
     }
+    // How long a frame stays before the next: stills STEP; a video until it has played through.
+    function hold(el){return el.tagName==='VIDEO'&&el.duration>0?Math.max(STEP,el.duration*1000):STEP;}
+    function next(n){show(n);timer=setTimeout(()=>next((i+1)%frames.length),hold(frames[n]));}
     function start(){
       if(!frames)build();
       clearTimeout(leave);link.classList.remove('hm-leaving');
-      clearInterval(timer);clearTimeout(first);
-      first=setTimeout(()=>{show(0);timer=setInterval(()=>show((i+1)%frames.length),STEP);},DELAY);
+      clearTimeout(timer);clearTimeout(first);
+      first=setTimeout(()=>next(0),DELAY);
     }
     function stop(){
-      clearInterval(timer);clearTimeout(first);timer=null;
+      clearTimeout(timer);clearTimeout(first);timer=null;
       if(!frames)return;
       link.classList.add('hm-leaving');           // fade whatever is showing back to the row image
-      leave=setTimeout(()=>{link.classList.remove('hm-leaving');frames.forEach(f=>{f.classList.remove('on');f.style.zIndex='';if(f._a){f._a.cancel();f._a=null;}});i=-1;z=2;},400);
+      leave=setTimeout(()=>{link.classList.remove('hm-leaving');frames.forEach(f=>{f.classList.remove('on');f.style.zIndex='';if(f._a){f._a.cancel();f._a=null;}if(f.tagName==='VIDEO')f.pause();});i=-1;z=2;},400);
     }
 
     if(canHover){

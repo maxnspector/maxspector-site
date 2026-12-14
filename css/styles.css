@@ -1028,7 +1028,7 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
    (217 from the carousel) and the last its 107 below (167 to the footer icons). Desktop only. */
 @media (min-width:861px){ .home .hr:has(+ .hr){padding-bottom:14px;} .home .hr + .hr{padding-top:14px;} }
 .home .hm{grid-column:5 / -1;position:relative;display:block;overflow:hidden;aspect-ratio:var(--ar);background:var(--bg-soft);color:inherit;}
-.home .hm img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
+.home .hm img,.home .hm video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;}
 .home .hm-cover{transition:transform 1.4s var(--ease);}
 .home .hm-hover .hm-cover{transform:scale(1.03);}
 .home .hm-frame{opacity:0;}
