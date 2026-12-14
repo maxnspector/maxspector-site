@@ -10,8 +10,8 @@
 (function(){
   const canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  const STEP=1800;   // ms from one image to the next (was 2800; Max: cycle more quickly)
-  const DUR=1200;    // ms each image's entrance takes (was 1400)
+  const STEP=1200;   // ms from one image to the next (Max 12-13: quicker again; was 1800, before that 2800)
+  const DUR=850;     // ms each image's entrance takes (was 1200)
   const DELAY=300;                                        // ms after hover before the first image starts
   document.querySelectorAll('.hm').forEach(link=>{
     const cover=link.querySelector('.hm-cover');
