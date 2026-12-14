@@ -6,7 +6,7 @@
    (Iris / cut / wipe were rejected earlier the same day as too cute.)
    Touch screens and reduced motion: no montage, no custom cursor; the image is a link.
    Video frames (Max 12-13, Fandom row): an .mp4 in data-montage plays muted from the start
-   and holds until it ends, then the montage moves on; stills hold for STEP. */
+   for STEP only (a snippet, same time as a still), then the montage moves on. */
 (function(){
   const canHover=matchMedia('(hover:hover) and (pointer:fine)').matches;
   const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -39,7 +39,8 @@
       setTimeout(()=>{if(frames[i]===el)frames.forEach(f=>{if(f!==el){f.classList.remove('on');if(f._a){f._a.cancel();f._a=null;}if(f.tagName==='VIDEO')f.pause();}});},DUR+80);   // only after the new one fully covers
     }
     // How long a frame stays before the next: stills STEP; a video until it has played through.
-    function hold(el){return el.tagName==='VIDEO'&&el.duration>0?Math.max(STEP,el.duration*1000):STEP;}
+    // Max 12-13: videos no longer play through; each shows a STEP-long snippet like a still.
+    function hold(el){return STEP;}
     function next(n){show(n);timer=setTimeout(()=>next((i+1)%frames.length),hold(frames[n]));}
     function start(){
       if(!frames)build();
