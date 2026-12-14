@@ -150,12 +150,11 @@ sections:
     - img: v2/caw-hero-landscape.jpg
       alt: Craftsman and Wolves wordmark over the Rebel Within, a muffin with a soft-cooked egg inside
       aspect: 2048/1169
-  - layout: grid-2   # Max 2026-11-01: jars + interior, two across; widths set so both share one height
-    wide: {cols: 1.112fr 1fr}
+  - layout: grid-2   # Max 2026-11-01: jars + interior, two across
     items:
-    - img: v2/caw-jars-03.jpg   # CAW_jars_02.jpg full frame, uncropped (2026-12-13; was a square crop)
+    - img: v2/caw-jars-02.jpg   # CAW_jars_02.jpg, square crop. Max 2026-12-13: keep square (full frame tried and reverted; looks better square)
       alt: Craftsman and Wolves jar labels
-      aspect: 2572/2312
+      aspect: 1200/1200
     - img: v2/caw-interior.jpg   # Max 2026-11-01: CAW_interior_01.jpg
       alt: Inside the Craftsman and Wolves shop, pastry case under a wood-beamed ceiling
       aspect: 1/1
@@ -228,9 +227,9 @@ sections:
     space: 14
   - layout: full
     items:
-    - img: v2/kayu-packaging.jpg
+    - img: v2/kayu-packaging-2.jpg   # Max 2026-12-13: presentation title and footer text cropped off
       alt: Kayu packaging
-      aspect: 2400/1553
+      aspect: 2400/1447
     space: 14
 - heading: Unite + Ignite
   subhead: 'A capital campaign for Congregation Beth Sholom, a 100-year-old congregation. Told in print and on the glass doors of its own courtyard.'   # Claude draft 2026-12-13, Max to review
