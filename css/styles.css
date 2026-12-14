@@ -1061,3 +1061,8 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 @media (prefers-reduced-motion:reduce){
   .home .hc .slide.active img,.home .hm-hover .hm-cover{transform:none;}
 }
+
+/* MENU OPEN hover (Max 2026-12-13): logo and X go Dark #25341B on hover, the same as the menu text,
+   on every page (beats the coral-hover rules above for the closed nav). */
+html body.menu-open .nav .nav-inner > a:hover .monogram{color:var(--bg);}
+html body.menu-open .nav .menu-btn:hover span{background:var(--bg);}
