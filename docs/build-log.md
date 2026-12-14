@@ -1,12 +1,14 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-12-13, session 24 wrap)
+## START HERE (updated 2026-12-13, session 25 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
 **THE SITE IS LIVE at https://www.maxspector.com** (switched session 21, 2026-12-13). maxspector.com 301s to www (Cloudflare Redirect Rule "maxspector.com to www (301)", query string kept). work.maxspector.com stays as noindex staging. **Every push now goes straight to the live site.**
 
-**Pushed:** everything through `12-13 v15 – Venus barrel photo, Kayu line` (9f58d22). Unpushed: this wrap only (`12-13 v16 – Build log wrap`). Pushes go straight to main and the live site. **v13 to v15 checked live (session 24):** pages carry the new barrel square, Kayu line, cb-venus and the new Fandom order; all 7 new files return 200; no page errors.
+**Pushed:** everything through `12-13 v20 – Core asset sheets unboxed, Brownie & Madam last` (198b30a). Unpushed: `12-13 v21 – Full Venus barrel and CAW jars, build log wrap` (venus-barrel-4 full frame, caw-jars-03 full frame with jars + interior sharing one height, client-brands.yml comment fixes, this wrap). Pushes go straight to main and the live site.
+
+**SESSION 25 (2026-12-13), WRAPPED.** v17 Alex row cover (montage/alex-cover-2). v18 Alex hover = keynote, social (alex-1), phone, Verify, tote (alex-keynote/-phone/-verify/-tote, cropped to 913:547 from repo originals; subway alex-2 and slide grid alex-3 out) + hover videos play a STEP-long snippet (home-montage.js hold() = STEP). v19 Fandom hover order: grid, Love of Fans, GS video, cosplay, Fandom 20. v20 CC + Venus core-asset sheets as `layout: full`, aspect 2200/1625 (band and bg/pad removed; Max's files carry the padding); Brownie & Madam last. **RULE (Max, stated sharply): NO square rule for header images; every image at its own proportions; mixed rows share one height (`wide: {cols: …fr …fr}`).** Claude had cited a stale 11-01 comment as a rule and cropped Max's wide barrel to a square; both fixed. Audit: all 49 Client Brands slots match their files. Not confirmed as Max's framing (sources not in Dropbox Case Study Files): verve-glass-sq, bs-logo-sq, bs-history-sq. v17-v20 not yet checked live. NEXT: push v21, check v17-v21 live, Safari, then the open list.
 
 **SESSION 24 (2026-12-13), WRAPPED. NEXT SESSION:** (1) Max refreshes the homepage in LinkedIn Post Inspector; (2) Safari check (refresh fix, row motions, AVIF, 404, new hovers); (3) the open list below. Fandom 20 original RECEIVED (no longer waiting). Session 24 details are in the SESSION 24 paragraph just below.
 

@@ -1,6 +1,6 @@
 # CLIENT BRANDS — a Collection, built 2026-10-23 in Nick Pattison's board format:
 # REVISED 2026-10-25 (Max): each project opens on a full-width hero at the art's own shape,
-# then half-width tiles (square or near-square, ratio per project), plus extra full-width
+# then half-width tiles (each at its own proportions), plus extra full-width
 # pieces where the art is strong and landscape. 14px between pieces. Art: assets/client-brands/v2,
 # cut by _scratch/cb/make_cb2.py.
 # Cover: Kayu postcard "The sun filtered" (Max 2026-10-25; tried Beth Sholom Unity, then Verve window). Archetypes removed (Max 2026-10-23).
@@ -72,7 +72,7 @@ sections:
     items:
     - img: v2/verve-glass-sq.jpg
       alt: Verve logo on the cafe window
-      aspect: 1/1   # square crop for the split header (Max 2026-11-01)
+      aspect: 1/1
   - layout: full
     items:
     - img: v2/verve-hero-mosaic.jpg   # Max 2026-10-29: Shinjuku tile floor is the hero
@@ -136,9 +136,9 @@ sections:
     space: 14
   - layout: full   # right half of the two-column header (Max 2026-11-01)
     items:
-    - img: v2/venus-barrel-2.jpg   # Max 2026-12-13: new barrel photo (VSP_logo_barrel_FB.jpg), square crop centered on the logo
+    - img: v2/venus-barrel-4.jpg   # Max 2026-12-13: VSP_logo_barrel_FB.jpg, full frame, uncropped (2048x1208 resized to 1826x1077)
       alt: Venus Spirits logo branded on a barrel head
-      aspect: 1/1   # square crop for the split header (Max 2026-11-01)
+      aspect: 2048/1208
 - heading: Craftsman and Wolves
   head: split
   split_block: 4
@@ -150,11 +150,12 @@ sections:
     - img: v2/caw-hero-landscape.jpg
       alt: Craftsman and Wolves wordmark over the Rebel Within, a muffin with a soft-cooked egg inside
       aspect: 2048/1169
-  - layout: grid-2   # Max 2026-11-01: jars + interior, two across
+  - layout: grid-2   # Max 2026-11-01: jars + interior, two across; widths set so both share one height
+    wide: {cols: 1.112fr 1fr}
     items:
-    - img: v2/caw-jars-02.jpg   # Max 2026-11-01: newest file, CAW_jars_02.jpg, center square crop
+    - img: v2/caw-jars-03.jpg   # CAW_jars_02.jpg full frame, uncropped (2026-12-13; was a square crop)
       alt: Craftsman and Wolves jar labels
-      aspect: 1200/1200
+      aspect: 2572/2312
     - img: v2/caw-interior.jpg   # Max 2026-11-01: CAW_interior_01.jpg
       alt: Inside the Craftsman and Wolves shop, pastry case under a wood-beamed ceiling
       aspect: 1/1
