@@ -6,15 +6,15 @@ Read only this block at session start. Everything below is history: search it (g
 
 **Pushed:** everything through `12-13 v6 – Homepage share text, www address` (6f318dc; checked session 20: main matches origin/main). Session 20 (2026-12-13): no 404 frame in Figma `New site design` page (checked); asked Max how to build it. **DECIDED (Max, session 20): 404 = plain page from site parts (Claude builds, Max reviews on staging); analytics = Cloudflare Web Analytics.**
 
-**Pending push:** `12-13 v7 – 404 page` (404.html + this log).
+**Pushed:** `12-13 v7 – 404 page` (6653cd2); checked live on staging (built-in browser): https://work.maxspector.com/nope returns status 404 with the Four / Oh / Four page, link goes to /.
 
-**NEXT (session 20):** Max reviews the 404 on staging (https://work.maxspector.com/nope) (copy now Max's: "Four / Oh / Four" in display type, then "This page could not be found." and the link "Continue to the Homepage."); Max turns on Cloudflare Web Analytics (dash.cloudflare.com → Workers & Pages → maxspector-site → Metrics → Enable under Web Analytics; no code, snippet added on next deploy) or tells Claude to do it in the built-in browser; then THE SWITCH (item 3 below).
+**NEXT (session 20):** Max reviews the 404 on staging (https://work.maxspector.com/nope) (copy now Max's: "Four / Oh / Four" in display type, then "This page could not be found." and the link "Continue to the Homepage."); **Web Analytics ENABLED** (Claude, built-in browser, Max's OK, 2026-12-13): dash.cloudflare.com → Workers & Pages → maxspector-site → Metrics now reads "Web analytics is enabled"; Cloudflare: takes effect on the next deployment (check the beacon `static.cloudflareinsights.com/beacon.min.js` appears in staging page source after the next push). Then THE SWITCH (item 3 below).
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930, not the layers stacked inside 152:941.
 
 **LAUNCH plan, remaining items in order:**
 1. **404 page (BUILT session 20, pending push/review).** With no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist. Max designs layouts, so ask him for a Figma frame or his OK on a plain one built from site parts.
-2. **Analytics:** Max decides (Cloudflare Web Analytics is the no-cookie option; not yet discussed).
+2. **Analytics: DONE** (Cloudflare Web Analytics enabled 2026-12-13).
 3. **The switch:** back up WordPress; add www.maxspector.com and maxspector.com as custom domains on the maxspector-site Pages project; www is the main address (DECIDED Max 2026-12-13), maxspector.com redirects to it; check email (Google Workspace MX) still works; then test share cards with LinkedIn Post Inspector and the old /project/* redirects on the real domain.
 4. Consider a preview branch so pushes stop going straight live.
 Done this session: search blocking, old-site redirects, test pages removed, drafted subheads, AVIF images, link previews + favicon (entries below).
