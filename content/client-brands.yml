@@ -51,8 +51,8 @@ sections:
   - layout: bleed   # Max 2026-10-29: art smaller, its background runs edge to edge
     class: band
     items:
-    - img: v2/cc-assets.jpg
-      bg: '#FFFFFF'
+    - img: v2/cc-assets-2.jpg   # Max 2026-12-13: new Core_assets_CC_04 (badge icon); its ground is #F7F7F1, so the band matches
+      bg: '#F7F7F1'
       pad: 3
       alt: 'Coffee Cultures core assets: primary trademark, secondary icon, brand colors and typefaces'
       aspect: 1440/800
@@ -134,7 +134,7 @@ sections:
   - layout: bleed   # Max 2026-10-29: art smaller, its background runs edge to edge
     class: band
     items:
-    - img: v2/venus-assets.jpg
+    - img: v2/venus-assets-2.jpg   # Max 2026-12-13: new Core_assets_Venus_02
       bg: '#EEF7F6'
       pad: 3
       alt: 'Venus Spirits core assets: primary trademark, secondary icon, brand colors and typefaces'
@@ -243,7 +243,7 @@ sections:
       alt: Client logos and marks
       aspect: 1/1
 - heading: Kayu
-  subhead: 'Handmade bags from Southeast Asia. Postcards, a catalog, and packaging that feel like a trip somewhere warm.'   # Claude draft 2026-12-13, Max to review
+  subhead: 'Woven straw, carved wood and shell, made by hand across Southeast Asia using techniques passed down for generations. Warm light, palm shade, and an easy kind of elegance.'   # Claude draft v2 2026-12-13 (Max: brand, not deliverables), Max to review
   ground: cream
   blocks:
   - layout: full
