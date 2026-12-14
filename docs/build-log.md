@@ -20,6 +20,7 @@ Read only this block at session start. Everything below is history: search it (g
 The built-in browser is signed in to Cloudflare (Max signed in 2026-12-13).
 
 **Open, in rough order:**
+- NEW (Max 2026-12-13, session 21): new dropdown/overlay menu design, Figma `odEzaPK4VKQPfLnkOLnCdc` node 192:272 (https://www.figma.com/design/odEzaPK4VKQPfLnkOLnCdc/Portfolio-site-2026---v1?node-id=192-272). Coral ground, logo top left, + top right, rows of small caps label (CASE STUDY / CASE STUDY / COLLECTION / INFORMATION) beside large Playfair titles (Alex AI, Fandom, Client Brands, About; About smaller). Build from the node with get_design_context first; read [[project_nav_system]] before touching nav CSS. Not started.
 - Max to review (later): Claude-drafted subheads (yml lines marked `# Claude draft 2026-12-13, Max to review`): State of Fandom, Kayu, Unite + Ignite. Facts unchecked: Kayu from Southeast Asia, Beth Sholom 100 years old.
 - Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images and the Client Brands row image are stand-ins until Max picks them.
 - Max to confirm in Safari: refresh fix, row motions, AVIF images, 404 page.
