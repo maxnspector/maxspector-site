@@ -2,6 +2,8 @@
 
 <!-- START HERE -->
 ## START HERE (updated 2026-12-13, session 25 wrap)
+**SESSION 26 (2026-12-13): v22 PUSHED (edd6447). v17-v22 CHECKED LIVE at www.maxspector.com (built-in browser, 1440):** Client Brands: Venus barrel venus-barrel-4 1826x1077 shown 903x533 (whole frame), CC + Venus asset sheets 903x667 at file proportions, CAW jars caw-jars-02 square 438x438, Kayu packaging kayu-packaging-2 with no presentation text, Brownie & Madam last, 0 broken images, 0 page errors. Homepage: Alex row cover alex-cover-2, Alex hover keynote/social/phone/Verify/tote; Fandom hover grid, Love of Fans, cosplay, Fandom 20 (GS video lives in fandom-brand/, its slot not checked); all 19 montage files 200; css/js carry ?v= tags; 0 errors. Still open: Safari check (Max), Post Inspector refresh (Max), open list. [stated] LOCKED Max 12-13, Unite + Ignite subhead: "Capital campaign for Congregation Beth Sholom, a 100-year-old San Francisco temple and community." (client-brands.yml + rebuild; page diff = that line only).
+
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
 **THE SITE IS LIVE at https://www.maxspector.com** (switched session 21, 2026-12-13). maxspector.com 301s to www (Cloudflare Redirect Rule "maxspector.com to www (301)", query string kept). work.maxspector.com stays as noindex staging. **Every push now goes straight to the live site.**
@@ -26,7 +28,7 @@ Read only this block at session start. Everything below is history: search it (g
 - Overlay menu (session 22): built, pending push and Max review. DECIDED Max: keep the X when open (Figma + was an oversight). Phone layout is Claude's (no Figma frame), Max to review live.
 - Homepage hero on wide windows: DONE session 22 (option C), pending push with the menu.
 - Phones: homepage rows keep the old spacing (ask Max if he wants 28 there too). On scroll-up the nav logo sits over the Alex AI row title (seen in Max's screenshot, not changed).
-- Max to review (later): Claude-drafted subheads (yml lines marked `# Claude draft 2026-12-13, Max to review`): State of Fandom, Kayu, Unite + Ignite. Facts unchecked: Kayu from Southeast Asia, Beth Sholom 100 years old.
+- Max to review (later): Claude-drafted subhead State of Fandom (yml line marked `# Claude draft 2026-12-13, Max to review`). Kayu and Unite + Ignite are now Max's own lines (locked).
 - Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images and the Client Brands row image are stand-ins until Max picks them.
 - Max to confirm in Safari: refresh fix, row motions, AVIF images, 404 page.
 - Logo collections: larger layout needs the original logo files.
