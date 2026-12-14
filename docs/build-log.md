@@ -1,33 +1,33 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-12-13, session 19 wrap)
+## START HERE (updated 2026-12-13, session 20 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
-**Pushed:** everything through `12-13 v6 – Homepage share text, www address` (6f318dc; checked session 20: main matches origin/main). Session 20 (2026-12-13): no 404 frame in Figma `New site design` page (checked); asked Max how to build it. **DECIDED (Max, session 20): 404 = plain page from site parts (Claude builds, Max reviews on staging); analytics = Cloudflare Web Analytics.**
-
-**Pushed:** `12-13 v7 – 404 page` (6653cd2); checked live on staging (built-in browser): https://work.maxspector.com/nope returns status 404 with the Four / Oh / Four page, link goes to /.
-
-**NEXT (session 20):** Max reviews the 404 on staging (https://work.maxspector.com/nope) (copy now Max's: "Four / Oh / Four" in display type, then "This page could not be found." and the link "Continue to the Homepage."); **Web Analytics ENABLED** (Claude, built-in browser, Max's OK, 2026-12-13): dash.cloudflare.com → Workers & Pages → maxspector-site → Metrics now reads "Web analytics is enabled"; Cloudflare: takes effect on the next deployment (check the beacon `static.cloudflareinsights.com/beacon.min.js` appears in staging page source after the next push). Then THE SWITCH (item 3 below).
+**Pushed:** everything through `12-13 v8 – Build log: 404 live, analytics on` (a24f89f). Unpushed: this wrap's log edits only (ride the next push).
 
 **Rule learned:** homepage carousel slides come from Max's separate `Carousel N` frames beside Figma 152:930, not the layers stacked inside 152:941.
 
-**LAUNCH plan, remaining items in order:**
-1. **404 page (BUILT session 20, pending push/review).** With no 404.html, Cloudflare Pages shows the homepage (status 200) at any address that doesn't exist. Max designs layouts, so ask him for a Figma frame or his OK on a plain one built from site parts.
-2. **Analytics: DONE** (Cloudflare Web Analytics enabled 2026-12-13).
-3. **The switch:** back up WordPress; add www.maxspector.com and maxspector.com as custom domains on the maxspector-site Pages project; www is the main address (DECIDED Max 2026-12-13), maxspector.com redirects to it; check email (Google Workspace MX) still works; then test share cards with LinkedIn Post Inspector and the old /project/* redirects on the real domain.
-4. Consider a preview branch so pushes stop going straight live.
-Done this session: search blocking, old-site redirects, test pages removed, drafted subheads, AVIF images, link previews + favicon (entries below).
+**Done session 20:** 404 page (live on staging, status 404, Max's copy); Cloudflare Web Analytics on (beacon in staging source). Launch items 1 and 2 are DONE.
+
+**NEXT SESSION: THE SWITCH (last launch item), step by step, one at a time with Max:**
+1. DONE session 21 (2026-12-13): WordPress backed up with UpdraftPlus (already installed) to Dropbox `Spector Documents/Art & Design/Spector/Max Spector.../Max Spector Website 2025/WordPress backup 2026-12-13` (db.gz, others, plugins, themes, uploads, uploads2). Findings: old site is on DreamHost shared hosting (173.236.247.115); the DreamHost account is Boris's ('Boris's Account'), Max is a guest user with domain + database access only, so canceling old hosting is Boris's call. WordPress lives under /blog/ (www.maxspector.com/blog/wp-admin); check old /blog/ links after the switch. DNS today: apex, www, ftp, ssh A → 173.236.247.115; mysql A → 208.113.245.148; Google CNAMEs (calendar, docs, mail, sites, start) + MX; work CNAME → maxspector-site.pages.dev. Only apex and www should change.
+2. DONE session 21 (2026-12-13, Max OK'd, Claude in built-in browser): custom domains www.maxspector.com and maxspector.com added to Pages project maxspector-site; Cloudflare replaced A www/@ 173.236.247.115 with CNAME → maxspector-site.pages.dev. Redirect Rule 'maxspector.com to www (301)' (template 'Redirect from root to WWW': https://maxspector.com/* → https://www.maxspector.com/${1}, preserve query string ON). CHECKED LIVE in built-in browser: www serves new site; maxspector.com/about?utm_source=test → www/about?utm_source=test; /project/fandom-brand/ and apex /project/presentations/ → /fandom-brand; /nope/x 404; no X-Robots-Tag on /, /about, /alex; /alex-ai noindex; /blog/ now 404 (old WP admin gone from this address). Dashboard still said 'Verifying' for both right after (site already served). UNDO: remove the two custom domains, set A www and @ back to 173.236.247.115 (proxied), delete the redirect rule.
+   (original plan:) Add www.maxspector.com and maxspector.com as custom domains on the maxspector-site Pages project (dash.cloudflare.com → Workers & Pages → maxspector-site → Custom domains). www is the main address (DECIDED Max 2026-12-13); maxspector.com redirects to it. Check existing DNS records first; don't touch the Google Workspace MX records.
+3. Email CHECKED by Max 2026-12-13 (hotmail → max@maxspector.com arrived). LinkedIn Post Inspector on https://www.maxspector.com/: card shows carousel slide 1 + title 'Max Spector — Design across brand & product' (DECIDED Max 2026-12-13: title now 'Max Spector — Designer · Builder' in <title> + og:title, pending push `12-13 v9`; then re-Inspect in Post Inspector); warning: description under 100 characters (hero line, not shown in card). Original step: Check email still works; check www and apex serve the new site, indexable (no noindex header).
+4. Test share cards with LinkedIn Post Inspector and the old /project/* redirects on the real domain.
+5. Consider a preview branch so pushes stop going straight live.
+The built-in browser is signed in to Cloudflare (Max signed in 2026-12-13).
 
 **Open, in rough order:**
-- **Max to review (later): Claude-drafted subheads** (yml lines marked `# Claude draft 2026-12-13, Max to review`): State of Fandom "Research into how fans behave, made to be presented: on stage, in client decks, and one stat at a time on social."; Kayu "Handmade bags from Southeast Asia. Postcards, a catalog, and packaging that feel like a trip somewhere warm."; Unite + Ignite "A capital campaign for Congregation Beth Sholom, a 100-year-old congregation. Told in print and on the glass doors of its own courtyard." Facts unchecked: Kayu from Southeast Asia, Beth Sholom 100 years old.
+- Max to review (later): Claude-drafted subheads (yml lines marked `# Claude draft 2026-12-13, Max to review`): State of Fandom, Kayu, Unite + Ignite. Facts unchecked: Kayu from Southeast Asia, Beth Sholom 100 years old.
 - Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images and the Client Brands row image are stand-ins until Max picks them.
-- Max to confirm in Safari: refresh fix, row motions, AVIF images.
+- Max to confirm in Safari: refresh fix, row motions, AVIF images, 404 page.
 - Logo collections: larger layout needs the original logo files.
 - Older: Alex cover bubble cut on phones; extra Next spacing on phones; footer bottom 42 vs Figma 53; phone credit placement; "How can Alex help?" animation.
 Post-launch ideas: Project doc `claude/post-launch-ideas.md`.
 
-**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `python3 -m http.server` (same command as Playwright), measure with Playwright + /usr/bin/google-chrome. `_redirects` / `_headers`: `npm i wrangler@4`, `npx wrangler pages dev site --port 8788`, curl with `-H "Host: ..."` and `--noproxy '*'`. New images: make the AVIF with `_scratch/launch-fixes/enc.py` (local only), then rebuild; hand-built pages: `python3 build.py --avif index about`. Live staging checks: the built-in browser (the cloud shell can't reach work.maxspector.com).
+**How to preview:** tar the repo (exclude .git, _scratch, _to_delete, _contact-sheets) into `_scratch/<task>/site.tgz`, stage it, extract in the cloud container, serve with `npx wrangler pages dev site --port 8788` (needed for 404, _redirects, _headers; curl with `--noproxy '*'`) and measure with Playwright + /usr/bin/google-chrome. Note: /project/* redirects home, so test 404s with other paths (e.g. /nope/x). New images: `_scratch/launch-fixes/enc.py` (local only), then rebuild; hand-built pages: `python3 build.py --avif index about`. Live staging checks: the built-in browser.
 <!-- END START HERE -->
 
 ## 2026-12-13 (session 20) — 404 page; analytics choice
