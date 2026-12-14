@@ -48,14 +48,11 @@ sections:
       alt: A customer sitting beneath the Coffee Cultures mural wall
       aspect: 1200/1200
     space: 14
-  - layout: bleed   # Max 2026-10-29: art smaller, its background runs edge to edge
-    class: band
+  - layout: full   # Max 2026-12-13: sheet carries its own padding, placed like any other image (band removed)
     items:
-    - img: v2/cc-assets-2.jpg   # Max 2026-12-13: new Core_assets_CC_04 (badge icon); its ground is #F7F7F1, so the band matches
-      bg: '#F7F7F1'
-      pad: 3
+    - img: v2/cc-assets-2.jpg   # Max 2026-12-13: new Core_assets_CC_04 (badge icon)
       alt: 'Coffee Cultures core assets: primary trademark, secondary icon, brand colors and typefaces'
-      aspect: 1440/800
+      aspect: 2200/1625
     space: 14
   - layout: full   # right half of the two-column header (Max 2026-11-01)
     items:
@@ -131,14 +128,11 @@ sections:
       alt: Close-up of the Venus aquavit label
       aspect: 1200/960
     space: 14
-  - layout: bleed   # Max 2026-10-29: art smaller, its background runs edge to edge
-    class: band
+  - layout: full   # Max 2026-12-13: sheet carries its own padding, placed like any other image (band removed)
     items:
     - img: v2/venus-assets-2.jpg   # Max 2026-12-13: new Core_assets_Venus_02
-      bg: '#EEF7F6'
-      pad: 3
       alt: 'Venus Spirits core assets: primary trademark, secondary icon, brand colors and typefaces'
-      aspect: 1440/800
+      aspect: 2200/1625
     space: 14
   - layout: full   # right half of the two-column header (Max 2026-11-01)
     items:
@@ -186,42 +180,6 @@ sections:
     items:
     - img: v2/caw-logo.jpg
       alt: Craftsman and Wolves monogram over the pastry counter
-      aspect: 1200/1200
-- heading: The Brownie & Madam Optical Co.
-  head: split
-  split_block: 3
-  subhead: '"A bespoke experience that nods to a bygone era, when crafted products and good service were the norm."'
-  ground: '#32342A'
-  cite: Entrepreneur Magazine
-  blocks:
-  - layout: full
-    items:
-    - img: v2/bm-hero.jpg
-      alt: Glasses in a Brownie & Madam case
-      aspect: 1920/1107
-  - layout: grid-3
-    class: keep-row
-    items:
-    - img: v2/bm-card.jpg
-      alt: Our House mission card in a shipping box
-      aspect: 1200/1200
-    - img: v2/bm-chart.jpg
-      alt: 'Eye chart: Well behaved women seldom make history'
-      aspect: 1200/1200
-    - img: v2/bm-poster.jpg
-      alt: 'Poster: Well-behaved women seldom make history'
-      aspect: 1200/1200
-    space: 14
-  - layout: full
-    items:
-    - img: v2/bm-logo.jpg
-      alt: Brownie & Madam Optical Co. logo on yellow
-      aspect: 1800/842
-    space: 14
-  - layout: full   # right half of the two-column header (Max 2026-11-01)
-    items:
-    - img: v2/bm-box.jpg
-      alt: Brownie & Madam Optical Co. shipping box
       aspect: 1200/1200
 - heading: Logotypes & Lockups
   subhead: The full combination, as most brands present themselves.
@@ -310,3 +268,39 @@ sections:
       alt: 'Brochure spread: A bright and secure future'
       aspect: 2400/1600
     space: 14
+- heading: The Brownie & Madam Optical Co.
+  head: split
+  split_block: 3
+  subhead: '"A bespoke experience that nods to a bygone era, when crafted products and good service were the norm."'
+  ground: '#32342A'
+  cite: Entrepreneur Magazine
+  blocks:
+  - layout: full
+    items:
+    - img: v2/bm-hero.jpg
+      alt: Glasses in a Brownie & Madam case
+      aspect: 1920/1107
+  - layout: grid-3
+    class: keep-row
+    items:
+    - img: v2/bm-card.jpg
+      alt: Our House mission card in a shipping box
+      aspect: 1200/1200
+    - img: v2/bm-chart.jpg
+      alt: 'Eye chart: Well behaved women seldom make history'
+      aspect: 1200/1200
+    - img: v2/bm-poster.jpg
+      alt: 'Poster: Well-behaved women seldom make history'
+      aspect: 1200/1200
+    space: 14
+  - layout: full
+    items:
+    - img: v2/bm-logo.jpg
+      alt: Brownie & Madam Optical Co. logo on yellow
+      aspect: 1800/842
+    space: 14
+  - layout: full   # right half of the two-column header (Max 2026-11-01)
+    items:
+    - img: v2/bm-box.jpg
+      alt: Brownie & Madam Optical Co. shipping box
+      aspect: 1200/1200
