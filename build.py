@@ -444,7 +444,7 @@ def intro(p):
             '    </div>\n  </div>\n</section>')
 
 # NEXT UP (Max 2026-10-25): every case study / collection ends by pointing on to the
-# next one in menu order (wrapping round). Items need `kind:` in site.yml.
+# next one in menu order (wrapping round). Items need `kind:` in site.yml; About (`small:`) is left out.
 # Footer Next arrow (Max 2026-11-07, Figma 110:2001): the Figma "down arrow" turned to
 # point right, drawn in currentColor so it can take the hover color.
 ARROW_R = ('<svg class="arrow-r" viewBox="0 0 29.061 13.7886" width="29.06" height="13.79" aria-hidden="true">'
@@ -454,7 +454,7 @@ ARROW_R = ('<svg class="arrow-r" viewBox="0 0 29.061 13.7886" width="29.06" heig
 def next_up(page, site):
     if page.get('nav') == 'standalone' or page.get('next') is False:
         return ''
-    items = [n for n in site['nav'] if n.get('kind')]
+    items = [n for n in site['nav'] if n.get('kind') and not n.get('small')]
     me = '/' + str(page.get('output', page.get('_slug'))) + '.html'
     hrefs = [n['href'] for n in items]
     if me not in hrefs and page.get('_extends'):
@@ -465,6 +465,14 @@ def next_up(page, site):
     # Max 2026-11-07 (Figma 110:2001): Next sits in the footer row, not above it.
     return (f'  <a class="next-link" href="{n["href"]}"><span class="foot-k next-k">Next</span>'
             f'<span class="next-title">{esc(n["label"])}</span>{ARROW_R}</a>\n')
+
+def menu_link(n, current=False):
+    """One overlay-menu row (Figma 192:272): small caps kind beside the large title."""
+    cls = ' class="ov-small"' if n.get('small') else ''
+    cur = ' aria-current="page"' if current else ''
+    return (f'    <a href="{n["href"]}"{cls}{cur}><span class="ov-k">{n.get("kind", "")}</span>'
+            f'<span class="ov-t">{n["label"]}</span></a>')
+
 
 def build(slug):
     _alt['n'] = 0          # each page starts its own alternation
@@ -504,7 +512,7 @@ def build(slug):
         # the label over the title: this page's kind in the menu (Case Study / Collection)
         base_href = '/' + str(page.get('_extends', slug)) + '.html'
         page['_kind'] = next((n['kind'] for n in site['nav'] if n.get('kind') and n['href'] == base_href), 'Case Study')
-    nav = '\n'.join(f'    <a href="{n["href"]}">{n["label"]}</a>' for n in site['nav'])
+    nav = '\n'.join(menu_link(n) for n in site['nav'])
     out = (ROOT / 'templates' / 'case-study.html').read_text()
     for k, v in [('TITLE', page['title']), ('DESCRIPTION', page['description']),
                  ('COVER', ASSETS.format(slug=art) + page['cover']), ('NAV', nav),

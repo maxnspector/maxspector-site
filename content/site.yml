@@ -10,5 +10,7 @@ nav:
   kind: Collection
 - label: About
   href: '/about.html'
+  kind: Information
+  small: true
 footer_left: '&copy; Max Spector 2026'
 footer_right: <a href="mailto:max@maxspector.com">Email</a> &nbsp;&middot;&nbsp; <a href="https://www.linkedin.com/in/maxspector/">LinkedIn</a>
