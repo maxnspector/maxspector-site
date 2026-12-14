@@ -142,7 +142,7 @@ sections:
     space: 14
   - layout: full   # right half of the two-column header (Max 2026-11-01)
     items:
-    - img: v2/venus-barrel-sq.jpg
+    - img: v2/venus-barrel-2.jpg   # Max 2026-12-13: new barrel photo (VSP_logo_barrel_FB.jpg), square crop centered on the logo
       alt: Venus Spirits logo branded on a barrel head
       aspect: 1/1   # square crop for the split header (Max 2026-11-01)
 - heading: Craftsman and Wolves
@@ -243,7 +243,7 @@ sections:
       alt: Client logos and marks
       aspect: 1/1
 - heading: Kayu
-  subhead: 'Woven straw, carved wood and shell, made by hand across Southeast Asia using techniques passed down for generations. Warm light, palm shade, and an easy kind of elegance.'   # Claude draft v2 2026-12-13 (Max: brand, not deliverables), Max to review
+  subhead: 'A California label built to keep Southeast Asian handcraft alive, with artisans paid a living wage. Natural materials, old techniques, and modern lines.'   # Max 2026-12-13
   ground: cream
   blocks:
   - layout: full
