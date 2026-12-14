@@ -1,20 +1,23 @@
 # maxspector.com rebuild — build log
 
 <!-- START HERE -->
-## START HERE (updated 2026-12-13, session 21 wrap)
+## START HERE (updated 2026-12-13, session 22 wrap)
 Read only this block at session start. Everything below is history: search it (grep) when a detail is needed, don't read it whole. Replace this block at every wrap.
 
 **THE SITE IS LIVE at https://www.maxspector.com** (switched session 21, 2026-12-13). maxspector.com 301s to www (Cloudflare Redirect Rule "maxspector.com to www (301)", query string kept). work.maxspector.com stays as noindex staging. **Every push now goes straight to the live site.**
 
-**Pushed:** everything through `12-13 v9 – Homepage title, build log: site live` (Max confirmed new title in Post Inspector). Unpushed: this wrap's log edits only.
+**Pushed:** everything through `12-13 v10 – New menu, gentler wide hero, tighter rows` (1759c3d; session 22: overlay menu, wide hero option C, 28px homepage rows). Unpushed: this wrap's log edits only (`12-13 v11 – Build log wrap`). Not yet checked on the live site. Pushes go straight to main and the live site; work.maxspector.com is not a step before live.
 
 **Done session 21:** WordPress backed up (UpdraftPlus → Dropbox `WordPress backup 2026-12-13`, incl. db.gz); custom domains www + apex added to Pages project maxspector-site; redirect rule; checked live (apex→www with path+query, old /project/* redirects, 404, no noindex on real domain, /alex-ai noindex); Max checked email and LinkedIn card; homepage title "Max Spector — Designer · Builder". Old site = DreamHost, Boris's account (Max guest user); canceling it is Boris's call. UNDO for the switch: remove the 2 custom domains, A www and @ back to 173.236.247.115 (proxied), delete the redirect rule.
 
-**Session 22 (2026-12-13): new overlay menu BUILT from Figma 192:272, pending push `12-13 v10 – New menu, gentler wide hero, tighter rows` (also carries the hero and row-gap changes below).** Details in the session 22 entry below. Waiting on Max: review on the live site after the push; two questions (open-state + vs X; phone layout). Also still: recheck dash custom domains (both said "Verifying" right after setup though the site worked); consider a preview branch now that pushes go live.
+**Session 23 (2026-12-13): v10 menu looked broken live (kind label and title run together, old sizes). Cause: Cloudflare sends /css and /js with `max-age=14400` (4 h) while pages are `max-age=0`, so browsers paired the new page with the OLD styles.css. Not a design bug: Figma 192:272 matches the code. FIX BUILT, pending push `12-13 v12 – Menu fix: new styles load right after a push`: build.py `stamp_assets()` adds `?v=<8-char hash>` to every /css and /js link in all root pages + templates on every build (`python3 build.py --stamp` after hand edits to CSS/JS). Checked: rebuild keeps tags; live server serves new CSS at the tagged address. ALSO in v12 [stated Max 12-13]: phone menu moved right to line up with the logo: `.overlay nav` padding-left = `clamp(24px,3.4vw,48px)` (same as `.nav-inner` on phones; was 16-28 depending on page). Measured at 375/393/700 on index, alex, about: logo and menu both at 24.**
+
+**NEXT SESSION:** check v10 on the live site (built-in browser); Max reviews it live and in Safari; then the open list below. **Session 22 (2026-12-13), WRAPPED: new overlay menu BUILT from Figma 192:272, pending push `12-13 v10 – New menu, gentler wide hero, tighter rows` (also carries the hero and row-gap changes below).** Details in the session 22 entry below. Waiting on Max: review on the live site after the push; two questions (open-state + vs X; phone layout). Also still: recheck dash custom domains (both said "Verifying" right after setup though the site worked); consider a preview branch now that pushes go live.
 
 **Open, in rough order:**
 - Overlay menu (session 22): built, pending push and Max review. DECIDED Max: keep the X when open (Figma + was an oversight). Phone layout is Claude's (no Figma frame), Max to review live.
 - Homepage hero on wide windows: DONE session 22 (option C), pending push with the menu.
+- Phones: homepage rows keep the old spacing (ask Max if he wants 28 there too). On scroll-up the nav logo sits over the Alex AI row title (seen in Max's screenshot, not changed).
 - Max to review (later): Claude-drafted subheads (yml lines marked `# Claude draft 2026-12-13, Max to review`): State of Fandom, Kayu, Unite + Ignite. Facts unchecked: Kayu from Southeast Asia, Beth Sholom 100 years old.
 - Questions for Max: keep the soft dark bottom gradient on the Cream-caption slides (not in Figma)? Montage images and the Client Brands row image are stand-ins until Max picks them.
 - Max to confirm in Safari: refresh fix, row motions, AVIF images, 404 page.

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/styles.css?v=3df34030" />
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('rows-anim');</script>
 <style>
 /* ABOUT v3 (Max 2026-11-08, Figma 113:2575). Wide 12-col grid via body.home.
@@ -170,8 +170,8 @@ overlay.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{overlay
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.14});
 document.querySelectorAll('.reveal,.rise-in').forEach(el=>io.observe(el));
 </script>
-<script src="/js/row-in.js" defer></script>
-<script src="/js/footer-dock.js" defer></script>
-<script src="/js/nav-up.js" defer></script>
+<script src="/js/row-in.js?v=32f2a722" defer></script>
+<script src="/js/footer-dock.js?v=9e63edef" defer></script>
+<script src="/js/nav-up.js?v=1c9524fe" defer></script>
 </body>
 </html>

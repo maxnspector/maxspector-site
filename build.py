@@ -613,11 +613,42 @@ def check_home_links():
         print('slideshow links: all land')
 
 
+# CACHE TAGS (2026-12-13): Cloudflare tells browsers to keep /css and /js files for
+# 4 hours, but pages are always fetched fresh. After a push, visitors could get the new
+# page with the OLD stylesheet (the broken menu Max saw after 12-13 v10). Each page now
+# links /css/styles.css?v=<hash of the file>, so a changed file gets a new address and
+# is fetched at once; an unchanged one stays cached. Runs on every build, all pages.
+def stamp_assets():
+    import hashlib
+    tag = {}
+    def ver(path):
+        if path not in tag:
+            f = ROOT / path.lstrip('/')
+            tag[path] = hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else None
+        return tag[path]
+    pat = re.compile(r'((?:href|src)=")(/(?:css|js)/[^"?#]+)(?:\?v=[0-9a-f]*)?(")')
+    def sub(m):
+        v = ver(m.group(2))
+        return f'{m.group(1)}{m.group(2)}?v={v}{m.group(3)}' if v else m.group(0)
+    files = sorted(ROOT.glob('*.html')) + sorted((ROOT / 'templates').glob('*.html'))
+    changed = []
+    for f in files:
+        old = f.read_text(); new = pat.sub(sub, old)
+        if new != old:
+            f.write_text(new); changed.append(f.name)
+    print('cache tags:', ', '.join(changed) if changed else 'all current')
+
+
 if __name__ == '__main__':
     # `python3 build.py --avif index about` adds the AVIF <picture> wrappers to hand-built pages.
     if sys.argv[1:2] == ['--avif']:
         for name in sys.argv[2:]:
             f = ROOT / f'{name}.html'; f.write_text(avify(f.read_text())); print('avif:', f.name)
+        stamp_assets()
+        sys.exit()
+    # `python3 build.py --stamp` only refreshes the cache tags (after editing CSS or JS by hand).
+    if sys.argv[1:2] == ['--stamp']:
+        stamp_assets()
         sys.exit()
     slugs = sys.argv[1:] or ['fandom-brand']
     for slug in slugs:
@@ -631,3 +662,4 @@ if __name__ == '__main__':
         if isinstance(v, dict) and v.get('follows_base') and v.get('extends') in slugs:
             build(f.stem)
     check_home_links()
+    stamp_assets()

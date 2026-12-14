@@ -139,7 +139,7 @@ body.menu-open .menu-btn span{background:var(--paper-2);}
 .overlay .ov-small .ov-k{letter-spacing:1.2px;}
 .overlay .ov-small .ov-t{font-variation-settings:'wght' 450,'opsz' 40,'wdth' 100;font-size:clamp(24px, 3.75vw, 54px);letter-spacing:-.015em;}
 @media (max-width:860px){
-  .overlay nav{padding-left:var(--wide-edge);gap:40px;}
+  .overlay nav{padding-left:clamp(24px,3.4vw,48px);gap:40px;} /* Max 12-13: left edge lines up with the logo (same clamp as .nav-inner on phones) */
   .overlay a{flex-direction:column;align-items:flex-start;gap:14px;}
   .overlay .ov-k{width:auto;}
   .overlay .ov-t{font-size:48px;}
