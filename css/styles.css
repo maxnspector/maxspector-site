@@ -1044,6 +1044,9 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
   text-box-trim:trim-both;text-box-edge:cap alphabetic;}
 .home .hm-arr{display:block;width:9.24px;height:9.47px;margin:1.4px;transform:rotate(-135deg);}
 .home .hm-hover .hm-cursor{opacity:1;scale:1;}
+/* Same Open pill on the carousel (Max 12-14): shows over a slide, hides over the play button and arrows */
+.home .hc-live .slides,.home .hc-live .slide,.home .hc-live .slide *{cursor:none;}
+.home .hc-live.hc-on .hc-cursor{opacity:1;scale:1;}
 .home .hr:has(.hm:hover) .h-title{color:var(--coral);}
 @media (max-width:860px){
   .home .h-hero-inner{grid-column:1;}

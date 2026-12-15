@@ -75,9 +75,9 @@ sections:
       aspect: 1/1
   - layout: full
     items:
-    - img: v2/verve-hero-mosaic.jpg   # Max 2026-10-29: Shinjuku tile floor is the hero
+    - img: v2/verve-mosaic-crop.jpg   # Max 2026-12-14: same crop as the homepage hover (home/montage/cb-verve.jpg, 1600x959, from Verve_logo_mosaic_02.jpg)
       alt: Verve Coffee Roasters logo set in gold into a black-and-white tile mosaic floor, Shinjuku
-      aspect: 3/2
+      aspect: 1600/959
   - layout: grid-3
     class: keep-row
     items:

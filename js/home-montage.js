@@ -67,3 +67,23 @@
     }
   });
 })();
+
+/* Carousel Open pill (Max 2026-12-14): the same pill as the rows. It follows the pointer over a
+   slide (the slide is the link) and hides over the play button, the arrows and the label, which
+   keep the normal cursor. Touch screens: no pill. */
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  const sl=document.querySelector('.hc-slider'),pill=sl&&sl.querySelector('.hc-cursor');
+  if(!pill)return;
+  sl.classList.add('hc-live');
+  let tx=0,ty=0,x=0,y=0,raf=0,on=false;
+  const loop=()=>{x+=(tx-x)*.28;y+=(ty-y)*.28;pill.style.transform=`translate(${x}px,${y}px) translate(-50%,-50%)`;
+    raf=(on||Math.abs(tx-x)+Math.abs(ty-y)>.5)?requestAnimationFrame(loop):0;};
+  function at(e,jump){const r=sl.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(jump){x=tx;y=ty;}
+    const over=!!e.target.closest('.slide');
+    if(over!==on){on=over;sl.classList.toggle('hc-on',on);}
+    if(!raf)raf=requestAnimationFrame(loop);}
+  sl.addEventListener('pointerenter',e=>at(e,true));
+  sl.addEventListener('pointermove',e=>at(e,!on));
+  sl.addEventListener('pointerleave',()=>{on=false;sl.classList.remove('hc-on');});
+})();
