@@ -136,9 +136,9 @@ sections:
     space: 14
   - layout: full   # right half of the two-column header (Max 2026-11-01)
     items:
-    - img: v2/venus-barrel-4.jpg   # Max 2026-12-13: VSP_logo_barrel_FB.jpg, full frame, uncropped (2048x1208 resized to 1826x1077)
+    - img: v2/venus-barrel-5.jpg   # Max 2026-12-14: VSP_logo_barrel_FB_02.jpg, full frame, uncropped (upload 2576x1432 resized to 1826x1015; copy in _scratch/uploads)
       alt: Venus Spirits logo branded on a barrel head
-      aspect: 2048/1208
+      aspect: 2576/1432
 - heading: Craftsman and Wolves
   head: split
   split_block: 4
