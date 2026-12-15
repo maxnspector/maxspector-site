@@ -178,9 +178,9 @@ sections:
     space: 14
   - layout: full   # right half of the two-column header: the logo-on-cafe image (Max 2026-11-01)
     items:
-    - img: v2/caw-logo.jpg
-      alt: Craftsman and Wolves monogram over the pastry counter
-      aspect: 1200/1200
+    - img: v2/caw-logo-2.jpg   # Max 2026-12-14: CAW_logo_hero_2026_01.jpg, full frame, uncropped (2074x1383 resized to 1826x1218; copy in _scratch/uploads)
+      alt: Craftsman and Wolves monogram over the cafe interior, toned olive
+      aspect: 2074/1383
 - heading: Logotypes & Lockups
   subhead: The full combination, as most brands present themselves.
   ground: white
