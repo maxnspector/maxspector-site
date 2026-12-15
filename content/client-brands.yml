@@ -56,9 +56,9 @@ sections:
     space: 14
   - layout: full   # right half of the two-column header (Max 2026-11-01)
     items:
-    - img: v2/cc-sign.jpg
+    - img: v2/cc-sign-2.jpg   # Max 2026-12-14: Coffee-Cultures-73_02.jpg, full frame, uncropped (upload 2576x1682 resized to 1826x1192; copy in _scratch/uploads)
       alt: Hanging wooden Coffee Cultures sign outside the cafe
-      aspect: 1200/1200
+      aspect: 2576/1682
 - heading: Verve Coffee Roasters
   subhead: The logo that launched a single-origin revolutionary and pioneer in coffee's third wave.
   ground: '#433C2A'
@@ -252,9 +252,9 @@ sections:
     space: 14
   - layout: full
     items:
-    - img: v2/bs-unity.jpg
-      alt: 'Brochure spread: Let us merge our lights in unity'
-      aspect: 2400/1600
+    - img: v2/bs-unity-screen.jpg   # Max 2026-12-14: the homepage carousel mockup (cb-unite-ignite.jpg, Max's Figma crop) replaces the brochure spread
+      alt: 'Unite + Ignite campaign art on an LED screen: Let us merge our lights in unity'
+      aspect: 2400/1349
     space: 14
   - layout: full
     items:
@@ -301,6 +301,6 @@ sections:
     space: 14
   - layout: full   # right half of the two-column header (Max 2026-11-01)
     items:
-    - img: v2/bm-box.jpg
+    - img: v2/bm-box-2.jpg   # Max 2026-12-14: BM_02.jpg, full frame, uncropped (1920x1107 resized to 1826x1053)
       alt: Brownie & Madam Optical Co. shipping box
-      aspect: 1200/1200
+      aspect: 1920/1107
