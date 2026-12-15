@@ -145,11 +145,6 @@ sections:
   subhead: Created to turn tradition on its head. A city of pedants and epicures nodded its head in approval.
   ground: cream
   blocks:
-  - layout: full   # Max 2026-11-01: new landscape hero, first full-width image after the header
-    items:
-    - img: v2/caw-hero-landscape.jpg
-      alt: Craftsman and Wolves wordmark over the Rebel Within, a muffin with a soft-cooked egg inside
-      aspect: 2048/1169
   - layout: grid-2   # Max 2026-11-01: jars + interior, two across
     items:
     - img: v2/caw-jars-02.jpg   # CAW_jars_02.jpg, square crop. Max 2026-12-13: keep square (full frame tried and reverted; looks better square)
@@ -158,6 +153,11 @@ sections:
     - img: v2/caw-interior.jpg   # Max 2026-11-01: CAW_interior_01.jpg
       alt: Inside the Craftsman and Wolves shop, pastry case under a wood-beamed ceiling
       aspect: 1/1
+  - layout: full   # Max 2026-11-01: landscape hero. Max 2026-12-14: moved down one row, below jars + interior
+    items:
+    - img: v2/caw-hero-landscape.jpg
+      alt: Craftsman and Wolves wordmark over the Rebel Within, a muffin with a soft-cooked egg inside
+      aspect: 2048/1169
   - layout: grid-2   # monogram + wolf (Max's separate files)
     items:
     - img: v2/caw-monogram.jpg
