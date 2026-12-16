@@ -146,8 +146,9 @@ body.menu-open .menu-btn span{background:var(--paper-2);}
   .overlay .ov-small .ov-t{font-size:32px;}
 }
 .overlay.open a{opacity:1;transform:none;}
-.overlay.open a:nth-child(1){transition-delay:.10s;}.overlay.open a:nth-child(2){transition-delay:.15s;}
-.overlay.open a:nth-child(3){transition-delay:.20s;}.overlay.open a:nth-child(4){transition-delay:.25s;}
+/* Stagger delays apply to the entrance only (opacity, transform), never to the hover color (Max 12-15: hover was laggy). Order matches .overlay a transition list. */
+.overlay.open a:nth-child(1){transition-delay:.10s,.10s,0s;}.overlay.open a:nth-child(2){transition-delay:.15s,.15s,0s;}
+.overlay.open a:nth-child(3){transition-delay:.20s,.20s,0s;}.overlay.open a:nth-child(4){transition-delay:.25s,.25s,0s;}
 
 /* ============================================================ HERO
    Content on columns 5–12; 40px vertical rhythm (Figma). */
