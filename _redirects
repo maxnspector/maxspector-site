@@ -38,6 +38,7 @@
 
 # Wildcard rules.
 /docs/* / 302
+/tools/* / 302
 /content/* / 302
 /templates/* / 302
 /home-reel-* / 301

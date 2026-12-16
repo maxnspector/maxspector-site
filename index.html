@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=3d2a6f77" />
+<link rel="stylesheet" href="/css/styles.css?v=15582ffc" />
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('rows-anim');</script>
 </head>
 <body class="home">
@@ -74,6 +74,7 @@
         <a class="slide hc-glow" href="/client-brands.html#coffee-cultures" data-kind="Brand" data-title="Coffee Cultures" data-cap="dark"><picture><source srcset="/assets/home/carousel/cb-coffee-cultures.avif" type="image/avif"><img src="/assets/home/carousel/cb-coffee-cultures.jpg" alt="Coffee Cultures posters and patterns pasted on a concrete wall" loading="lazy"></picture></a>
         <a class="slide" href="/fandom-brand.html#state-of-fandom" data-kind="Research study" data-title="State of Fandom"><picture><source srcset="/assets/home/carousel/fandom-sof-keynote.avif" type="image/avif"><img src="/assets/home/carousel/fandom-sof-keynote.jpg" alt="State of Fandom What&rsquo;s Next slide on a keynote stage" loading="lazy"></picture></a>
         <a class="slide" href="/client-brands.html#verve-coffee-roasters" data-kind="Brand" data-title="Verve Coffee Roasters"><picture><source srcset="/assets/home/carousel/cb-verve.avif" type="image/avif"><img src="/assets/home/carousel/cb-verve.jpg" alt="Verve wordmark over ripe coffee cherries on the branch" loading="lazy"></picture></a>
+        <a class="slide" href="/fandom-brand.html#presentation-design" data-kind="Presentation" data-title="Fandom"><picture><source srcset="/assets/home/carousel/fandom-fan-journey.avif" type="image/avif"><img src="/assets/home/carousel/fandom-fan-journey.jpg" alt="Fandom Fan Journey slide on a laptop: a fan explorer with reference, ratings, listings, commerce, and collectibles along an arrow" loading="lazy"></picture></a>
         <a class="slide" href="/alex.html#extended-design-system" data-kind="Environment" data-title="Alex AI Headquarters" data-cap="dark"><picture><source srcset="/assets/home/carousel/alex-hq.avif" type="image/avif"><img src="/assets/home/carousel/alex-hq.jpg" alt="Alex entry signage in a lobby, beside Alex brand art panels on a wood wall" loading="lazy"></picture></a>
         <a class="slide" href="/client-brands.html#unite-ignite" data-kind="Campaign" data-title="Unite + Ignite"><picture><source srcset="/assets/home/carousel/cb-unite-ignite.avif" type="image/avif"><img src="/assets/home/carousel/cb-unite-ignite.jpg" alt="Unite + Ignite campaign art on an LED billboard: Let us merge our lights in unity" loading="lazy"></picture></a>
         <a class="slide" href="/fandom-brand.html" data-kind="Brand" data-title="Fandom" data-cap="dark" data-label="dark"><picture><source srcset="/assets/home/carousel/fandom-brand.avif" type="image/avif"><img src="/assets/home/carousel/fandom-brand.jpg" alt="Fandom wordmark with its burst of shapes and dot patterns" loading="lazy"></picture></a>
@@ -82,15 +83,17 @@
       <span class="hm-cursor hc-cursor" aria-hidden="true"><span>Open</span><svg class="hm-arr" viewBox="0 0 9.23835 9.46877" width="9.24" height="9.47" aria-hidden="true"><path d="M0.355321 4.49427L4.61918 8.75813L8.88303 4.49427" fill="none" stroke="currentColor" stroke-width="1.005"/><rect x="4.12086" width="1.005" height="8.75425" fill="currentColor"/></svg></span>
       <div class="hc-top">
         <p class="h-label">Featured work</p>
+        <div class="hc-btns">  <!-- Figma 166:2472 (Max 2026-12-15): back, play, forward as one 54x18 cluster beside the label -->
+          <button class="hc-step" id="prev" aria-label="Previous slide"><svg viewBox="0 0 6 18" width="6" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3L0 9L6 15"/></svg></button>
         <button class="hc-play" id="hcPlay" aria-label="Pause slideshow" aria-pressed="false">
           <svg class="i-play" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M9 0C4.03714 0 0 4.03714 0 9C0 13.9629 4.03714 18 9 18C13.9629 18 18 13.9629 18 9C18 4.03714 13.9629 0 9 0ZM9 16.7143C4.74557 16.7143 1.28571 13.2544 1.28571 9C1.28571 4.74557 4.74557 1.28571 9 1.28571C13.2544 1.28571 16.7143 4.74557 16.7143 9C16.7143 13.2544 13.2544 16.7143 9 16.7143Z" fill="currentColor"/><path d="M12.4869 9C12.4867 9.09662 12.4612 9.1915 12.4129 9.27519C12.3646 9.35889 12.2953 9.42847 12.2117 9.477L7.668 12.1024C7.54242 12.1748 7.40003 12.2128 7.2551 12.2128C7.11016 12.2128 6.96779 12.1747 6.84224 12.1022C6.7167 12.0298 6.61239 11.9257 6.53979 11.8003C6.46718 11.6748 6.42883 11.5325 6.42857 11.3876V6.61371C6.42857 5.97729 7.11771 5.58 7.668 5.89886L12.2117 8.52429C12.2951 8.57271 12.3643 8.64209 12.4126 8.72553C12.4608 8.80898 12.4865 8.9036 12.4869 9Z" fill="currentColor"/></svg>
           <svg class="i-pause" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path d="M9 0C4.03714 0 0 4.03714 0 9C0 13.9629 4.03714 18 9 18C13.9629 18 18 13.9629 18 9C18 4.03714 13.9629 0 9 0ZM9 16.7143C4.74557 16.7143 1.28571 13.2544 1.28571 9C1.28571 4.74557 4.74557 1.28571 9 1.28571C13.2544 1.28571 16.7143 4.74557 16.7143 9C16.7143 13.2544 13.2544 16.7143 9 16.7143Z" fill="currentColor"/><rect x="6.3" y="5.6" width="1.6" height="6.8" rx=".5" fill="currentColor"/><rect x="10.1" y="5.6" width="1.6" height="6.8" rx=".5" fill="currentColor"/></svg>
         </button>
+          <button class="hc-step" id="next" aria-label="Next slide"><svg viewBox="0 0 6 18" width="6" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M0 3L6 9L0 15"/></svg></button>
+        </div>
         <span class="hc-bar" aria-hidden="true"><span id="hcFill"></span></span>
       </div>
       <p class="hc-cap" aria-live="polite"><i id="hcKind"></i><span id="hcTitle"></span></p>
-      <button class="slider-arrow prev" id="prev" aria-label="Previous"><svg viewBox="0 0 16.1213 29.4142" width="16.12" height="29.41" fill="none" stroke="currentColor" stroke-width="2"><path d="M15.4142 0.707107L1.41421 14.7071L15.4142 28.7071"/></svg></button>
-      <button class="slider-arrow next" id="next" aria-label="Next"><svg viewBox="0 0 16.1213 29.4142" width="16.12" height="29.41" fill="none" stroke="currentColor" stroke-width="2"><path d="M0.707107 0.707107L14.7071 14.7071L0.707107 28.7071"/></svg></button>
     </div>
   </div>
 </section>
@@ -199,7 +202,6 @@ slides[0].classList.add('active');tone(slides[0]);kindEl.textContent=slides[0].d
 document.querySelector('.h-down').addEventListener('click',e=>{e.preventDefault();const f=document.getElementById('featured');
   scrollTo({top:f.getBoundingClientRect().top+scrollY-28,behavior:reduceMotion?'auto':'smooth'});});
 </script>
-<script src="/js/slide-arrows.js?v=67a274b2" defer></script>
 <script src="/js/row-in.js?v=32f2a722" defer></script>
 <script src="/js/home-montage.js?v=252f099e" defer></script>
 <script src="/js/footer-dock.js?v=9e63edef" defer></script>

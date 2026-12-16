@@ -381,6 +381,9 @@ sections:
   - layout: full
     items:
     - {img: pres-context-matters.jpg, alt: "Go-to-market deck: context matters", ratio: video}
+  - layout: full
+    items:
+    - {img: pres-fan-journey-laptop.jpg, alt: "Fan Journey slide on a laptop: a fan explorer with reference, ratings, listings, commerce, and collectibles along an arrow", aspect: 2789/1839}   # Max 2026-12-15: added at the end of the section
 
 - heading: Sub-Brands
   id: show-formats-and-sub-brands

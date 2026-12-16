@@ -996,24 +996,32 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .hc-top{position:absolute;left:28px;top:28px;z-index:4;display:flex;align-items:center;gap:18px;}
 .home .hc-top .h-label{color:var(--paper-2);white-space:nowrap;}   /* Cream, like the caption and play button (Max 11-30: all carousel text is Cream) */
 .home .hc-play{display:block;width:18px;height:18px;padding:0;border:0;background:none;color:#F7F7F1;cursor:pointer;position:relative;transition:color .2s var(--ease);}
-.home .hc-play::before{content:"";position:absolute;inset:-13px;}                              /* 44px tap area */
+.home .hc-play::before{content:"";position:absolute;inset:-13px -6px;}                          /* 44 tall tap area, stops halfway to each arrow */
+/* Back / forward arrows beside play (Figma 166:2472, Max 2026-12-15): cluster 54x18, chevrons 6x12, 12 from the circle. */
+.home .hc-btns{display:flex;align-items:center;gap:12px;}
+.home .hc-step{display:block;width:6px;height:18px;padding:0;border:0;background:none;color:#F7F7F1;cursor:pointer;position:relative;transition:color .2s var(--ease);}
+.home .hc-step svg{display:block;overflow:visible;}
+.home .hc-step::before{content:"";position:absolute;top:-13px;bottom:-13px;left:-9px;right:-6px;}
+.home .hc-step#next::before{left:-6px;right:-9px;}
+.home .hc-top .hc-step:hover{color:var(--coral);}   /* beats the dark-label rule, so hover is coral on every slide */
+.home .hc-step:focus-visible{outline:1px solid var(--coral);outline-offset:4px;}
 .home .hc-play svg{display:block;}
 .home .hc-play .i-play{display:none;}
 .home .paused .hc-play .i-play{display:block;}
 .home .paused .hc-play .i-pause{display:none;}
-.home .hc-play:hover{color:var(--coral);}
+.home .hc-top .hc-play:hover{color:var(--coral);}
 .home .hc-play:focus-visible{outline:1px solid var(--coral);outline-offset:4px;border-radius:50%;}
-.home .hc-bar{position:relative;display:block;width:50px;height:2px;margin-left:-12px;background:rgba(255,255,255,.33);}  /* 6 after the button, as in Figma */
+.home .hc-bar{position:relative;display:block;width:50px;height:2px;background:rgba(255,255,255,.33);}  /* 18 after the button cluster (Figma 166:2472) */
 .home .hc-bar span{position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left center;}
 .home .hc-bar span.run{animation:dotfill 4s linear forwards;}
 .home .hc-bar span.hold{animation-play-state:paused;}
 .home .paused .hc-bar span{transform:scaleX(0);}
 .home .hc-cap{position:absolute;left:31px;bottom:35px;z-index:4;margin:0;display:flex;align-items:flex-end;gap:18px;color:#F7F7F1;white-space:nowrap;pointer-events:none;}
-.home .hc-cap,.home .hc-top .h-label,.home .hc-play{transition:color .5s var(--ease);}
+.home .hc-cap,.home .hc-top .h-label,.home .hc-play,.home .hc-step{transition:color .5s var(--ease);}
 .home .hc .slides::after{transition:opacity .5s var(--ease);}
 .home .cap-dark .hc-cap{color:#25341B;}                         /* Dark caption on light frames (Figma Carousel 2, 4, 8) */
 .home .cap-dark .slides::after{opacity:0;}                      /* no dark gradient under dark text */
-.home .label-dark .hc-top .h-label,.home .label-dark .hc-play{color:#25341B;}   /* Fandom frame: label and button dark too */
+.home .label-dark .hc-top .h-label,.home .label-dark .hc-play,.home .label-dark .hc-step{color:#25341B;}   /* Fandom frame: label and button dark too */
 .home .hc .slide.hc-glow::after{content:"";position:absolute;left:-23%;top:87.3%;width:80.4%;height:19.7%;border-radius:50%;
   background:rgba(232,229,221,.7);filter:blur(calc(74 / 1384 * 100cqw));z-index:1;pointer-events:none;}   /* Figma Carousel 2 "Ellipse 8": soft light glow behind the caption */
 .home .hc .slides{container-type:inline-size;}
