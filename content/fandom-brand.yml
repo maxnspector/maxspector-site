@@ -416,7 +416,7 @@ sections:
   - layout: full
     space: 96
     items:
-    - {img: sof-keynote-whats-next.jpg, alt: "State of Fandom keynote: the What's next? slide on stage before an audience", aspect: 3680/2494}   # Max 2026-11-01: SoF_keynote_mockup_04 replaces the flat slide
+    - {img: sof-keynote-whats-next-2.jpg, alt: "State of Fandom keynote: the What's next? slide on stage before an audience", aspect: 3680/2494}   # Max 2026-11-01: SoF_keynote_mockup_04 replaces the flat slide
   - layout: flush-pair-bleed   # edge to edge (Max 2026-10-28)
     space: 96
     items:
