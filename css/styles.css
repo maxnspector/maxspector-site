@@ -988,9 +988,13 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .hc .slide{transition:opacity .9s var(--ease);}
 .home .hc .slide.active{z-index:2;}
 .home .hc .slide.leaving{opacity:1;visibility:visible;z-index:1;transition:none;}               /* outgoing slide stays solid under the incoming one, so the page never shows through */
-.home .hc .slide img{transform:scale(1);transition:transform 0s linear 1s;}                      /* reset only once it is hidden */
-.home .hc .slide.active img{transform:scale(1.06);transition:transform 6.5s cubic-bezier(.25,.1,.35,1);}  /* slow push in while showing */
-.home .hc-wait .slide.active img{transform:scale(1);transition:none;}                              /* first slide waits, unzoomed, until the carousel is on screen */
+/* Slow push in while showing. An animation (not a transition) so pause can freeze it (Max 12-16: pause must stop all motion).
+   Same animation on .leaving, so the outgoing slide keeps its zoom while the next fades in over it. */
+@keyframes hcZoom{from{transform:scale(1);}to{transform:scale(1.06);}}
+.home .hc .slide img{transform:scale(1);}
+.home .hc .slide.active img,.home .hc .slide.leaving img{animation:hcZoom 6.5s cubic-bezier(.25,.1,.35,1) forwards;}
+.home .hc-wait .slide.active img{animation:none;}                              /* first slide waits, unzoomed, until the carousel is on screen */
+.home .hc .paused .slide.active img,.home .hc .paused .slide.leaving img{animation-play-state:paused;}   /* paused: zoom freezes where it is (selector must outrank the zoom rule above) */
 .home .hc .slides::after{content:"";position:absolute;inset:auto 0 0;height:150px;z-index:2;pointer-events:none;
   background:linear-gradient(to top,rgba(13,17,10,.38),rgba(13,17,10,0));}                      /* keeps the caption readable on light frames */
 .home .hc-top{position:absolute;left:28px;top:28px;z-index:4;display:flex;align-items:center;gap:18px;}
@@ -1015,7 +1019,7 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 .home .hc-bar span{position:absolute;inset:0;background:var(--coral);transform:scaleX(0);transform-origin:left center;}
 .home .hc-bar span.run{animation:dotfill 4s linear forwards;}
 .home .hc-bar span.hold{animation-play-state:paused;}
-.home .paused .hc-bar span{transform:scaleX(0);}
+.home .paused .hc-bar span{animation-play-state:paused;}                        /* paused: bar freezes where it is, resumes from there (Max 12-16) */
 .home .hc-cap{position:absolute;left:31px;bottom:35px;z-index:4;margin:0;display:flex;align-items:flex-end;gap:18px;color:#F7F7F1;white-space:nowrap;pointer-events:none;}
 .home .hc-cap,.home .hc-top .h-label,.home .hc-play,.home .hc-step{transition:color .5s var(--ease);}
 .home .hc .slides::after{transition:opacity .5s var(--ease);}
@@ -1072,6 +1076,7 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
 }
 @media (prefers-reduced-motion:reduce){
   .home .hc .slide.active img,.home .hm-hover .hm-cover{transform:none;}
+  .home .hc .slide img{animation:none;}
 }
 
 /* MENU OPEN hover (Max 2026-12-13): logo and X go Dark #25341B on hover, the same as the menu text,

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=15582ffc" />
+<link rel="stylesheet" href="/css/styles.css?v=c4b85607" />
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('rows-anim');</script>
 </head>
 <body class="home">
@@ -72,7 +72,7 @@
       <div class="slides" id="slides">
         <a class="slide active" href="/alex.html" data-kind="Brand" data-title="Alex AI"><picture><source srcset="/assets/home/carousel/alex-website.avif" type="image/avif"><img src="/assets/home/carousel/alex-website.jpg" alt="Alex website homepage on a laptop: Interview everyone. Hire the best."></picture></a>
         <a class="slide hc-glow" href="/client-brands.html#coffee-cultures" data-kind="Brand" data-title="Coffee Cultures" data-cap="dark"><picture><source srcset="/assets/home/carousel/cb-coffee-cultures.avif" type="image/avif"><img src="/assets/home/carousel/cb-coffee-cultures.jpg" alt="Coffee Cultures posters and patterns pasted on a concrete wall" loading="lazy"></picture></a>
-        <a class="slide" href="/fandom-brand.html#state-of-fandom" data-kind="Research study" data-title="State of Fandom"><picture><source srcset="/assets/home/carousel/fandom-sof-keynote.avif" type="image/avif"><img src="/assets/home/carousel/fandom-sof-keynote.jpg" alt="State of Fandom What&rsquo;s Next slide on a keynote stage" loading="lazy"></picture></a>
+        <a class="slide" href="/fandom-brand.html#state-of-fandom" data-kind="Research study" data-title="State of Fandom"><picture><source srcset="/assets/home/carousel/fandom-sof-keynote-2.avif" type="image/avif"><img src="/assets/home/carousel/fandom-sof-keynote-2.jpg" alt="State of Fandom What&rsquo;s Next slide on a keynote stage" loading="lazy"></picture></a>
         <a class="slide" href="/client-brands.html#verve-coffee-roasters" data-kind="Brand" data-title="Verve Coffee Roasters"><picture><source srcset="/assets/home/carousel/cb-verve.avif" type="image/avif"><img src="/assets/home/carousel/cb-verve.jpg" alt="Verve wordmark over ripe coffee cherries on the branch" loading="lazy"></picture></a>
         <a class="slide" href="/fandom-brand.html#presentation-design" data-kind="Presentation" data-title="Fandom"><picture><source srcset="/assets/home/carousel/fandom-fan-journey-2.avif" type="image/avif"><img src="/assets/home/carousel/fandom-fan-journey-2.jpg" alt="Fandom Fan Journey slide on a laptop: a fan explorer with reference, ratings, listings, commerce, and collectibles along an arrow" loading="lazy"></picture></a>
         <a class="slide" href="/alex.html#extended-design-system" data-kind="Environment" data-title="Alex AI Headquarters" data-cap="dark"><picture><source srcset="/assets/home/carousel/alex-hq.avif" type="image/avif"><img src="/assets/home/carousel/alex-hq.jpg" alt="Alex entry signage in a lobby, beside Alex brand art panels on a wood wall" loading="lazy"></picture></a>
@@ -184,7 +184,7 @@ function tone(sl){slider.classList.toggle('cap-dark',sl.dataset.cap==='dark');sl
 function restart(){fill.classList.remove('run');void fill.offsetWidth;if(playing&&started)fill.classList.add('run');hold();}
 function hold(){fill.classList.toggle('hold',offscreen||focusHold);}
 function setPlaying(p){playing=p;slider.classList.toggle('paused',!p);playBtn.setAttribute('aria-pressed',String(!p));
-  playBtn.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');if(p)restart();else fill.classList.remove('run');}
+  playBtn.setAttribute('aria-label',p?'Pause slideshow':'Play slideshow');if(p){if(fill.classList.contains('run'))hold();else restart();}}   // pause freezes the bar (CSS .paused); play resumes it from there, or starts it if the slide changed while paused (Max 12-16)
 fill.addEventListener('animationend',()=>{if(playing){go(idx+1);restart();}});
 playBtn.addEventListener('click',()=>setPlaying(!playing));
 slider.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible')&&e.target!==playBtn){focusHold=true;hold();}});
