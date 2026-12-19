@@ -1107,10 +1107,11 @@ html body.menu-open .nav .menu-btn:hover span{background:var(--bg);}
   .home .hc .slides{order:0;}
   .home .hc .slides::after{height:200px;background:linear-gradient(transparent,rgba(13,17,10,.78));opacity:1;}
   .home .cap-dark .slides::after{opacity:1;}
-  .home .hc-top .h-label,.home .label-dark .hc-top .h-label{color:var(--paper-2);}
+  .home .hc-top .h-label,.home .label-dark .hc-top .h-label{color:var(--paper);}   /* Beige above the image on phones (Max 12-19), like the row labels */
   .home .hc-btns{position:absolute;left:26.25px;bottom:21px;z-index:6;gap:30px;}
   .home .hc-btns svg{transform:scale(1.33);}
   .home .hc-play,.home .hc-step,.home .label-dark .hc-play,.home .label-dark .hc-step{color:#F7F7F1;}
   .home .hc-bar{position:absolute;left:176.25px;right:24px;bottom:29px;width:auto;height:2px;z-index:6;background:rgba(247,247,241,.33);}
   .home .hc-cap,.home .cap-dark .hc-cap{left:24px;right:24px;bottom:66px;color:#F7F7F1;align-items:baseline;gap:12px;}
+  .home .h-down{display:none;}   /* Max 12-19: hero down arrow not needed on phones */
 }
