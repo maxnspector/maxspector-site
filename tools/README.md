@@ -26,9 +26,13 @@ with rail.js missing from every case study.
   every /css and /js link carries its current ?v= tag; every file a page, stylesheet or script points to exists.
 - D. Browser, before AND after, every page at 1440 and 390: page errors, files that fail to load,
   sideways scroll; page name pinned in every section (rail pages); menu opens and closes;
-  carousel advances; carousel Open pill; hover montage on each homepage row;
+  carousel advances; carousel Open pill; pause holds the slide, Next and Previous arrows step
+  one slide, play resumes; hover montage on each homepage row;
   404 status; every _redirects line returns the same status and address as before.
 - E. Screenshots, before vs after, motion off and videos on their first frame, compared screen by screen.
+- F. Links: every link on every page goes to a page that exists (or a _redirects line), every
+  #section it names is on that page, no placeholder `href="#"`, and every _redirects target and
+  its #section exists. (Was tools/check_links.py; folded in 2026-12-18, so one command checks everything.)
 
 ## Not covered
 

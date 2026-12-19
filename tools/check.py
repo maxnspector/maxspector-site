@@ -21,6 +21,10 @@ Parts, each reported as PASS / FAIL / STOP (STOP = a change that must be explain
                        carousel pill, hover montage; 404 status; every _redirects line
   E. Screenshots       every page at 1440 and 390, before vs after, motion off, compared
                        screen by screen; lists every screen that looks different
+  F. Links             every link on every page goes to a page that exists (or a _redirects
+                       line), every #section it names exists on that page, no placeholder
+                       href="#", and every _redirects target (and its #section) exists
+                       (folded in from tools/check_links.py, 2026-12-18)
 """
 import sys, os, re, json, shutil, hashlib, tarfile, subprocess, time, difflib, pathlib, socket, argparse
 
@@ -246,6 +250,20 @@ def browse(base, tag):
                     b = pg.eval_on_selector('#slides', 'e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}')
                     pg.mouse.move(b[0], b[1]); pg.mouse.move(b[0] + 20, b[1] + 10); pg.wait_for_timeout(300)
                     probe['carousel Open pill'] = pg.evaluate('!!document.querySelector(".hc-slider.hc-on, .hc-on")')
+                    # play/pause and the back/forward arrows (Max 12-15 / 12-16)
+                    IDX = '[...document.querySelectorAll("#slides .slide")].findIndex(s=>s.classList.contains("active"))'
+                    N = pg.evaluate('document.querySelectorAll("#slides .slide").length')
+                    pg.mouse.move(5, 5); pg.click('#hcPlay'); pg.wait_for_timeout(300)
+                    i0 = pg.evaluate(IDX)
+                    probe['carousel pause button turns to play'] = pg.get_attribute('#hcPlay', 'aria-label') == 'Play slideshow'
+                    pg.wait_for_timeout(4800)
+                    probe['carousel stays on its slide while paused'] = pg.evaluate(IDX) == i0
+                    pg.click('#next'); pg.wait_for_timeout(1100)
+                    probe['carousel Next arrow'] = pg.evaluate(IDX) == (i0 + 1) % N and pg.evaluate('document.getElementById("hcTitle").textContent') == pg.evaluate('document.querySelector("#slides .slide.active").dataset.title')
+                    i2 = pg.evaluate(IDX); pg.click('#prev'); pg.wait_for_timeout(1100)   # judged on its own, not on Next
+                    probe['carousel Previous arrow'] = pg.evaluate(IDX) == (i2 - 1) % N
+                    i1 = pg.evaluate(IDX); pg.click('#hcPlay'); pg.wait_for_timeout(5200)
+                    probe['carousel play resumes'] = pg.get_attribute('#hcPlay', 'aria-label') == 'Pause slideshow' and pg.evaluate(IDX) != i1
                     for i in range(pg.evaluate('document.querySelectorAll(".hm").length')):
                         pg.evaluate(f'document.querySelectorAll(".hm")[{i}].scrollIntoView({{block:"center"}})'); pg.wait_for_timeout(300)
                         r = pg.evaluate(f'(()=>{{const r=document.querySelectorAll(".hm")[{i}].getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]}})()')
@@ -335,11 +353,73 @@ else:
         rec('E', 'STOP', f'{page}: {len(nums)} screen(s) look different (screens {", ".join(map(str, nums))}; sheets diff-{page}-NNN.jpg = before | after | changed)')
     if not e_diff: rec('E', 'PASS', f'{len(list(SHOTS.glob("after-*.png")))} screens at 1440 and 390 look the same as before')
 
+# ---------- F. links (folded in from tools/check_links.py) ----------
+from html.parser import HTMLParser
+from urllib.parse import urlsplit, unquote
+class _Links(HTMLParser):
+    def __init__(s): super().__init__(); s.links = []; s.ids = set()
+    def handle_starttag(s, tag, a):
+        a = dict(a)
+        if a.get('id'): s.ids.add(a['id'])
+        if tag == 'a' and 'href' in a: s.links.append(a['href'])
+def link_problems(root):
+    redir = {}
+    rf = root / '_redirects'
+    if rf.exists():
+        for l in rf.read_text().splitlines():
+            q = l.split()
+            if len(q) >= 2 and not l.startswith('#'): redir[q[0]] = q[1]
+    parsed = {}
+    for f in sorted(root.glob('*.html')):
+        if '/' + f.name in redir: continue          # redirected away (e.g. case-study.html), never shown
+        q = _Links(); q.feed(f.read_text()); parsed[f.name] = q
+    def resolve(path):
+        path = unquote(path)
+        if path in redir: return ('redirect', redir[path])
+        if any(s.endswith('*') and path.startswith(s[:-1]) for s in redir): return ('redirect', None)
+        if path in ('', '/'): return ('file', '/index.html')
+        for c in (path, path.rstrip('/') + '.html', path.rstrip('/') + '/index.html'):
+            if (root / c.lstrip('/')).is_file(): return ('file', c)
+        return None
+    bad, n = set(), 0
+    for name, q in parsed.items():
+        for h in q.links:
+            n += 1; u = urlsplit(h)
+            if u.scheme in ('http', 'https'):
+                if not u.netloc.endswith('maxspector.com'): continue
+                u = urlsplit(u.path + ('#' + u.fragment if u.fragment else ''))
+            elif u.scheme or h.startswith('/cdn-cgi/'): continue
+            if h in ('#', ''): bad.add(f'{name}: placeholder link href="{h}"'); continue
+            target, frag = name, u.fragment
+            if u.path:
+                r = resolve(u.path)
+                if not r: bad.add(f'{name}: link {h} goes to a page that does not exist'); continue
+                if r[0] == 'redirect':
+                    if r[1] is None: continue
+                    d = urlsplit(r[1]); frag = d.fragment or frag; r2 = resolve(d.path)
+                    target = r2[1].lstrip('/') if r2 and r2[0] == 'file' else None
+                else: target = r[1].lstrip('/')
+            if frag and frag != 'top' and target in parsed and frag not in parsed[target].ids:
+                bad.add(f'{name}: link {h} names #{frag}, which is not on {target}')
+    for k, v in redir.items():
+        d = urlsplit(v)
+        if d.scheme: continue
+        r = resolve(d.path)
+        if not r: bad.add(f'_redirects: {k} -> {v} goes to a page that does not exist')
+        elif d.fragment and r[0] == 'file' and r[1].lstrip('/') in parsed and d.fragment not in parsed[r[1].lstrip('/')].ids:
+            bad.add(f'_redirects: {k} -> {v} names a #section that is not on the page')
+    return bad, n, len(redir)
+la, n_links, n_redir = link_problems(AFTER)
+lb, _, _ = link_problems(BEFORE)
+for b in sorted(la):
+    rec('F', 'OLD' if b in lb else 'FAIL', b + (' (same before)' if b in lb else ''))
+if not (la - lb): rec('F', 'PASS', f'{n_links} links on the pages visitors can reach and {n_redir} _redirects lines: every page and #section exists, no placeholders')
+
 # ---------- summary ----------
 fails = [r for r in results if r[1] == 'FAIL']; stops = [r for r in results if r[1] == 'STOP']
 lines = [f'# Pre-push check vs {REF}', '',
          f'**Verdict: {"FAIL, do not push" if fails else ("STOP: explain every item below before pushing" if stops else "PASS")}**', '']
-for part, title in zip('ABCDE', ['Changed files', 'Rebuild', 'Page rules', 'Browser', 'Screenshots']):
+for part, title in zip('ABCDEF', ['Changed files', 'Rebuild', 'Page rules', 'Browser', 'Screenshots', 'Links']):
     lines.append(f'## {part}. {title}')
     lines += [f'- {s}: {l}' for p, s, l in results if p == part] or ['- (nothing)']
     lines.append('')
