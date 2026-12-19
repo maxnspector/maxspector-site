@@ -1094,3 +1094,11 @@ html body.menu-open .nav .menu-btn:hover span{background:var(--bg);}
   .home .hc-top,.home .hc-cap{left:24px;}
   .ab-hero .h-wrap > *,.ab-main > p,.ab-row,.ab-bio,.ab-cap{padding-inline:24px;box-sizing:border-box;}   /* About + 404 */
 }
+
+/* PHONE CAROUSEL (Max 2026-12-19): 4:5 on phones; current images center-cropped until Max's 4:5 crops arrive. */
+@media (max-width:860px){
+  .home .hc .slides{aspect-ratio:4/5;}
+  .home .hc .slide img{object-fit:cover;object-position:50% 50%;}
+  .home .hc-top{left:24px;top:24px;}
+  .home .hc-cap{left:24px;bottom:24px;}
+}
