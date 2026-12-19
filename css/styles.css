@@ -1068,6 +1068,7 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
   .home .h-ex .col{flex:1 1 100%;}
   .home .hc-slider,.home .hm{grid-column:1;}
   .home .hr{padding:64px 0;}
+  .home .hr:has(+ .hr){padding-bottom:32px;} .home .hr + .hr{padding-top:32px;}   /* Max 12-19: 64 between rows on phones (was 128); first/last keep 64 */
   #featured.hc{padding-bottom:40px;}
   .home .hc-top{left:16px;top:16px;}
   .home .hc-cap{left:16px;bottom:18px;gap:12px;}
@@ -1083,3 +1084,13 @@ body:not(.cs-page) .menu-btn:hover span{background:var(--coral-hover);}
    on every page (beats the coral-hover rules above for the closed nav). */
 html body.menu-open .nav .nav-inner > a:hover .monogram{color:var(--bg);}
 html body.menu-open .nav .menu-btn:hover span{background:var(--bg);}
+
+/* PHONE MARGINS (Max 2026-12-19, option B): on phones, text sits 24 from the edge (the logo's line)
+   and images run edge to edge. --wide becomes the full window; text blocks take 24 of padding. */
+@media (max-width:860px){
+  .home,#featured,.cs-row,.cs-wide{--wide:100%;}
+  .home .h-hero-inner,.home .h-meta,
+  .rail-head,.rail-statement,.rail-meta{padding-inline:24px;box-sizing:border-box;}
+  .home .hc-top,.home .hc-cap{left:24px;}
+  .ab-hero .h-wrap > *,.ab-main > p,.ab-row,.ab-bio,.ab-cap{padding-inline:24px;box-sizing:border-box;}   /* About + 404 */
+}
