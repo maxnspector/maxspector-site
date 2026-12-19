@@ -1099,6 +1099,18 @@ html body.menu-open .nav .menu-btn:hover span{background:var(--bg);}
 @media (max-width:860px){
   .home .hc .slides{aspect-ratio:4/5;}
   .home .hc .slide img{object-fit:cover;object-position:50% 50%;}
-  .home .hc-top{left:24px;top:24px;}
-  .home .hc-cap{left:24px;bottom:24px;}
+  /* Max 2026-12-19, option C: label above the image; caption on one line, then back/play/forward
+     at the left and a long progress bar to the right margin, inside the image over a dark fade.
+     Cream text on every slide (the desktop dark-caption slides included). */
+  #slider{display:flex;flex-direction:column;}
+  .home .hc-top{position:static;order:-1;display:block;padding:0 24px 20px;}
+  .home .hc .slides{order:0;}
+  .home .hc .slides::after{height:200px;background:linear-gradient(transparent,rgba(13,17,10,.78));opacity:1;}
+  .home .cap-dark .slides::after{opacity:1;}
+  .home .hc-top .h-label,.home .label-dark .hc-top .h-label{color:var(--paper-2);}
+  .home .hc-btns{position:absolute;left:26.25px;bottom:21px;z-index:6;gap:30px;}
+  .home .hc-btns svg{transform:scale(1.33);}
+  .home .hc-play,.home .hc-step,.home .label-dark .hc-play,.home .label-dark .hc-step{color:#F7F7F1;}
+  .home .hc-bar{position:absolute;left:176.25px;right:24px;bottom:29px;width:auto;height:2px;z-index:6;background:rgba(247,247,241,.33);}
+  .home .hc-cap,.home .cap-dark .hc-cap{left:24px;right:24px;bottom:66px;color:#F7F7F1;align-items:baseline;gap:12px;}
 }
