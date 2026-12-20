@@ -1103,11 +1103,13 @@ html body.menu-open .nav .menu-btn:hover span{background:var(--bg);}
      at the left and a long progress bar to the right margin, inside the image over a dark fade.
      Cream text on every slide (the desktop dark-caption slides included). */
   #slider{display:flex;flex-direction:column;}
-  .home .hc-top{position:static;order:-1;display:block;padding:0 24px 20px;}
+  .home .hc-top{position:static;display:block;padding:0;}   /* zero-height holder: label, buttons and bar each place themselves against the slider */
+  .home .hc-top .h-label{position:absolute;left:24px;top:24px;z-index:6;}   /* Max 12-19 (later): label back inside the image, top left, Cream */
   .home .hc .slides{order:0;}
   .home .hc .slides::after{height:200px;background:linear-gradient(transparent,rgba(13,17,10,.78));opacity:1;}
   .home .cap-dark .slides::after{opacity:1;}
-  .home .hc-top .h-label,.home .label-dark .hc-top .h-label{color:var(--paper);}   /* Beige above the image on phones (Max 12-19), like the row labels */
+  .home .hc-top .h-label,.home .label-dark .hc-top .h-label{color:#F7F7F1;}
+  .home .hc .slides::before{content:"";position:absolute;inset:0 0 auto;height:200px;z-index:3;pointer-events:none;background:linear-gradient(rgba(13,17,10,.78),transparent);}   /* top fade (z 3: above the active slide, which is z 2)  mirrors the bottom one */
   .home .hc-btns{position:absolute;left:26.25px;bottom:21px;z-index:6;gap:30px;}
   .home .hc-btns svg{transform:scale(1.33);}
   .home .hc-play,.home .hc-step,.home .label-dark .hc-play,.home .label-dark .hc-step{color:#F7F7F1;}
