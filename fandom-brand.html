@@ -76,6 +76,7 @@
 .tyA .h em{font-style:normal;color:#FA005A}
 .tyA .bd{font:400 max(12px,calc(var(--u)*16))/1.5 'Rubik';columns:2;column-gap:calc(var(--u)*28);margin:calc(var(--u)*32) 0 calc(var(--u)*40)}
 .tyA .set{font:400 calc(var(--u)*30)/1.35 'Rubik';padding-top:calc(var(--u)*24);border-top:1px solid #520044}
+@media(max-width:860px){.vl-pair{grid-template-columns:1fr!important}}   /* Max 2026-12-21: characters over icons on phones */
 /* Core brand assets (Max 2026-12-20, Figma 213:670 lockups + 213:533 palette, drawn at 1200 wide) */
 .cs-html.core2{aspect-ratio:auto!important;height:auto!important;padding:0;background:none;container-type:inline-size;display:block;letter-spacing:normal}
 .core2>*{--u:calc(100cqw/1200)}
@@ -354,7 +355,7 @@
     <div class="cs-grid reveal" style="width:100%;max-width:90%;justify-self:center;margin-inline:auto">
       <div class="cs-img has-img" style="aspect-ratio:1920/1265"><picture><source srcset="/assets/fandom-brand/personas.avif" type="image/avif"><img src="/assets/fandom-brand/personas.jpg" alt="The five Fandom personas, illustrated in the house style" loading="lazy"></picture></div>
     </div>
-    <div class="cs-grid cs-flush cs-flush-pair cs-grid-bleed air-above reveal" style="margin-top:clamp(40px,6.67vw,96px);--air:clamp(40px,5.56vw,80px)">
+    <div class="cs-grid cs-flush cs-flush-pair cs-grid-bleed vl-pair air-above reveal" style="gap:0px;margin-top:clamp(40px,6.67vw,96px);--air:clamp(40px,5.56vw,80px)">
       <div class="cs-img has-img" style="aspect-ratio:600/640"><picture><source srcset="/assets/fandom-brand/vl-chars-pair.avif" type="image/avif"><img src="/assets/fandom-brand/vl-chars-pair.jpg" alt="Miles Morales, Black Widow, Harry Potter and Isabelle in the Fandom duotone photo treatment, on brand-color panels" loading="lazy"></picture></div>
       <div class="cs-img has-img" style="aspect-ratio:600/640"><picture><source srcset="/assets/fandom-brand/vl-icons-pair.avif" type="image/avif"><img src="/assets/fandom-brand/vl-icons-pair.jpg" alt="Sixteen Fandom icons in four brand-color columns" loading="lazy"></picture></div>
     </div>
