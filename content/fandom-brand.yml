@@ -78,7 +78,32 @@ css: |
   .tyA .h{font:700 calc(var(--u)*64)/1 'Rubik';letter-spacing:-.02em}
   .tyA .h em{font-style:normal;color:#FA005A}
   .tyA .bd{font:400 max(12px,calc(var(--u)*16))/1.5 'Rubik';columns:2;column-gap:calc(var(--u)*28);margin:calc(var(--u)*32) 0 calc(var(--u)*40)}
-  .tyA .set{font:400 calc(var(--u)*30)/1.35 'Rubik';padding-top:calc(var(--u)*24);border-top:1px solid #520044;opacity:.75}
+  .tyA .set{font:400 calc(var(--u)*30)/1.35 'Rubik';padding-top:calc(var(--u)*24);border-top:1px solid #520044}
+  /* Core brand assets (Max 2026-12-20, Figma 213:670 lockups + 213:533 palette, drawn at 1200 wide) */
+  .cs-html.core2{aspect-ratio:auto!important;height:auto!important;padding:0;background:none;container-type:inline-size;display:block;letter-spacing:normal}
+  .core2>*{--u:calc(100cqw/1200)}
+  .core2 .lk{display:grid;grid-template-columns:1fr 1fr}
+  .core2 .lk>div{height:calc(var(--u)*260);display:flex;align-items:center;justify-content:center}
+  .core2 .lk img{width:calc(var(--u)*370.27);height:auto;display:block}
+  .core2 .pl{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:calc(var(--u)*417) calc(var(--u)*200) calc(var(--u)*70)}
+  .core2 .pl>div{position:relative;overflow:hidden}
+  .core2 .pl .t3{grid-column:span 2}
+  .core2 .pl p{position:absolute;left:calc(var(--u)*14);margin:0;font-family:'Rubik';white-space:nowrap;text-box-trim:trim-both;text-box-edge:cap alphabetic}
+  .core2 .pl .n{font-weight:700;font-size:max(10px,calc(var(--u)*12));line-height:1.4}
+  .core2 .pl .x{font-weight:400;font-size:max(9px,calc(var(--u)*10));line-height:1.4}
+  .core2 .pl .x b{font-weight:700}
+  .core2 .t1 .n{top:calc(var(--u)*14)} .core2 .t1 .x{top:calc(var(--u)*34)}
+  .core2 .t2 .n{top:calc(var(--u)*163)} .core2 .t2 .x{top:calc(var(--u)*179)}
+  .core2 .t3 .n{top:calc(var(--u)*33)} .core2 .t3 .x{top:calc(var(--u)*49)}
+  .core2 .t1 img{position:absolute;left:50%;top:calc(var(--u)*180.94);width:calc(var(--u)*147.7);height:auto;transform:translateX(-50%)}
+  .core2 .t2 img{position:absolute;left:50%;top:calc(var(--u)*28.09);width:calc(var(--u)*186.15);height:auto;transform:translateX(-50%)}
+  @container (max-width:760px){
+    .core2>*{--u:calc(100cqw/600)}
+    .core2 .lk{grid-template-columns:1fr}
+    .core2 .pl{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
+    .core2 .pl .t1{height:calc(var(--u)*417)} .core2 .pl .t2{height:calc(var(--u)*200)} .core2 .pl .t3{height:calc(var(--u)*70)}
+    .core2 .c1{order:1}.core2 .c2{order:2}.core2 .s1{order:3}.core2 .s2{order:4}.core2 .c3{order:5}.core2 .c4{order:6}.core2 .s3{order:7}.core2 .s4{order:8}.core2 .t3{order:9}
+  }
   .tyA .sec{display:grid;grid-template-columns:1fr 1fr}
   .tyA .sec>div{padding:calc(var(--u)*56) calc(var(--u)*80) calc(var(--u)*64)}
   .tyA .sg{background:#FFC500;color:#520044}
@@ -248,45 +273,20 @@ sections:
     - video: motion-logo-reveal
       alt: The Fandom logo animating in, flame mark cutting through the wordmark
       ratio: video
-  - layout: asym-left
-    class: core-lockups
-    gap: 0
-    space: 96
-    cols: 3fr 2fr   # cream panel = width of the three primaries below
-    height: 408   # Max 2026-11-01: 20% shorter (was 510)
+  - layout: full   # Max 2026-12-20: new lockup row, Figma 213:670 (28 below the logo reveal)
     items:
-    - img: logo-lockup-purple.svg
-      alt: Fandom primary lockup, purple wordmark with the flame mark, on cream
-      bg: '#F9EDD8'
-      pad: 20   # Max 2026-11-01: logo ~15% smaller (was 15)
-    - img: logo-stacked-b-cream.svg
-      alt: Fandom stacked lockup reversed in cream, on dark gray
-      bg: '#3A434B'   # Dark Gray (Max 2026-10-25, picked over Purple Black / Light Gray), was Fandom Purple
-      pad: 20   # Max 2026-11-01: logo ~14% smaller in the shorter panel (was 27)
-  - layout: full
-    class: core-palette
-    space: 0   # butts against the lockups above
+    - html: '<div class="lk"><div style="background:#F9EDD8"><img src="/assets/fandom-brand/logo-lockup-purple.svg" alt=""></div><div style="background:#3A434B"><img src="/assets/fandom-brand/logo-lockup-cream.svg" alt=""></div></div>'
+      html_class: core2
+      alt: 'Fandom primary lockup, purple on cream and cream on dark gray'
+  - layout: full   # Max 2026-12-20: new palette, Figma 213:533 (butts the typography below)
     items:
-    - swatches:
-      - {name: Fandom Red, hex: '#FA005A', row: 1 / 3}
-      - {name: Fandom Yellow, hex: '#FFC500', row: 1 / 3}
-      - {name: Fandom Purple, hex: '#520044', row: 1 / 3}
-      - {name: Cream, hex: '#F9EDD8', hide_name: true}
-      - {name: Light Blue, hex: '#86D7DC', hide_name: true}
-      - {name: Cornflower, hex: '#6A68CE', hide_name: true}
-      - {name: Crimson, hex: '#9B004E', hide_name: true}
-      - {name: Dark Gray, hex: '#3A434B', hide_name: true}
-      - {name: Light Gray, hex: '#838D86', hide_name: true}
-      - {name: Purple Black, hex: '#280033', hide_name: true}
-      - {name: Brown, hex: '#C16900', hide_name: true}
-      cols: 2fr 2fr 2fr 1fr 1fr 1fr 1fr
-      rows: 3fr 2fr   # secondaries (top) taller than tertiaries (bottom)
-      alt: 'Fandom palette: primaries red, yellow and purple, then four secondaries over four tertiaries'
-      aspect: 1200/352   # Max 2026-11-01: 20% shorter (was 440)
+    - html: '<div class="pl"><div class="t1 c1" style="background:#520044;color:#CDC9C2"><p class="n">Purple</p><p class="x">Hex: <b>#520044</b><br>RGB: <b>82, 0, 68</b><br>CMYK: <b>63, 100, 40, 43</b><br>PMS: <b>261 C</b></p><img src="/assets/fandom-brand/logo-mark.svg" alt=""></div><div class="t1 c2" style="background:#FA005A;color:#CDC9C2"><p class="n">Red</p><p class="x">Hex: <b>#FA005A</b><br>RGB: <b>250, 0, 90</b><br>CMYK: <b>0, 99, 47, 0</b><br>PMS: <b>2040 C</b></p><img src="/assets/fandom-brand/logo-mark-inverse.svg" alt=""></div><div class="t1 c3" style="background:#FFC500;color:#6E6F7A"><p class="n">Yellow</p><p class="x">Hex: <b>#FFC500</b><br>RGB: <b>255, 197, 0</b><br>CMYK: <b>0, 22, 99, 0</b><br>PMS: <b>7406 C</b></p><img src="/assets/fandom-brand/logo-mark.svg" alt=""></div><div class="t1 c4" style="background:#F9EDD8;color:#6E6F7A"><p class="n">Cream</p><p class="x">Hex: <b>#F9EDD8</b><br>RGB: <b>249, 237, 216</b><br>CMYK: <b>0, 5, 16, 0</b><br>PMS: <b>9202 C</b></p><img src="/assets/fandom-brand/logo-mark.svg" alt=""></div><div class="t2 s1" style="background:#280033;color:#CCC7BF"><img src="/assets/fandom-brand/logotype-light-blue.svg" alt=""><p class="n">Purple Black</p><p class="x">#280033</p></div><div class="t2 s2" style="background:#9B004E;color:#CCC7BF"><img src="/assets/fandom-brand/logotype-cream.svg" alt=""><p class="n">Crimson</p><p class="x">#9B004E</p></div><div class="t2 s3" style="background:#838D86;color:#CDC9C2"><img src="/assets/fandom-brand/logotype-yellow.svg" alt=""><p class="n">Light Gray</p><p class="x">#838D86</p></div><div class="t2 s4" style="background:#86D7DC;color:#6E6F7A"><img src="/assets/fandom-brand/logotype-crimson.svg" alt=""><p class="n">Light Blue</p><p class="x">#86D7DC</p></div><div class="t3" style="background:#6A68CE;color:#CCC7BF"><p class="n">Cornflower</p><p class="x">#6A68CE</p></div><div class="t3" style="background:#3A434B;color:#CCC7BF"><p class="n">Dark Gray</p><p class="x">#3A434B</p></div></div>'
+      html_class: core2
+      alt: 'Fandom palette. Lead: Purple 520044, Red FA005A, Yellow FFC500, Cream F9EDD8, each with the flame mark. Secondary: Purple Black 280033, Crimson 9B004E, Light Gray 838D86, Light Blue 86D7DC, each with the wordmark. Tertiary: Cornflower 6A68CE, Dark Gray 3A434B.'
   - layout: full   # Max 2026-11-01: typography sheet, option A (replaces the Rubik panel + Grotesk/Mono pair)
-    space: 96
+    space: 0   # Max 2026-12-20: butts the palette above
     items:
-    - html: '<div class="p"><div class="lb"><span>Typography</span><span>01 — Primary typeface</span></div><div class="g"><div><div class="aa">Aa</div><div class="nm">Rubik</div><div class="role">Display, headlines and body. Rounded corners, friendly at any size.</div><div class="meta mn"><span>Sans serif</span><span>Google Fonts</span></div></div><div class="w"><div><span class="mn">Light 300</span><span class="s" style="font-weight:300">Aa</span></div><div><span class="mn">Regular 400</span><span class="s" style="font-weight:400">Aa</span></div><div><span class="mn">Medium 500</span><span class="s" style="font-weight:500">Aa</span></div><div><span class="mn">SemiBold 600</span><span class="s" style="font-weight:600">Aa</span></div><div><span class="mn">Bold 700</span><span class="s" style="font-weight:700">Aa</span></div><div><span class="mn">ExtraBold 800</span><span class="s" style="font-weight:800">Aa</span></div><div><span class="mn">Black 900</span><span class="s" style="font-weight:900">Aa</span></div></div><div><div class="h">For the Love<br>of <em>Fans</em></div><div class="bd">Fandom is where fans go deeper on the stories, characters and worlds they love. Rubik carries the brand through all of it. Its softened corners keep headlines warm, even at the heaviest weight, and the same family holds up everywhere from a wiki caption to a billboard.</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !@#$%&amp;*()</div></div></div></div><div class="sec"><div class="sg"><div class="lb"><span>Space Grotesk</span><span>Headlines</span></div><div class="sgh">The worlds fans live in, and the stories they can’t stop talking about.</div><div class="sgw"><span style="font-weight:300">Light</span><span>Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:700">Bold</span></div></div><div class="sm"><div class="lb"><span>Space Mono</span><span>Accents and data</span></div><div class="pair"><div><div class="big">60%</div><div class="cap">turned back<br>the clock</div></div><div class="vs">/</div><div><div class="big">74%</div><div class="cap">spent more time<br>with entertainment</div></div></div><div class="data"><div><span>SOURCE</span><span>State of Fandom report</span><b>2025</b></div><div><span>NUMERALS</span><span>0123456789</span><b>TABULAR</b></div></div></div></div>'
+    - html: '<div class="p"><div class="g"><div><div class="aa">Aa</div><div class="nm">Rubik</div><div class="role">Display, headlines and body. Rounded corners, friendly at any size.</div><div class="meta mn"><span>Sans serif</span><span>Google Fonts</span></div></div><div class="w"><div><span class="mn">Light 300</span><span class="s" style="font-weight:300">Aa</span></div><div><span class="mn">Regular 400</span><span class="s" style="font-weight:400">Aa</span></div><div><span class="mn">Medium 500</span><span class="s" style="font-weight:500">Aa</span></div><div><span class="mn">SemiBold 600</span><span class="s" style="font-weight:600">Aa</span></div><div><span class="mn">Bold 700</span><span class="s" style="font-weight:700">Aa</span></div><div><span class="mn">ExtraBold 800</span><span class="s" style="font-weight:800">Aa</span></div><div><span class="mn">Black 900</span><span class="s" style="font-weight:900">Aa</span></div></div><div><div class="h">For the Love<br>of <em>Fans</em></div><div class="bd">Fandom is where fans go deeper on the stories, characters and worlds they love. Rubik carries the brand through all of it. Its softened corners keep headlines warm, even at the heaviest weight, and the same family holds up everywhere from a wiki caption to a billboard.</div><div class="set">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !@#$%&amp;*()</div></div></div></div><div class="sec"><div class="sg"><div class="sgh">The worlds fans live in, and the stories they can’t stop talking about.</div><div class="sgw"><span style="font-weight:300">Light</span><span>Regular</span><span style="font-weight:500">Medium</span><span style="font-weight:700">Bold</span></div></div><div class="sm"><div class="pair"><div><div class="big">60%</div><div class="cap">turned back<br>the clock</div></div><div class="vs">/</div><div><div class="big">74%</div><div class="cap">spent more time<br>with entertainment</div></div></div><div class="data"><div><span>SOURCE</span><span>State of Fandom report</span><b>2025</b></div><div><span>NUMERALS</span><span>0123456789</span><b>TABULAR</b></div></div></div></div>'
       html_class: tyA
       alt: 'Fandom typography: Rubik in seven weights, Space Grotesk for headlines, Space Mono for data'
 
