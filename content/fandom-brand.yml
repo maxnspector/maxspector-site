@@ -83,7 +83,7 @@ css: |
   .cs-html.core2{aspect-ratio:auto!important;height:auto!important;padding:0;background:none;container-type:inline-size;display:block;letter-spacing:normal}
   .core2>*{--u:calc(100cqw/1200)}
   .core2 .lk{display:grid;grid-template-columns:1fr 1fr}
-  .core2 .lk>div{height:calc(var(--u)*260);display:flex;align-items:center;justify-content:center}
+  .core2 .lk>div{height:calc(var(--u)*312.6);display:flex;align-items:center;justify-content:center}   /* Max 2026-12-21: +20 px above and below the logos at 1440 (Figma 260 + 52.6 units in the 913 column) */
   .core2 .lk img{width:calc(var(--u)*370.27);height:auto;display:block}
   .core2 .pl{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:calc(var(--u)*417) calc(var(--u)*200) calc(var(--u)*70)}
   .core2 .pl>div{position:relative;overflow:hidden}
@@ -105,12 +105,12 @@ css: |
     .core2 .c1{order:1}.core2 .c2{order:2}.core2 .s1{order:3}.core2 .s2{order:4}.core2 .c3{order:5}.core2 .c4{order:6}.core2 .s3{order:7}.core2 .s4{order:8}.core2 .t3{order:9}
   }
   .tyA .sec{display:grid;grid-template-columns:1fr 1fr}
-  .tyA .sec>div{padding:calc(var(--u)*56) calc(var(--u)*80) calc(var(--u)*64)}
+  .tyA .sec>div{padding:calc(var(--u)*64) calc(var(--u)*80);display:flex;flex-direction:column;justify-content:center}   /* Max 2026-12-21: header rows gone, so content sits centered with equal space above and below */
   .tyA .sg{background:#FFC500;color:#520044}
   .tyA .sm{background:#520044;color:#FFC500}
-  .tyA .sgh{font:700 calc(var(--u)*56)/1 'Space Grotesk';letter-spacing:-.03em;margin:calc(var(--u)*44) 0 calc(var(--u)*36)}
+  .tyA .sgh{font:700 calc(var(--u)*56)/1 'Space Grotesk';letter-spacing:-.03em;margin:0 0 calc(var(--u)*36)}
   .tyA .sgw{font:400 max(12px,calc(var(--u)*20))/1 'Space Grotesk';display:flex;gap:calc(var(--u)*26)}
-  .tyA .pair{display:flex;align-items:flex-start;gap:calc(var(--u)*28);margin-top:calc(var(--u)*36)}
+  .tyA .pair{display:flex;align-items:flex-start;gap:calc(var(--u)*28)}
   .tyA .big{font:700 calc(var(--u)*96)/1 'Space Mono';letter-spacing:-.04em}
   .tyA .vs{font:400 calc(var(--u)*96)/1 'Space Mono'}
   .tyA .cap{font:400 max(9px,calc(var(--u)*13))/1.5 'Space Mono';letter-spacing:.06em;text-transform:uppercase;margin-top:calc(var(--u)*12)}
