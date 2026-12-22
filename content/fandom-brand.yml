@@ -341,23 +341,21 @@ sections:
 
 - heading: Social Content
   subhead: One system, many franchises. Data stories, character breakdowns, and explainers made for each fandom.
-  ground: '#280033'
+  ground: white   # Max 2026-12-21: Figma 236:4759 (was #280033)
   blocks:
-  # Layout from Figma 82:27077, exported 2x. Rows of adjacent blocks, 48px apart; blocks stack on phones.
+  # Max 2026-12-21: new layout from Figma 236:4759, exported 2x. Three rows 28 apart; the first row's two panels stack on phones.
   - layout: grid-2
-    cols: 640fr 560fr
+    cols: 1fr 1fr
     gap: 0
     items:
-    - {img: social-jw-panel.jpg, alt: "John Wick by the numbers, on a periwinkle panel", aspect: 640/700}
-    - {img: social-knives-out.jpg, alt: "Oddsmaker determines the Knives Out 2 killer", aspect: 560/700}
+    - {img: social-jw-panel-2.jpg, alt: "John Wick by the numbers, on a blurred periwinkle panel", aspect: 600/620}
+    - {img: social-knives-out-2.jpg, alt: "Oddsmaker determines the Knives Out 2 killer, on a red-to-yellow panel", aspect: 600/620}
   - layout: full
-    space: 48
     items:
-    - {img: social-bond.jpg, alt: "The Daniel Craig era of Bond, carousel shown as one strip", aspect: 1200/675}
+    - {img: social-bond-2.jpg, alt: "The Daniel Craig era of Bond, a three-card carousel on a gray panel", aspect: 1200/750}
   - layout: full
-    space: 48
     items:
-    - {img: social-stories-trio.jpg, alt: "Andor social takeover, Sonic's top speed story, and Guess the Higher Metascore story", aspect: 2400/1239}
+    - {img: social-stories-trio-2.jpg, alt: "Andor social takeover, Sonic's top speed story, and Guess the Higher Metascore story, on a red-to-blue panel", aspect: 1200/620}
 
 - heading: Presentation Design
   subhead: The business of making people forget they’re viewing a slide deck.
