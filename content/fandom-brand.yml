@@ -296,17 +296,15 @@ sections:
   ground: white
   flush_bottom: true   # the character/icon pair runs to the section's end
   blocks:
-  - layout: full
-    width: 90%   # Max 2026-11-01: 10% smaller, more open space left and right
+  - layout: full   # Max 2026-12-21: full width now that the art has its own background
     items:
     - img: personas-2.jpg   # Max 2026-12-21: new version with a full cream background (from an 8000 px original, 1920 JPG q84 + AVIF q70)
       alt: The five Fandom personas, Adam, Meg, Katie, Steve and Greg, illustrated in the house style
       aspect: 1920/1350
   # Built in Figma (82:16878 + 82:13986), exported 2x. Two adjacent blocks; stack on phones.
   - layout: flush-pair-bleed   # edge to edge (Max 2026-10-28)
-    space: 96
-    air_above: 80   # Max 2026-11-01: more white after the personas illustration
-    gap: 0   # Max 2026-12-21: the two pieces touch, no gutter
+    gap: 0   # Max 2026-12-21: normal 28 row gap above (was 96 + 80 extra air)
+    # Max 2026-12-21: the two pieces touch, no gutter
     class: vl-pair   # stacks on phones
     items:
     - img: vl-chars-pair.jpg
