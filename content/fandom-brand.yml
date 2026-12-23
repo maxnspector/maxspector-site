@@ -24,8 +24,7 @@ intro:
   - label: Roles & Responsibilities
     body: Art direction, leadership, and design. Directed scope, strategy, process, timelines, and talent.
   - label: Contributing Designers
-    body: Dylan Abuel, Nick Tam, Kevin Orzel, Winh Do, Risha Egart, Dermot Jiang, Colleen Starr, Eric
-      Neff
+    body: Dylan Abuel, Nick Tam, Kevin Orzel, Winh Do, Risha Egart   # Max 2026-12-22: Dermot Jiang, Colleen Starr, Eric Neff removed
   links_html: View the <a href="https://www.fandom.com/brand/" target="_blank" rel="noopener">online brand assets</a> or download the full <a href="/assets/fandom-brand/fandom-brand-guidelines.pdf" target="_blank" rel="noopener">brand guide</a>
 
 # Brand type and panel styles for this page only. Fonts live in assets/fandom-brand/fonts.
