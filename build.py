@@ -79,15 +79,24 @@ def media(it, slug):
         if it.get('bg'): st.append(f'--embed-bg:{it["bg"]}')
         if it.get('aspect'): st.append(f'aspect-ratio:{it["aspect"]}')
         if it.get('aspect_phone'): st.append(f'--aspect-phone:{it["aspect_phone"]}')
+        # `embed_phone:` a separate animation file for screens 860 px wide and narrower
+        # (Max 2026-12-22), with its own w_phone / h_phone stage, bg_phone and poster_phone.
+        if it.get('bg_phone'): st.append(f'--embed-bg-phone:{it["bg_phone"]}')
         style = f' style="{";".join(st)}"' if st else ''
         poster = ''
         if it.get('poster'):
             poster = (f'<img class="embed-poster" src="{src(it["poster"])}" '
                       f'alt="{esc(it.get("alt", ""))}" loading="lazy">')
+        if it.get('poster_phone'):
+            poster = (poster.replace('class="embed-poster"', 'class="embed-poster ep-wide"', 1)
+                      + f'<img class="embed-poster ep-phone" src="{src(it["poster_phone"])}" '
+                      f'alt="{esc(it.get("alt", ""))}" loading="lazy">')
         # `speed: 1.2` plays the animation faster (read by the shim inside the file).
         url = src(it['embed']) + (f'?speed={it["speed"]}' if it.get('speed') else '')
         attrs = (f'class="cs-img has-img is-embed{ratio}" data-embed="{url}" '
                  f'data-w="{w}" data-h="{h}" data-fit="{it.get("fit", "cover")}"'
+                 + (f' data-embed-phone="{src(it["embed_phone"])}{"?speed=" + str(it["speed_phone"]) if it.get("speed_phone") else ""}"'
+                    f' data-w-phone="{it.get("w_phone", w)}" data-h-phone="{it.get("h_phone", h)}"' if it.get('embed_phone') else '')
                  + (f' data-pad="{it["pad"]}"' if it.get('pad') else '')
                  + (f' data-y="{it["y"]}"' if 'y' in it else '')
                  + (f' data-zoom="{it["zoom"]}"' if it.get('zoom') else '')

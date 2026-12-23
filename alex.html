@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=06441ab4" />
+<link rel="stylesheet" href="/css/styles.css?v=35de70dc" />
 <!-- Row scroll-in (Max 2026-10-31): rows start hidden only when JS runs and motion is allowed. -->
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('rows-anim');</script>
 <style>@media (max-aspect-ratio:4/5){.cs-cover-media.has-img{background-image:url('/assets/alex-ai/cover-keynote-8-mobile.jpg')!important;background-image:image-set(url('/assets/alex-ai/cover-keynote-8-mobile.avif') type('image/avif'), url('/assets/alex-ai/cover-keynote-8-mobile.jpg') type('image/jpeg'))!important}}</style>
@@ -90,13 +90,17 @@
     </div>
     <div class="rail-body">
     <div class="cs-grid reveal">
-      <div class="cs-img has-img is-embed" data-embed="/assets/alex-ai/anim-hero-v11.html?speed=1.2" data-w="1440" data-h="767" data-fit="cover" style="--embed-bg:#EEF2E1;aspect-ratio:1440/767"><picture><source srcset="/assets/alex-ai/anim-hero-v11-poster.avif" type="image/avif"><img class="embed-poster" src="/assets/alex-ai/anim-hero-v11-poster.jpg" alt="Animated walkthrough of the Alex hiring sequence: initiate, match, screen, interview, verify, schedule, hire" loading="lazy"></picture><iframe title="Animated walkthrough of the Alex hiring sequence: initiate, match, screen, interview, verify, schedule, hire" scrolling="no"></iframe></div>
+      <div class="cs-img has-img is-embed" data-embed="/assets/alex-ai/anim-hero-v12.html?speed=1.2" data-w="1440" data-h="767" data-fit="cover" data-embed-phone="/assets/alex-ai/anim-hero-mobile.html?speed=1.5" data-w-phone="1080" data-h-phone="1210" style="--embed-bg:#EEF2E1;aspect-ratio:1440/767;--aspect-phone:1080/1210;--embed-bg-phone:#082900"><picture><source srcset="/assets/alex-ai/anim-hero-v11-poster.avif" type="image/avif"><img class="embed-poster ep-wide" src="/assets/alex-ai/anim-hero-v11-poster.jpg" alt="Animated walkthrough of the Alex hiring sequence: initiate, match, screen, interview, verify, schedule, hire" loading="lazy"></picture><picture><source srcset="/assets/alex-ai/anim-hero-mobile-poster.avif" type="image/avif"><img class="embed-poster ep-phone" src="/assets/alex-ai/anim-hero-mobile-poster.jpg" alt="Animated walkthrough of the Alex hiring sequence: initiate, match, screen, interview, verify, schedule, hire" loading="lazy"></picture><iframe title="Animated walkthrough of the Alex hiring sequence: initiate, match, screen, interview, verify, schedule, hire" scrolling="no"></iframe></div>
     </div>
     <div class="cs-grid reveal">
       <div class="cs-img has-img" style="aspect-ratio:1920/1080"><picture><source srcset="/assets/alex-ai/social-carousel.avif" type="image/avif"><img src="/assets/alex-ai/social-carousel.jpg" alt="Alex social carousel: a row of vertical posts on dark green, from hire the best to the Alex wordmark to accelerate hiring" loading="lazy"></picture></div>
     </div>
     <div class="cs-grid reveal">
       <div class="cs-img has-img" style="aspect-ratio:2400/1600"><picture><source srcset="/assets/alex-ai/brand-art-wall-mock.avif" type="image/avif"><img src="/assets/alex-ai/brand-art-wall-mock.jpg" alt="Four Alex brand art prints hung on a wood-paneled wall, the logo construction, applied and hired, interview everyone, and a painted circle around the mark" loading="lazy"></picture></div>
+    </div>
+    <div class="cs-grid cs-grid-2 pair reveal">
+      <div class="cs-img has-img" style="aspect-ratio:2010/2262"><picture><source srcset="/assets/alex-ai/stats-office.avif" type="image/avif"><img src="/assets/alex-ai/stats-office.jpg" alt="Alex statistics screen on a phone over a blurred office, 40% of interview invitations completed in November" loading="lazy"></picture></div>
+      <div class="cs-img has-img" style="aspect-ratio:2010/2262"><picture><source srcset="/assets/alex-ai/sourcing-laptop.avif" type="image/avif"><img src="/assets/alex-ai/sourcing-laptop.jpg" alt="Recruiter at his laptop as Alex reports several candidates in the ATS who fit the role, 14 candidates added" loading="lazy"></picture></div>
     </div>
     <div class="cs-grid cs-grid-feature is-locked trio has-cols reveal" style="aspect-ratio:1200/604;--cols:874fr 302fr">
       <div class="cs-col">
@@ -272,13 +276,16 @@ if(document.documentElement.classList.contains('rows-anim')){
    prefers-reduced-motion nothing loads — the poster still stands in. */
 const embeds=[...document.querySelectorAll('.cs-img.is-embed')];
 if(embeds.length){
+  const phoneMQ=matchMedia('(max-width:860px)');
   const fit=el=>{
     const f=el.querySelector('iframe'); if(!f) return;
     const r0=el.getBoundingClientRect(); if(!r0.width) return;
     // data-pad: inset the animation inside its frame (fraction of frame width);
     // the frame's own background shows around it.
     const p=(+el.dataset.pad||0)*r0.width, r={width:r0.width-2*p,height:r0.height-2*p};
-    const w=+el.dataset.w||1440, h=+el.dataset.h||900;
+    // a phone-only animation (data-embed-phone) has its own stage size
+    const ph=el._ph!==undefined?el._ph:(!!el.dataset.embedPhone&&phoneMQ.matches);
+    const w=+(ph?el.dataset.wPhone:el.dataset.w)||1440, h=+(ph?el.dataset.hPhone:el.dataset.h)||900;
     // data-zoom shrinks (<1) or enlarges the fitted animation.
     const s=(el.dataset.fit==='contain'?Math.min(r.width/w,r.height/h):Math.max(r.width/w,r.height/h))*(+el.dataset.zoom||1);
     f.style.width=w+'px'; f.style.height=h+'px';
@@ -297,7 +304,7 @@ if(embeds.length){
     const eio=new IntersectionObserver((es)=>{es.forEach(e=>{
       if(!e.isIntersecting) return;
       const el=e.target, f=el.querySelector('iframe');
-      if(f && !f.src){ f.src=el.dataset.embed; f.addEventListener('load',()=>{fit(el);el.classList.add('embed-live');},{once:true}); }
+      if(f && !f.src){ el._ph=!!el.dataset.embedPhone&&phoneMQ.matches; f.src=el._ph?el.dataset.embedPhone:el.dataset.embed; f.addEventListener('load',()=>{fit(el);el.classList.add('embed-live');},{once:true}); }
       fit(el); eio.unobserve(el);
     });},{rootMargin:'200px'});
     embeds.forEach(el=>eio.observe(el));

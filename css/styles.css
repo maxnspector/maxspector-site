@@ -343,6 +343,11 @@ body.menu-open .menu-btn span{background:var(--paper-2);}
    transform; `src` is not set until the frame nears the viewport. */
 .cs-img iframe{position:absolute;top:0;left:0;border:0;display:block;transform-origin:0 0;}
 .cs-img .embed-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.cs-img .embed-poster.ep-phone{display:none;}
+@media(max-width:860px){
+  .cs-img.has-img.is-embed[data-embed-phone]{background:var(--embed-bg-phone,var(--embed-bg));}
+  .cs-img .embed-poster.ep-phone{display:block;} .cs-img .embed-poster.ep-wide{display:none;}
+}
 .cs-img.embed-live .embed-poster{opacity:0;transition:opacity .5s var(--ease);pointer-events:none;}
 @media(prefers-reduced-motion:reduce){ .cs-img video{ } }
 .cs-img.has-img{background:none;border-color:rgba(84,94,61,.14);}
@@ -1117,3 +1122,6 @@ html body.menu-open .nav .menu-btn:hover span{background:var(--bg);}
   .home .hc-cap,.home .cap-dark .hc-cap{left:24px;right:24px;bottom:66px;color:#F7F7F1;align-items:baseline;gap:12px;}
   .home .h-down{display:none;}   /* Max 12-19: hero down arrow not needed on phones */
 }
+
+/* Alex stats + sourcing pair (Max 2026-12-22): butted side by side on desktop; stacked on phones keeps the normal gap */
+.cs-wide .cs-media .cs-grid.cs-grid-2.pair{column-gap:0;}  /* beats the side-by-side gutter rule above */

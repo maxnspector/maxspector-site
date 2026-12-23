@@ -23,10 +23,12 @@ sections:
   id: brand-identity  # keeps the homepage slideshow link working after the rename (2026-11-24)
   subhead: The foundation of the company voice. Logo, color, typography, and brand expressions.
   blocks:
-  # order (Max 2026-11-24, 12-13): animation, social carousel, wall art, lockups, colors, type, website on a laptop
+  # order (Max 2026-11-24, 12-13, 12-22): animation, social carousel, wall art, stats + sourcing pair, lockups, colors, type, website on a laptop
   - layout: full
     items:
-    - embed: anim-hero-v11.html
+    # v12 = the alex.com/platform desktop file (same animation as v11, pixel-identical,
+    # but production React and no in-browser translator: ~0.8 MB vs 1.5 MB). Max 2026-12-22.
+    - embed: anim-hero-v12.html
       poster: anim-hero-v11-poster.jpg
       alt: "Animated walkthrough of the Alex hiring sequence: initiate, match, screen, interview, verify, schedule, hire"
       # the animation's stage is 1440 x 767 (it letterboxes inside anything taller); the frame matches
@@ -36,6 +38,16 @@ sections:
       h: 767
       bg: '#EEF2E1'
       speed: 1.2
+      # phones (860 px and narrower): the alex.com/platform mobile file, an older design
+      # Max chose over the desktop one squeezed down; he plans to redesign it to match
+      # desktop later. 46.7 s loop at 1x, so 1.5x (~31 s) to match desktop's pace.
+      embed_phone: anim-hero-mobile.html
+      poster_phone: anim-hero-mobile-poster.jpg
+      w_phone: 1080
+      h_phone: 1210
+      aspect_phone: 1080/1210
+      bg_phone: '#082900'
+      speed_phone: 1.5
   # social carousel replaces the two square social cards (Max 2026-11-24)
   - layout: full
     items:
@@ -47,6 +59,17 @@ sections:
     - img: brand-art-wall-mock.jpg
       alt: Four Alex brand art prints hung on a wood-paneled wall, the logo construction, applied and hired, interview everyone, and a painted circle around the mark
       aspect: 2400/1600
+  # Max 2026-12-22: two Figma frames (Alex portfolio artwork, 16100:148 + 16100:317), side by side
+  # with no gap on desktop, stacked on phones (pair = no column gap; the normal gap stays when stacked)
+  - layout: grid-2
+    class: pair
+    items:
+    - img: stats-office.jpg
+      alt: Alex statistics screen on a phone over a blurred office, 40% of interview invitations completed in November
+      aspect: 2010/2262
+    - img: sourcing-laptop.jpg
+      alt: Recruiter at his laptop as Alex reports several candidates in the ATS who fit the role, 14 candidates added
+      aspect: 2010/2262
   - layout: feature
     class: trio
     cols: 874fr 302fr

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/css/styles.css?v=06441ab4" />
+<link rel="stylesheet" href="/css/styles.css?v=35de70dc" />
 <!-- Row scroll-in (Max 2026-10-31): rows start hidden only when JS runs and motion is allowed. -->
 <script>if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('rows-anim');</script>
 </head>
@@ -106,13 +106,16 @@ if(document.documentElement.classList.contains('rows-anim')){
    prefers-reduced-motion nothing loads — the poster still stands in. */
 const embeds=[...document.querySelectorAll('.cs-img.is-embed')];
 if(embeds.length){
+  const phoneMQ=matchMedia('(max-width:860px)');
   const fit=el=>{
     const f=el.querySelector('iframe'); if(!f) return;
     const r0=el.getBoundingClientRect(); if(!r0.width) return;
     // data-pad: inset the animation inside its frame (fraction of frame width);
     // the frame's own background shows around it.
     const p=(+el.dataset.pad||0)*r0.width, r={width:r0.width-2*p,height:r0.height-2*p};
-    const w=+el.dataset.w||1440, h=+el.dataset.h||900;
+    // a phone-only animation (data-embed-phone) has its own stage size
+    const ph=el._ph!==undefined?el._ph:(!!el.dataset.embedPhone&&phoneMQ.matches);
+    const w=+(ph?el.dataset.wPhone:el.dataset.w)||1440, h=+(ph?el.dataset.hPhone:el.dataset.h)||900;
     // data-zoom shrinks (<1) or enlarges the fitted animation.
     const s=(el.dataset.fit==='contain'?Math.min(r.width/w,r.height/h):Math.max(r.width/w,r.height/h))*(+el.dataset.zoom||1);
     f.style.width=w+'px'; f.style.height=h+'px';
@@ -131,7 +134,7 @@ if(embeds.length){
     const eio=new IntersectionObserver((es)=>{es.forEach(e=>{
       if(!e.isIntersecting) return;
       const el=e.target, f=el.querySelector('iframe');
-      if(f && !f.src){ f.src=el.dataset.embed; f.addEventListener('load',()=>{fit(el);el.classList.add('embed-live');},{once:true}); }
+      if(f && !f.src){ el._ph=!!el.dataset.embedPhone&&phoneMQ.matches; f.src=el._ph?el.dataset.embedPhone:el.dataset.embed; f.addEventListener('load',()=>{fit(el);el.classList.add('embed-live');},{once:true}); }
       fit(el); eio.unobserve(el);
     });},{rootMargin:'200px'});
     embeds.forEach(el=>eio.observe(el));
