@@ -78,6 +78,18 @@ css: |
   .tyA .h em{font-style:normal;color:#FA005A}
   .tyA .bd{font:400 max(12px,calc(var(--u)*16))/1.5 'Rubik';columns:2;column-gap:calc(var(--u)*28);margin:calc(var(--u)*32) 0 calc(var(--u)*40)}
   .tyA .set{font:400 calc(var(--u)*30)/1.35 'Rubik';padding-top:calc(var(--u)*24);border-top:1px solid #520044}
+  /* Moving slide wall, Presentation Design (Max 2026-12-23): tilted 10 degrees, 9 s per slide, stripes from
+     Presentations_cover_3-1.indd toned down ("Softer"). Every size is a share of the wall's width. */
+  .cs-img.slide-rows{container-type:inline-size;position:relative;overflow:hidden;aspect-ratio:1000/652.5;height:auto;background:#758B8E;--w:25cqw;--g:1.8cqw}
+  .slide-rows svg{position:absolute;inset:0;width:100%;height:100%}
+  .slide-rows .sr-rows{position:absolute;left:0;top:50%;width:100%;display:grid;gap:var(--g);transform:translateY(-50%) rotate(-10deg)}
+  .slide-rows .sr-row{display:flex;width:max-content;margin-left:-12cqw;animation:sr-drift calc(var(--n)*9s) linear infinite}
+  .slide-rows .sr-row:nth-child(even){animation-direction:reverse}
+  .cs-img.slide-rows .sr-row img{display:block;flex:none;width:var(--w);height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 var(--g) 0 0;border-radius:calc(var(--w)*.055)!important}
+  .slide-rows.sr-off .sr-row{animation-play-state:paused}
+  @keyframes sr-drift{to{transform:translate3d(-50%,0,0)}}
+  @media(max-width:600px){.cs-img.slide-rows{aspect-ratio:1000/1185;--w:46cqw;--g:3cqw}}
+  @media(prefers-reduced-motion:reduce){.slide-rows .sr-row{animation:none}.slide-rows .sr-row:nth-child(even){transform:translate3d(-5%,0,0)}}
   @media(max-width:860px){.vl-pair{grid-template-columns:1fr!important}}   /* Max 2026-12-21: characters over icons on phones */
   /* Core brand assets (Max 2026-12-20, Figma 213:670 lockups + 213:533 palette, drawn at 1200 wide) */
   .cs-html.core2{aspect-ratio:auto!important;height:auto!important;padding:0;background:none;container-type:inline-size;display:block;letter-spacing:normal}
@@ -360,6 +372,13 @@ sections:
   subhead: The business of making people forget they’re viewing a slide deck.
   ground: '#3A434B'
   blocks:
+  - layout: full   # Max 2026-12-23: moving slide wall, above the template collage
+    items:
+    - slide_rows: slide-rows
+      count: 36
+      rows: 6
+      alt: "Tilted rows of Fandom presentation slides drifting in opposite directions, 36 designs from sales decks, research studies and company presentations"
+      back: '<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#6A8185" d="M0 0H182L1714 1080H1243L0 208ZM686 0H1158L1920 536V868ZM0 788L416 1080H161L0 968Z"/><path fill="#fff" fill-opacity=".1" d="M0 248L1184 1080H1091L0 315Z"/></svg>'
   - layout: full
     class: panel-solo   # Max 2026-11-01: ample padding around the collage; its own panel, not joined to the slides below
     wide: {panel: '#838D86'}   # Max 2026-11-01: Fandom Light Gray (slides below stay Dark Gray)

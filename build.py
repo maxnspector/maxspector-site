@@ -146,6 +146,22 @@ def media(it, slug):
         return (f'      <div class="cs-img has-img{ratio}"{vst}><video muted loop playsinline preload="none" '
                 f'poster="{src(v)}-poster.jpg" aria-label="{esc(it.get("alt",""))}">'
                 f'<source src="{src(v)}.mp4" type="video/mp4"></video></div>')
+    if it.get('slide_rows'):
+        # Tilted wall of slides (Max 2026-12-23): rows drift in alternating directions.
+        # `slide_rows:` a folder of 01.jpg, 02.jpg ... in this page's assets; `count:` how
+        # many; `rows:` how many rows. Each row holds its slides twice so the loop has no
+        # seam. The script loads every slide once the wall is near the window (images
+        # clipped by the wall would otherwise load late) and pauses it off screen.
+        n = it['count'] // it['rows']
+        def line(r):
+            one = ''.join(f'<img src="{src(it["slide_rows"])}/{r*n+i+1:02d}.jpg" alt="" width="720" height="405" loading="lazy">'
+                          for i in range(n))
+            return f'<div class="sr-row" style="--n:{n};animation-delay:-{r*3.7:.1f}s">{one}{one}</div>'
+        return (f'      <div class="cs-img has-img slide-rows" role="img" aria-label="{esc(it.get("alt", ""))}">'
+                f'{it.get("back", "")}<div class="sr-rows">{"".join(line(r) for r in range(it["rows"]))}</div></div>\n'
+                '      <script>{const w=document.currentScript.previousElementSibling;'
+                "new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){w.querySelectorAll('img').forEach(i=>i.loading='eager');o.disconnect()}},{rootMargin:'1200px 0px'}).observe(w);"
+                "new IntersectionObserver(e=>w.classList.toggle('sr-off',!e[e.length-1].isIntersecting)).observe(w)}</script>")
     if it.get('html'):
         # Live HTML inside the frame (Max 2026-10-17): type specimens, word lists —
         # brand elements rebuilt as real type instead of saved-out plates. Styled by
