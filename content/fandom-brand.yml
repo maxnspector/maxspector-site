@@ -379,28 +379,19 @@ sections:
       rows: 6
       alt: "Tilted rows of Fandom presentation slides drifting in opposite directions, 36 designs from sales decks, research studies and company presentations"
       back: '<svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="#6A8185" d="M0 0H182L1714 1080H1243L0 208ZM686 0H1158L1920 536V868ZM0 788L416 1080H161L0 968Z"/><path fill="#fff" fill-opacity=".1" d="M0 248L1184 1080H1091L0 315Z"/></svg>'
-  - layout: full
-    class: panel-solo   # Max 2026-11-01: ample padding around the collage; its own panel, not joined to the slides below
-    wide: {panel: '#838D86'}   # Max 2026-11-01: Fandom Light Gray (slides below stay Dark Gray)
-    items:
-    - {img: pres-template-collage-lightgray.jpg, alt: Fandom presentation template system, title and section slides, aspect: 2400/1600}
-  - layout: grid-2
-    space: 96
-    wide: {panel: '#3A434B'}   # slides in a panel (section ground color)
-    items:
-    - {img: pres-allhands-2024.jpg, alt: 2024 all-hands look-ahead title slide, ratio: video}
-    - {img: pres-allhands-2025-v2.jpg, alt: 2025 all-hands kickoff title slide, ratio: video}
-  - layout: grid-2
-    wide: {panel: '#3A434B'}
-    items:
-    - {img: pres-reach-fans.jpg, alt: "Go-to-market deck: reach fans in every market", ratio: video}
-    - {img: pres-work-together.jpg, alt: "Partner deck: how should we work together in 2025", ratio: video}
+  # Max 2026-12-23, Figma 258:5217: four composed panels under the wall, 28 apart. Exported 2x from his frames.
   - layout: full
     items:
-    - {img: pres-context-matters.jpg, alt: "Go-to-market deck: context matters", ratio: video}
+    - {img: pres-panel-allhands.jpg, alt: "All-hands title slides: March 2025, with ribbons of color running through the words, and the 2024 look-ahead", aspect: 2400/1172}
   - layout: full
     items:
-    - {img: pres-fan-journey-laptop-2.jpg, alt: "Fan Journey slide on a laptop: a fan explorer with reference, ratings, listings, commerce, and collectibles along an arrow", aspect: 2789/1839}   # Max 2026-12-15: added at the end of the section
+    - {img: pres-panel-fandna.jpg, alt: "FanDNA research slides beside a pie chart of what makes a franchise: world building 32%, high rating 23%, fierce fanbase 18%, cultural relevance 14%, consistency 13%", aspect: 2400/1280}
+  - layout: full
+    items:
+    - {img: pres-panel-fan-journey.jpg, alt: "Fan Journey slide, a fan explorer with reference, ratings, listings, commerce and collectibles along an arrow, between a world audience map and a 2025 partner slide", aspect: 2400/1194}
+  - layout: full
+    items:
+    - {img: pres-panel-templates.jpg, alt: "Nine slides from the Fandom presentation template system: titles, sections, text layouts and an AMA slide", aspect: 2400/1506}
 
 - heading: Sub-Brands
   id: show-formats-and-sub-brands
