@@ -415,7 +415,7 @@ sections:
 
 - heading: State of Fandom
   id: state-of-fandom
-  subhead: "Research into how fans behave, made to be presented: on stage, in client decks, and one stat at a time on social."   # Claude draft 2026-12-13, Max to review
+  subhead: "Strategic insights on fan behavior, brought to Fandom’s B2B audience through live-streaming events and client presentations."   # Max 2026-12-23
   ground: '#294148'
   flush_bottom: true   # the 66% / 74% pair runs to the section's end
   blocks:
