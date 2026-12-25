@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Alex: open role to new hire</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'DM Sans';font-weight:400;src:url(/fonts/dmsans-400.ttf) format('truetype');}
+@font-face{font-family:'DM Sans';font-weight:500;src:url(/fonts/dmsans-500.ttf) format('truetype');}
+html,body{margin:0;background:#082900;overflow:hidden;}
+.stage{width:390px;height:580px;overflow:hidden;font-family:'DM Sans',sans-serif;color:#082900;}
+.fit{padding-top:0px;}  /* authored 675 tall on desktop; extra height split above and below */
+</style></head><body><div class="stage"><div class="fit"></div></div>
+<template id="art"><div style="position:relative;width:390px;height:580px;overflow:hidden;background:#082900;">
+            <div style="position:absolute;left:{{ mc.sbx }}px;top:{{ mc.sby }}px;width:{{ mc.sbw }}px;height:{{ mc.sbh }}px;border-radius:{{ mc.sbr }}px;overflow:hidden;background:{{ mc.bbg }};">
+              <svg width="{{ mc.sbw }}" height="{{ mc.sbh }}" style="position:absolute;left:0;top:0;"><rect x="0" y="0" width="{{ mc.slw }}" height="{{ mc.sbh }}" rx="{{ mc.slr }}" ry="{{ mc.slr }}" fill="#EEF2E1" opacity="{{ mc.lro }}"></rect></svg>
+            </div>
+            <div style="position:absolute;left:{{ mc.gx }}px;top:{{ mc.gy }}px;width:1200px;height:675px;transform-origin:600px 337px;transform:{{ mc.tr }};pointer-events:none;">
+              <svg width="1200" height="675" style="position:absolute;left:0;top:0;overflow:visible;opacity:{{ mc.po }};">
+                <mask id="mc-dr" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1400" height="875"><path d="{{ mc.d }}" fill="none" stroke="#FFFFFF" stroke-width="18" pathLength="1" stroke-dasharray="{{ mc.dra }}"></path></mask>
+                <mask id="mc-L" maskUnits="userSpaceOnUse" x="-3000" y="-100" width="7000" height="875"><polygon points="{{ mc.mL }}" fill="#FFFFFF"></polygon></mask>
+                <mask id="mc-R" maskUnits="userSpaceOnUse" x="-3000" y="-100" width="7000" height="875"><polygon points="{{ mc.mR }}" fill="#FFFFFF"></polygon></mask>
+                <mask id="mc-gr" maskUnits="userSpaceOnUse" x="-100" y="-100" width="1400" height="875"><path d="{{ mc.d }}" fill="none" stroke="#FFFFFF" stroke-width="18" pathLength="1" stroke-dasharray="{{ mc.gda }}"></path></mask>
+                <g mask="url(#mc-dr)"><path d="{{ mc.d }}" fill="none" stroke="#B7C7A7" stroke-width="2.9" stroke-dasharray="9.2 9.2" mask="url(#mc-R)"></path><path d="{{ mc.d }}" fill="none" stroke="#009B58" stroke-width="2.9" stroke-dasharray="9.2 9.2" mask="url(#mc-L)"></path><path d="{{ mc.d }}" fill="none" stroke="#009B58" stroke-width="2.9" stroke-dasharray="9.2 9.2" mask="url(#mc-gr)"></path></g>
+              </svg>
+            </div>
+            <div style="position:absolute;left:{{ mc.e1x }}px;top:{{ mc.e1y }}px;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:9999px;background:{{ mc.e1c }};opacity:{{ mc.e1o }};"></div>
+            <div style="position:absolute;left:{{ mc.e2x }}px;top:{{ mc.e2y }}px;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:9999px;background:{{ mc.e2c }};opacity:{{ mc.e2o }};"></div>
+            <sc-for list="{{ mc.dots }}" as="dt" hint-placeholder-count="0">
+              <div style="position:absolute;left:{{ dt.x }}px;top:{{ dt.y }}px;width:0;height:0;opacity:{{ dt.o }};">
+                <div style="position:absolute;left:{{ dt.rn }}px;top:{{ dt.rn }}px;width:{{ dt.rd }}px;height:{{ dt.rd }}px;border-radius:9999px;border:1px solid #009B58;box-sizing:border-box;opacity:{{ dt.ro }};"></div>
+                <div style="position:absolute;left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:9999px;background:{{ dt.c }};"></div>
+              </div>
+            </sc-for>
+            <sc-for list="{{ mc.heads }}" as="hd" hint-placeholder-count="0">
+              <div style="position:absolute;left:40px;top:420px;font-size:15px;line-height:20px;font-weight:500;color:#EEF2E1;white-space:nowrap;opacity:{{ hd.o }};filter:blur({{ hd.b }}px);">{{ hd.name }}</div>
+            </sc-for>
+            <sc-for list="{{ mc.notes }}" as="n" hint-placeholder-count="0">
+              <div style="position:absolute;left:{{ n.x }}px;top:{{ n.top }}px;font-size:14px;line-height:22px;color:#009B58;white-space:nowrap;opacity:{{ n.o }};filter:blur({{ n.b }}px);">{{ n.text }}</div>
+            </sc-for>
+            <sc-for list="{{ mc.labs }}" as="lb" hint-placeholder-count="0">
+              <div style="position:absolute;left:{{ lb.x }}px;top:{{ lb.y }}px;transform:translate({{ lb.tx }}%,-50%);opacity:{{ lb.o }};filter:blur({{ lb.b }}px);font-size:14px;line-height:20px;font-weight:500;color:{{ lb.c }};white-space:nowrap;">{{ lb.name }}</div>
+            </sc-for>
+            <svg width="176" height="42.47" viewBox="0 0 1200 289.6" style="position:absolute;left:{{ mc.lgx }}px;top:{{ mc.lgy }}px;overflow:visible;pointer-events:none;">
+              <mask id="mc-k1" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ mc.m1 }}" fill="#FFFFFF"></polygon></mask><mask id="mc-k2" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ mc.m2 }}" fill="#FFFFFF"></polygon></mask><mask id="mc-k3" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ mc.m3 }}" fill="#FFFFFF"></polygon></mask><mask id="mc-k4" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ mc.m4 }}" fill="#FFFFFF"></polygon></mask><mask id="mc-k5" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ mc.m5 }}" fill="#FFFFFF"></polygon></mask>
+              <g mask="url(#mc-k1)"><path fill="#B7C7A7" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#6B7F66" mask="url(#mc-k2)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#082900" mask="url(#mc-k3)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#6B7F66" mask="url(#mc-k4)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#B7C7A7" mask="url(#mc-k5)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path></g>
+            </svg>
+            <div style="position:absolute;left:0;right:0;top:{{ mc.tgy }}px;text-align:center;font-size:20px;line-height:24px;color:#082900;opacity:{{ mc.t1o }};filter:blur({{ mc.t1b }}px);pointer-events:none;">Alex handles it all</div>
+            <div style="position:absolute;left:0;right:0;top:{{ mc.tgy }}px;text-align:center;font-size:20px;line-height:24px;color:#082900;opacity:{{ mc.t2o }};filter:blur({{ mc.t2b }}px);pointer-events:none;">at agentic speed and scale</div>
+            <div style="position:absolute;left:{{ mc.l1x }}px;top:{{ mc.l1y }}px;transform:translateX({{ mc.l1t }}%);opacity:{{ mc.l1o }};filter:blur({{ mc.l1b }}px);font-size:20px;line-height:24px;color:#EEF2E1;white-space:nowrap;">{{ mc.l1s }}</div>
+            <div style="position:absolute;left:{{ mc.l2x }}px;top:{{ mc.l2y }}px;transform:translateX({{ mc.l2t }}%);opacity:{{ mc.l2o }};filter:blur({{ mc.l2b }}px);font-size:20px;line-height:24px;color:#EEF2E1;white-space:nowrap;">New hire</div>
+          </div></template>
+<script>/* Plays animation 12d on a clock. The math is the artifact's, unchanged; only what drives it differs.
+   Starts when half the frame is on screen, pauses off screen, holds on the last frame, fades, loops.
+   ?speed=N plays N times faster (1 = the approved pace). */
+(function(){
+class DCLogic{forceUpdate(){}}
+let BOXK=0;
+
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const io=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const sg=(p,a,b)=>io((p-a)/(b-a));
+const L=(a,b,t)=>a+(b-a)*t;
+const f=n=>n.toFixed(1);
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{const A=hx(a),B=hx(b);return '#'+A.map((v,i)=>Math.round(L(v,B[i],clamp(t))).toString(16).padStart(2,'0')).join('');};
+const DK='#082900',ML='#EEF2E1',GR='#6B7F66',SG='#B7C7A7',AG='#009B58';
+const TINT=mix(DK,GR,0.14),UP=mix(DK,GR,0.28);
+const SL=0.59,U=176/1200;
+const half=X=>`-3000,-400 ${f(X-SL*545)},-400 ${f(X+SL*555)},700 -3000,700`;
+const right=X=>`${f(X-SL*545)},-400 5000,-400 5000,700 ${f(X+SL*555)},700`;
+const band=(a,b)=>`${f(a-SL*545)},-400 ${f(b-SL*545)},-400 ${f(b+SL*555)},700 ${f(a+SL*555)},700`;
+const markT=(k,dy=0)=>`translate(${f(432*k)} ${f(dy*k)}) translate(168 143) scale(${(1+0.1*k).toFixed(4)}) translate(-168 -143)`;
+function lockup(entU,exitU,swU,mk,eraseU,swP){
+  let wv,mv,d1,d2;
+  let mdx=0;if(exitU>0){const e=io(clamp(exitU)),Xe=L(330,1500,e);wv=right(Xe);mdx=432*clamp((e-0.03)/0.97);mv=half(1700);d1=right(L(-400,1600,sg(exitU,0.05,0.6)));d2=half(L(-400,1600,sg(exitU,0.4,1)));}
+  else{const Xg=L(-400,1600,sg(entU,0,0.6)),B=L(-400,1600,sg(entU,0.15,0.75)),Xd=L(-400,1600,sg(entU,0.45,1));wv=mv=half(Xg);d1=band(B-90,B+90);d2=half(Xd);}
+  if(eraseU>0){wv=mv=half(L(1600,-400,io(eraseU)));}
+  return {wv,mv,d1,d2,sw:swP||half(swU),mt:markT(mdx/432)};
+}
+const TW={};let CTX=null;
+const tw=s=>{if(TW[s])return TW[s];CTX=CTX||document.createElement('canvas').getContext('2d');CTX.font='400 20px "DM Sans"';const w=CTX.measureText(s).width;if(document.fonts&&document.fonts.status==='loaded')TW[s]=w;return w;};
+const sweep=(Xs,bx,by,bh,sl=SL)=>{const xt=Xs-bx+sl*(by-337),xb=Xs-bx+sl*(by+bh-337);return {lp:`-3000,0 ${f(xt)},0 ${f(xb)},${f(bh)} -3000,${f(bh)}`,gp:`${f(xt)},0 ${f(xt+70)},0 ${f(xb+70)},${f(bh)} ${f(xb)},${f(bh)}`};};
+const STAGES=[['Source','Finds candidates in your ATS and beyond.'],['Assess','Interviews every applicant, any hour, in 26 languages.'],['Coordinate','Schedules next steps without the email chain.'],['Validate','Verifies identity and flags fraud before an offer.']];
+const TASKS=['Write the posting','Post to 6 job boards','Screen 400 resumes','Phone screens','Chase calendars','Reschedule no-shows','Send reminders','Interview loops','Collect scorecards','Debrief the panel','Check references','Verify identity','Spot fraud','Answer candidate emails','Update the ATS','Follow up again','Night-shift applicants','Weekend applicants','Translate for applicants','Background check','Draft the offer','Negotiate','Re-engage past applicants','Make the offer'];
+const PH=[['Source','Find people who could fill the role.',['Write the job description','Get it approved','Post to job boards','Post to career sites','Search the ATS'],['Search LinkedIn','Ask for referrals','Message passive candidates','Follow up','Follow up again']],['Assess','Work out who is actually qualified.',['Review every resume','Build a shortlist','Phone screen each one','Take notes','Score against the role'],['Run skills tests','Compare finalists','Write up feedback','Decline the rest','Keep everyone informed']],['Coordinate','Keep candidates and interviewers moving.',['Match five calendars','Book the panel','Send invites','Send reminders','Reschedule no-shows'],['Prep interviewers','Answer candidate questions','Collect scorecards','Chase missing scorecards','Debrief the panel']],['Validate','Confirm the right person to hire.',['Check references','Verify identity','Confirm work history','Run background checks','Spot proxy interviews'],['Get approvals','Draft the offer','Negotiate','Send the offer','Update the ATS']]];
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647;};
+const SLOTS=[];for(let r=0;r<8;r++)for(let c=0;c<3;c++)SLOTS.push([284+212*c,104+64*r]);
+const TL=TASKS.map((name,i)=>({name,x:SLOTS[i][0],y:SLOTS[i][1],r:rnd(),c:ML}));
+TL.map((t,i)=>i).sort((a,b)=>TL[a].r-TL[b].r).forEach((ix,rank)=>TL[ix].rank=rank);
+const mkSerp=(YT,YB=[575,470,590,505,555])=>{const P=[],r=100/3,yT=110,yB=565;
+  const pt=(x,y)=>P.push([x,y]);
+  const line=(x1,y1,x2,y2)=>{const n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/10));for(let i=P.length?1:0;i<=n;i++)pt(L(x1,x2,i/n),L(y1,y2,i/n));};
+  const arc=(cx,cy,a0,a1)=>{for(let i=1;i<=12;i++){const a=L(a0,a1,i/12);pt(cx+r*Math.cos(a),cy+r*Math.sin(a));}};
+  const x0=270+4*r;line(228,337,x0-r,337);arc(x0-r,370,-Math.PI/2,0);let y=370;
+  for(let i=2;i<10;i++){const x=270+i*2*r;
+    if(i%2===0){const yb=YB[i/2];line(x,y,x,yb);arc(x+r,yb,Math.PI,0);y=yb;}
+    else if(i<9){const yt=YT[(i-1)/2];line(x,y,x,yt);arc(x+r,yt,Math.PI,2*Math.PI);y=yt;}
+    else{line(x,y,x,370);arc(x+r,370,Math.PI,1.5*Math.PI);}}
+  line(270+19*r,337,972,337);
+  let tot=0;const out=[{x:P[0][0],y:P[0][1],s:0}];for(let i=1;i<P.length;i++){tot+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);out.push({x:P[i][0],y:P[i][1],s:tot});}
+  out.forEach(o=>o.s/=tot);out.tot=tot;return out;};
+const SERP=mkSerp([95,200,80,175]),SERP2=mkSerp([95,180,80,230],[575,470,590,470,555]);
+const SPOS=[0.1,0.35,0.6,0.85].map(s=>SERP.reduce((bi,o,i)=>Math.abs(o.s-s)<Math.abs(SERP[bi].s-s)?i:bi,0));
+const near=(x,y)=>SERP.reduce((bi,o,i)=>Math.hypot(o.x-x,o.y-y)<Math.hypot(SERP[bi].x-x,SERP[bi].y-y)?i:bi,0);
+SPOS[0]=near(403,430);SPOS[1]=near(603,500);SPOS[2]=near(670,250);
+const near2=(x,y)=>SERP2.reduce((bi,o,i)=>Math.hypot(o.x-x,o.y-y)<Math.hypot(SERP2[bi].x-x,SERP2[bi].y-y)?i:bi,0);
+const SPOS2=[near2(403,430),near2(603,500),near2(670,150),near2(803,536)];
+const SERP3=(()=>{const P=[];const pt=(x,y)=>P.push([x,y]);
+  const line=(x1,y1,x2,y2)=>{const n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/10));for(let i=P.length?1:0;i<=n;i++)pt(L(x1,x2,i/n),L(y1,y2,i/n));};
+  const arc=(cx,cy,r,a0,a1)=>{for(let i=1;i<=14;i++){const a=L(a0,a1,i/14);pt(cx+r*Math.cos(a),cy+r*Math.sin(a));}};
+  const r=33.5,XS=[367,434,501,568,635,702,769,836],YS=[483,230,595,76,553,156,434];
+  line(228,337,327,337);arc(327,377,40,-Math.PI/2,0);let y=377;
+  XS.forEach((x,i)=>{if(i===XS.length-1){line(x,y,x,377);arc(876,377,40,Math.PI,1.5*Math.PI);line(876,337,972,337);return;}
+    const ty=YS[i];line(x,y,x,ty);if(i%2===0)arc(x+r,ty,r,Math.PI,0);else arc(x+r,ty,r,Math.PI,2*Math.PI);y=ty;});
+  let tot=0;const out=[{x:P[0][0],y:P[0][1],s:0}];for(let i=1;i<P.length;i++){tot+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);out.push({x:P[i][0],y:P[i][1],s:tot});}
+  out.forEach(o=>o.s/=tot);out.tot=tot;return out;})();
+const near3=(x,y)=>SERP3.reduce((bi,o,i)=>Math.hypot(o.x-x,o.y-y)<Math.hypot(SERP3[bi].x-x,SERP3[bi].y-y)?i:bi,0);
+const SPOS3=[near3(367,433),near3(501,563),near3(635,95),near3(702,505)];
+const NOTES=["Write the job description.\nPost it to job boards and\ncareer sites. Search the ATS\nand LinkedIn for matches.\nReach out to candidates.","Review every resume.\nShortlist the strongest.\nPhone screen each one.\nTake notes and score\nthem against the role.","Find times that work for\ncandidates and interviewers.\nBook the interviews. Send\nreminders. Reschedule\ncancellations. Collect feedback.","Check references. Verify\nidentity and work history.\nRun background checks.\nConfirm the final candidate\nis ready for an offer."];
+const KF=[[0.14,0],[0.18,0],[0.24,0],[0.27,1],[0.33,1],[0.36,2],[0.42,2],[0.45,3],[0.51,3],[0.54,4]];
+const AR=[0.18,0.27,0.36,0.45],EN=[0.27,0.36,0.45,0.54];
+
+const KJ=[[0.0,0],[0.42803,0.57],[0.48934,0.656],[0.72937,0.757],[0.77428,0.82],[0.79805,0.83],[1.0,1]];
+const PJ=q=>{for(let i=1;i<KJ.length;i++)if(q<=KJ[i][0])return L(KJ[i-1][1],KJ[i][1],(q-KJ[i-1][0])/(KJ[i][0]-KJ[i-1][0]));return 1;};
+class Component extends DCLogic {
+  S={a:{sp:0,p:0},b:{sp:0,p:0},c:{sp:0,p:0},e:{sp:0,p:0},f:{sp:0,p:0},g:{sp:0,p:0},h:{sp:0,p:0},i:{sp:0,p:0},j:{sp:0,p:0},jf:{sp:0,p:0},ma:{sp:0,p:0},mb:{sp:0,p:0},jg:{sp:0,p:0},mc:{sp:0,p:0},mg:{sp:0,p:0}};
+  componentDidMount(){
+    const tick=()=>{let ch=false;for(const k in this.S){const s=this.S[k],d=s.sp-s.p;if(Math.abs(d)>0.0002){s.p+=d*0.14;ch=true;}else if(s.p!==s.sp){s.p=s.sp;ch=true;}}if(ch)this.forceUpdate();this.raf=requestAnimationFrame(tick);};
+    this.raf=requestAnimationFrame(tick);
+    if(document.fonts)document.fonts.ready.then(()=>this.forceUpdate());
+  }
+  componentWillUnmount(){cancelAnimationFrame(this.raf);}
+  sc(k){return ev=>{const el=ev.currentTarget,m=el.scrollHeight-el.clientHeight;this.S[k].sp=m>0?clamp(el.scrollTop/m):0;};}
+  common(p,k,pa,pb,lx0,bw0=744,l2s=1031,bh0=595,br0=88,tm={}){const TM={mv:[0.06,0.14],cl:[0.12,0.18],dd:[0.17,0.27],...tm};
+    const mv=sg(p,TM.mv[0],TM.mv[1]);
+    const FW=TM.fw||128,FH=TM.fh||128,bw=L(bw0,FW,k),bh=L(bh0,FH,k),bx=600-bw/2,by=337-bh/2;
+    const s1=TM.l1||(k>0.6?'A role opened':'A role opens'),w1=tw(s1);
+    const o1=sg(p,0,0.06),o2=sg(p,pa,pb);
+    const l1=L(lx0!=null?lx0:L(600-w1/2,64,mv),600-FW/2-24-w1,k),l2=L(l2s,600+FW/2+24,k);
+    const cx1=l1+w1+12,lw=Math.max(0,bx-cx1)*sg(p,TM.cl[0],TM.cl[1]);
+    const rx=bx+bw,rw=Math.max(0,l2-12-rx)*sg(p,pa-0.02,pa+0.04),co=1-sg(k,0.4,0.85);
+    return {bx,by,bw,bh,bw1:Math.max(0,bw-1),bh1:Math.max(0,bh-1),br:L(br0,24,k),dd:`${sg(p,TM.dd[0],TM.dd[1]).toFixed(4)} 1`,...(()=>{const r=L(br0,24,k),w=bw-0.5,hh=bh-0.5,m=bh/2,a=0.5;return {ot:`M${a} ${f(m)} V${f(r)} A${f(r)} ${f(r)} 0 0 1 ${f(r)} ${a} H${f(bw-r)} A${f(r)} ${f(r)} 0 0 1 ${f(w)} ${f(r)} V${f(m)}`,ob:`M${a} ${f(m)} V${f(bh-r)} A${f(r)} ${f(r)} 0 0 0 ${f(r)} ${f(hh)} H${f(bw-r)} A${f(r)} ${f(r)} 0 0 0 ${f(w)} ${f(bh-r)} V${f(m)}`};})(),
+      l1x:l1,l1s:s1,l1o:o1,l1b:(1-o1)*12,l2x:l2,l2o:o2,l2b:(1-o2)*12,
+      clx:cx1,clw:lw,clo:lw>3?co:0,crx:rx,crw:rw,cro:rw>3?co:0,hint:1-sg(p,0,0.03)};
+  }
+  A(p){
+    {const x=p*1.387;p=x<0.7?x:x<0.84?0.7:x<0.98?x-0.14:x<1.12?0.84:0.84+(x-1.12)*0.6;}
+    const k=sg(p,0.84,0.98),cm=this.common(p,k,0.6,0.66,undefined,744,1031,595,88,{mv:[0.1,0.18],cl:[0.12,0.19],dd:[0.17,0.27],l1:'A new role'});
+    const t=L(-1.2,4.4,clamp((p-0.34)/0.26)),cv=sg(p,0.72,0.84);
+    const ws=STAGES.map(s=>tw(s[0])),gap=56,tot=ws.reduce((a,b)=>a+b,0)+gap*3;let acc=600-tot/2;
+    const rowX=ws.map(w=>{const c=acc+w/2;acc+=w+gap;return c;});
+    const cols=[],labs=[];
+    STAGES.forEach(([name,desc],i)=>{const q=t-i;
+      const bg=q<-1?TINT:q<0?mix(TINT,UP,io(q+1)):q<1?mix(UP,AG,io(q/0.35)):mix(AG,ML,io((q-1)/0.35));
+      const lc=q<0?GR:q<1?mix(GR,ML,io(q/0.35)):mix(ML,DK,io((q-1)/0.35));
+      cols.push({desc,bg,dop:io(q/0.35)*(1-io((q-1)/0.35))});
+      const o=io(q+1)*(1-sg(cv,0.55,1));
+      if(o>0.001)labs.push({name,c:lc,o,x:L(321+186*i,600,cv),sc:L(1,0.35,cv).toFixed(3),b:sg(cv,0.5,1)*4});});
+    const ph2=p>=0.5;
+    const lf=sg(p,0.56,0.62);
+    return {onScroll:this.sc('a'),...cm,clo:cm.clo*(1-lf),cls:cm.clo*lf,cols,labs,
+      bbg:p<0.62?mix(DK,TINT,sg(p,0.31,0.35)):ML,colO:p<0.62?sg(p,0.31,0.35):0,dsh:1-sg(p,0.32,0.36),
+      ...lockup(ph2?sg(p,0.74,0.84):sg(p,0.2,0.3),ph2?sg(p,0.82,0.95):0,ph2?9000:-9000,k,ph2?0:sg(p,0.31,0.34)),...(ph2?{wv:'0,0',mv:'0,0',d1:'0,0',d2:'0,0',sw:'0,0'}:{}),
+      ...(()=>{const t1=sg(p,0.8,0.84)*(1-sg(p,0.85,0.865)),t2=sg(p,0.865,0.88)*(1-sg(p,0.91,0.925));return {t1o:t1,t1b:(1-t1)*8,t2o:t2,t2b:(1-t2)*8,m1:half(L(-400,800,sg(p,0.925,0.955))),m2:band(L(-400,900,sg(p,0.93,0.965))-90,L(-400,900,sg(p,0.93,0.965))+90),m3:half(L(-400,800,sg(p,0.94,0.98))),m4:'0,0',m5:'0,0'};})()};
+  }
+  B(p){
+    const k=sg(p,0.72,0.85),gB=sg(p,0.4,0.68),w1=tw('A role opens'),cm0=this.common(p,k,0.29,0.33,p<0.2?undefined:L(64,432-w1,gB),L(744,288,gB),L(1031,768,gB),L(595,144,gB),L(88,32,gB)),r=sg(p,0.4,0.46);
+    const r2=sg(p,0.4,0.46),cm={...cm0,clx:cm0.clx+cm0.clw*r,clw:cm0.clw*(1-r),crw:cm0.crw*(1-r2)};
+    const gw=288*gB,gh=144*gB;
+    const tasks=[];
+    for(const t of TL){const a=0.17+0.08*t.rank/24,ap=sg(p,a,a+0.02);
+      const w=tw(t.name)*0.8,cx0=t.x+w/2,dist=Math.hypot(cx0-600,t.y+10-337)/420;
+      const st=0.4+0.1*clamp(dist),u=sg(p,st,st+0.14);
+      const sc=L(1,0.35,u),mxX=Math.max(0,cm.bw/2-28-w*sc/2-cm.br*0.3),mxY=Math.max(0,cm.bh/2-28-10*sc-cm.br*0.3);let cx=L(cx0,600,u),cy=L(t.y+10,337,u);if(p>0.4){cx=600+Math.max(-mxX,Math.min(mxX,cx-600));cy=337+Math.max(-mxY,Math.min(mxY,cy-337));}
+      const depth=Math.min(gw/2-(Math.abs(cx-600)+w*sc/2),gh/2-Math.abs(cy-337));
+      const o=ap*(1-clamp(depth/40));
+      if(o>0.001)tasks.push({name:t.name,x:cx-w/2,y:cy-10,c:mix(ML,DK,clamp((depth+24)/24)),o,b:(1-ap)*10+clamp(depth/40)*4,sc:sc.toFixed(3)});}
+    return {onScroll:this.sc('b'),...cm,tasks,gx:(cm.bw-gw)/2,gy:(cm.bh-gh)/2,gw,gh,gr:32*gB,
+      bbg:p<0.68?DK:ML,dsh:1-Math.pow(gB,0.7),
+      ...lockup(sg(p,0.5,0.62),sg(p,0.72,0.85),9000,k,0),wv:'0,0',mv:'0,0',d1:'0,0',d2:'0,0',sw:'0,0',
+      ...(()=>{const t1=sg(p,0.5,0.62)*(1-sg(p,0.72,0.76));return {t1o:t1,t1b:(1-t1)*8,m1:half(L(-400,800,sg(p,0.76,0.81))),m2:band(L(-400,900,sg(p,0.77,0.83))-90,L(-400,900,sg(p,0.77,0.83))+90),m3:half(L(-400,800,sg(p,0.79,0.85))),m4:'0,0',m5:'0,0'};})()};
+  }
+  C(p){
+    const k=sg(p,0.83,0.96),cm=this.common(p,k,0.53,0.57,64,744,1031,595,88,{l1:'Open role'});
+    const SS=[...SPOS.map(i=>SERP[i].s),1];
+    let dr=0;for(let j=1;j<KF.length;j++){const [p0,a]=KF[j-1],[p1,b]=KF[j];const va=j===1?0:SS[a],vb=SS[b];if(p>=p0)dr=p>=p1?vb:L(va,vb,io((p-p0)/(p1-p0)));}
+    const Xs=L(-300,1300,sg(p,0.58,0.82)),cv=sg(p,0.83,0.87),gone=1-sg(p,0.885,0.9);
+    const ws0=STAGES.map(st=>tw(st[0])),tot0=ws0.reduce((a,b)=>a+b,0)+85*3;let ac0=600-tot0/2;const FX0=ws0.map(w=>{const c=ac0+w/2;ac0+=w+85;return c;});
+    const AS=[0,...SPOS.map(k=>SERP[k].s),1],AX=[cm.bx,...FX0,cm.bx+cm.bw],mapX=s=>{for(let q=1;q<AS.length;q++)if(s<=AS[q])return L(AX[q-1],AX[q],(s-AS[q-1])/Math.max(1e-6,AS[q]-AS[q-1]));return AX[AX.length-1];};
+    const M=SERP.map((o,j)=>{const tx=mapX(o.s),a=io(clamp((Xs-tx)/200));return {x:L(o.x,tx,a),y:L(o.y,337,a),a};});
+    const d='M'+f(cm.clx)+' 337 L'+M.map(m=>f(m.x)+' '+f(m.y)).join(' L')+' L'+f(cm.l2x-12)+' 337';
+    const ws=STAGES.map(st=>tw(st[0])),gap=85,tot=ws.reduce((a,b)=>a+b,0)+gap*3;let acc=600-tot/2;
+    const FX=ws.map(w=>{const c=acc+w/2;acc+=w+gap;return c;});
+    const labs=[],dots=[],notes=[],tl=[];
+    STAGES.forEach(([name],i)=>{const o0=SERP[SPOS[i]],m=M[SPOS[i]];
+      const x=L(m.x,600,cv),y=L(m.y,337,cv);
+      const v=sg(p,AR[i]-0.01,AR[i]+0.02)*(1-sg(p,EN[i]-0.03,EN[i]));
+      const fin=sg(m.a,0.7,1),lv=sg(cv,0.55,0.95),lo=fin*(1-lv);
+      if(lo>0.001)labs.push({name,o:lo,x,y:y+26,sc:L(1,0.8,cv).toFixed(3),b:lv*8,c:AG,bg:mix(DK,ML,m.a)});
+      const dO=sg(p,AR[i]-0.012,AR[i]+0.004)*gone,u=clamp((p-AR[i]+0.004)/0.05);
+      if(dO>0.001){const rd=L(7,52,io(u));dots.push({x,y,o:dO,c:AG,rd,rn:-rd/2,ro:u>0&&u<1?(1-u)*0.9:0});}
+      if(v>0.001)tl.push({name,o:v*(1-m.a),b:(1-v)*8,x:i===0?x-12:x+12,y,tx:i===0?-100:0});
+      if(v>0.001)notes.push({name,text:NOTES[i],o:v,b:(1-v)*10,y:f((1-v)*(p<AR[i]+0.02?12:-12))});});
+    const sw=sweep(Xs,cm.bx,cm.by,cm.bh,0),entU=clamp((Xs-470)/380);
+    return {onScroll:this.sc('c'),...cm,clo:cm.clo*sg(p,0.9,0.93),cro:cm.cro*sg(p,0.9,0.93),labs,dots,notes,tl,d,dra:`${(()=>{const pre=Math.max(0,SERP[0].x-cm.clx),post=Math.max(0,cm.l2x-12-SERP[SERP.length-1].x),T=pre+SERP.tot+post;return (pre*sg(p,0.1,0.14)+dr*SERP.tot+post*sg(p,0.53,0.57))/T;})().toFixed(5)} 1`,ho:sg(entU,0,0.2),po:1-sg(p,0.84,0.88),
+      e1x:cm.clx,e2x:cm.l2x-12,e1c:Xs>cm.clx?AG:SG,e2c:Xs>cm.l2x-12?AG:SG,e1o:sg(p,0.1,0.115),e2o:sg(p,0.555,0.57),mL:`-3000,0 ${f(Xs)},0 ${f(Xs)},675 -3000,675`,mR:`${f(Xs)},0 4000,0 4000,675 ${f(Xs)},675`,
+      ...sw,gp:'0,0',bbg:p<0.83?DK:ML,dsh:0,lkx:512,lky:L(207.8,315.8,sg(p,0.895,0.925)),
+      ...(()=>{const t1=sg(entU,0.7,0.95)*(1-sg(p,0.82,0.84)),t2=sg(p,0.84,0.87)*(1-sg(p,0.885,0.9));return {t1o:t1,t1b:(1-t1)*8,t2o:t2,t2b:(1-t2)*8,ty:Math.max(285,cm.by+52),m1:half(L(-400,800,sg(p,0.88,0.92))),m2:band(L(-400,900,sg(p,0.89,0.94))-90,L(-400,900,sg(p,0.89,0.94))+90),m3:half(L(-400,800,sg(p,0.91,0.96))),m4:'0,0',m5:'0,0'};})()};
+  }  J(q,run,tmx,txt){
+    const u=q*1.905,p=run?PJ(q):u<0.14?u:u<1.215?0.14+(u-0.14)/2.5:u<1.735?0.57+(u-1.215)/2:0.83+(u-1.735);
+    const KF=[[0.14,0],[0.18,0],[0.27,1],[0.36,2],[0.45,3],[0.54,4]];
+    const k=BOXK,cm=this.common(p,k,0.53,0.57,64,744,1051,(tmx&&tmx.bh0)||635,88,{l1:'Open role',...(tmx||{})});
+    const SS=[...SPOS3.map(i=>SERP3[i].s),1];const _pre=Math.max(0,SERP3[0].x-cm.clx),_post=Math.max(0,cm.l2x-12-SERP3[SERP3.length-1].x),_T=_pre+SERP3.tot+_post,P0=0.06,P1=0.555,RP=0.12,FF=u=>{u=clamp(u);const v=1/(1-RP);return u<RP?v*u*u/(2*RP):u>1-RP?1-v*(1-u)*(1-u)/(2*RP):v*(u-RP/2);},FI=y=>{let a=0,b=1;for(let n=0;n<30;n++){const m=(a+b)/2;if(FF(m)<y)a=m;else b=m;}return a;},LF=FF((p-P0)/(P1-P0)),ARJ=run?SS.slice(0,4).map(x=>P0+(P1-P0)*FI((_pre+x*SERP3.tot)/_T)):AR,ENJ=run?[ARJ[1],ARJ[2],ARJ[3],P1]:EN;
+    let dr=0;for(let j=1;j<KF.length;j++){const [p0,a]=KF[j-1],[p1,b]=KF[j];const va=j===1?0:SS[a],vb=SS[b];if(p>=p0)dr=p>=p1?vb:L(va,vb,io((p-p0)/(p1-p0)));}
+    const Xs=L(60,1300,sg(p,0.575,0.825)),cv=sg(p,0.83,0.87),gone=1-(txt?sg(p,0.94,0.96):sg(p,0.885,0.9));
+    const ws0=STAGES.map(st=>tw(st[0])),tot0=ws0.reduce((a,b)=>a+b,0)+85*3;let ac0=600-tot0/2;const FX0=ws0.map(w=>{const c=ac0+w/2;ac0+=w+85;return c;});
+    const AS=[0,...SPOS3.map(k=>SERP3[k].s),1],AX=[cm.bx,...FX0,cm.bx+cm.bw],mapX=s=>{for(let q=1;q<AS.length;q++)if(s<=AS[q])return L(AX[q-1],AX[q],(s-AS[q-1])/Math.max(1e-6,AS[q]-AS[q-1]));return AX[AX.length-1];};
+    const M=SERP3.map((o,j)=>{const tx=mapX(o.s),a=io(clamp((Xs-tx)/200));return {x:L(o.x,tx,a),y:L(o.y,337,a),a};});
+    const d='M'+f(cm.clx)+' 337 L'+M.map(m=>f(m.x)+' '+f(m.y)).join(' L')+' L'+f(cm.l2x-12)+' 337';
+    const ws=STAGES.map(st=>tw(st[0])),gap=85,tot=ws.reduce((a,b)=>a+b,0)+gap*3;let acc=600-tot/2;
+    const FX=ws.map(w=>{const c=acc+w/2;acc+=w+gap;return c;});
+    const labs=[],dots=[],notes=[],tl=[];
+    STAGES.forEach(([name],i)=>{const o0=SERP3[SPOS3[i]],m=M[SPOS3[i]];
+      const x=L(m.x,600,cv),y=L(m.y,337,cv);
+      const v=sg(p,ARJ[i]-0.01,ARJ[i]+0.02)*(1-sg(p,ENJ[i]-0.03,ENJ[i]));
+      const fin=sg(m.a,0.7,1),lv=sg(cv,0.55,0.95),lo=fin*(1-lv);
+      if(false)labs.push({name,o:lo,x,y:y+26,sc:'1',b:lv*8,c:AG,bg:mix(DK,ML,m.a),rx:m.x});
+      const dO=sg(p,ARJ[i]-0.012,ARJ[i]+0.004)*gone*(1-sg(m.a,0,0.5)),u=clamp((p-ARJ[i]+0.004)/0.05);
+      if(dO>0.001){const rd=L(7,52,io(u));dots.push({x,y,o:dO,c:AG,rd,rn:-rd/2,ro:u>0&&u<1?(1-u)*0.9:0});}
+      if(v>0.001)tl.push({name,o:v*(1-m.a),b:(1-v)*8,x:i<2?x-12:x+12,y,tx:i<2?-100:0,px:x,py:y});
+      const IT=PH[i][2].concat(PH[i][3]),s0=AR[i]+0.025,w=(EN[i]-0.038-s0)/IT.length;
+      const sF=SERP3[near3(802,469)].s,sF2=SERP3[near3(836,385)].s,vo=i===3?io(clamp((dr-sF)/(sF2-sF))):sg(p,EN[i]-0.02,EN[i]);
+      if(run){}else if(0){const BLK=348;let off=0;for(let r=1;r<4;r++)off+=sg(p,AR[r]+0.02,AR[r]+0.055)*BLK;
+        IT.forEach((text,j)=>{const a=s0+w*j,vi=sg(p,a,a+w*0.35),ry=i*BLK+j*30-off,fo=clamp((ry+60)/50),ov=vi*fo*(i===3?1-vo:1);if(ov>0.001)notes.push({name:name+j,text,x:[745,812,846,913][i],o:ov,b:(1-ov)*6,y:f(ry+(i===3&&vo>0?-10*vo:10*(1-vi)))});});}
+      else IT.forEach((text,j)=>{const a=s0+w*j,vi=sg(p,a,a+w*0.35),ov=vi*(1-vo);if(ov>0.001)notes.push({name:name+j,text,x:[745,812,846,913][i],o:ov,b:(1-ov)*6,y:f(j*30+(vo>0?-10*vo:10*(1-vi)))});});});
+    if(run){const ALL=PH.flatMap(ph=>ph[2].concat(ph[3])),N=ALL.length,s0=0.06,w=(0.518-s0)/(N+12),VIS=300,nr=clamp((p-s0)/w,0,N+12),off=Math.max(0,nr*30-VIS),vo=0;
+      ALL.forEach((text,g)=>{const a=s0+w*g,vi=sg(p,a,a+w*0.35),ry=g*30-off,fo=clamp((ry+60)/50),ov=vi*fo*(1-vo);if(ov>0.001)notes.push({name:'n'+g,text,x:913,o:ov,b:(1-ov)*6,y:f(ry+(vo>0?-10*vo:10*(1-vi)))});});}
+    const pre=Math.max(0,SERP3[0].x-cm.clx),post=Math.max(0,cm.l2x-12-SERP3[SERP3.length-1].x),T=pre+SERP3.tot+post,cur=run?LF:(pre*sg(p,0.1,0.14)+dr*SERP3.tot+post*sg(p,0.53,0.57))/T;
+    let gi=-1;ARJ.forEach((a,q)=>{if(p>=a)gi=q;});if(p>=0.555)gi=-1;const gs=gi>=0?(pre+SS[gi]*SERP3.tot)/T:0,gda=gi>=0?`0 ${gs.toFixed(5)} ${Math.max(0,cur-gs).toFixed(5)} 2`:'0 2';
+    const XE=cm.bx+cm.bw+200,XC=Xs<=cm.bx?Xs:Xs<=XE?cm.bx+(Xs-cm.bx)*cm.bw/(cm.bw+200):cm.bx+cm.bw+(Xs-XE);
+    const sw=sweep(Xs,cm.bx,cm.by,cm.bh,0),entU=clamp((Xs-470)/380);
+    return {_k:k,_p:p,_ar:ARJ,_en:ENJ,onScroll:this.sc(run?'jf':'j'),...cm,clo:cm.clo*sg(p,0.9,0.93),cro:cm.cro*sg(p,0.9,0.93),labs,dots,notes,tl,d,gda,...(()=>{const lw=Math.max(0,Math.min(cm.bw,(Xs-cm.bx)*cm.bw/(cm.bw+200))),rr=Math.min(lw/2,cm.br*Math.sqrt(clamp(lw/(cm.bw*0.85))));return {lrw:f(lw),lrr:f(rr),cbr:p<0.83?f(Math.max(rr,1)):cm.br};})(),dra:`${(()=>{const pre=Math.max(0,SERP3[0].x-cm.clx),post=Math.max(0,cm.l2x-12-SERP3[SERP3.length-1].x),T=pre+SERP3.tot+post;return run?LF:(pre*sg(p,0.1,0.14)+dr*SERP3.tot+post*sg(p,0.53,0.57))/T;})().toFixed(5)} 1`,ho:sg(entU,0,0.2),po:1-sg(p,0.84,0.88),
+      e1x:cm.clx,e2x:cm.l2x-12,e1c:XC>cm.clx?AG:SG,e2c:XC>cm.l2x-12?AG:SG,e1o:run?sg(p,0.06,0.06+0.015):sg(p,0.1,0.115),e2o:sg(p,0.555,0.57),mL:`-3000,0 ${f(XC)},0 ${f(XC)},675 -3000,675`,mR:`${f(XC)},0 4000,0 4000,675 ${f(XC)},675`,
+      ...sw,gp:'0,0',bbg:p<0.83?DK:ML,dsh:0,lkx:512,lky:L(207.8,315.8,sg(p,0.895,0.925)),
+      ...(()=>{const t1=sg(entU,0.7,0.95)*(1-sg(p,0.82,0.84)),t2=sg(p,0.84,0.87)*(1-sg(p,0.885,0.9));return {t1o:t1,t1b:(1-t1)*8,t2o:t2,t2b:(1-t2)*8,ty:Math.max(285,cm.by+52),m1:half(L(-400,800,sg(p,0.88,0.92))),m2:band(L(-400,900,sg(p,0.89,0.94))-90,L(-400,900,sg(p,0.89,0.94))+90),m3:half(L(-400,800,sg(p,0.91,0.96))),m4:'0,0',m5:'0,0'};})()};
+  }
+  E(p){
+    const k=sg(p,0.845,1);
+    const cm=this.common(p,k,0.56,0.6,64,744,1031,595,48,{mv:[0.04,0.1],cl:[0.08,0.13],dd:[0.12,0.56],l1:'Open role',fw:152,fh:136});
+    const A0=[0.24,0.33,0.42,0.51],rest=sg(p,0.6,0.63),gap=' '.repeat(7);
+    const rowStr=a=>[...a,...a,...a,...a].join(gap);
+    const fo=sg(p,0.63,0.78);
+    const bands=PH.map(([name,desc,ra,rb],i)=>{
+      const a=A0[i],bh=cm.bh/4,y=i*bh,dim=i<3?sg(p,A0[i+1],A0[i+1]+0.02)*(1-rest):0,ho=sg(p,a+0.005,a+0.03);
+      const run=Math.max(0,p-a)*1600+fo*fo*1200;
+      return {y,w:cm.bw,h:bh,o:sg(p,a,a+0.015)*(p<0.79?1:0),b:fo*3,sc:1,org:'0 0',
+        lw:i===0?0:cm.bw*sg(p,a,a+0.03),vh:Math.max(0,bh-48)*sg(p,a+0.01,a+0.04),
+        hy:Math.max(0,(bh-84)/2),ho,hb:(1-ho)*8,n:'0'+(i+1),name,desc,nc:mix(ML,SG,dim*0.7),
+        ty:Math.max(0,(bh-68)/2),to:sg(p,a+0.02,a+0.05),tc:mix(ML,GR,dim*0.6),r1:rowStr(ra),r2:rowStr(rb),
+        t1:f(-run*(0.9+0.15*i)),t2:f(-2600+run*(0.7+0.12*i))};});
+    const X1=L(-400,800,sg(p,0.68,0.73)),B=L(-400,900,sg(p,0.69,0.76)),X3=L(-400,800,sg(p,0.72,0.78)),G1=L(-500,1000,sg(p,0.85,0.91)),G2=L(-500,1000,sg(p,0.9,0.97));
+    const c1o=sg(p,0.79,0.82)*(1-sg(p,0.835,0.85)),c2o=sg(p,0.855,0.875)*(1-sg(p,0.9,0.915));
+    return {onScroll:this.sc('e'),...cm,bands,fo,bbg:p<0.79?DK:ML,dsh:1-sg(p,0.7,0.8),
+      m1:half(X1),m2:band(B-90,B+90),m3:half(X3),m4:band(G1-60,G1+60),m5:band(G2-40,G2+40),slw:cm.clw*clamp((p-0.6)/0.007),sod:`${clamp((p-0.607)/0.016).toFixed(4)} 1`,srw:cm.crw*clamp((p-0.623)/0.007),
+      c1o,c1b:(1-c1o)*8,c2o,c2b:(1-c2o)*8};
+  }
+  F(p){
+    const A=[0.06,0.2,0.34,0.48],HR=[8,10,14,6],o={};
+    const k=sg(p,0.87,1),fo=sg(p,0.72,0.8),live=p<0.8?1:0;
+    for(let i=0;i<4;i++){
+      const x0=270,y0=155-20*i,x1=495+225*i,y1=695+20*i,r=30,m=222.5,a=A[i],nx=i<3?A[i+1]:0.62;
+      o['c'+i+'ot']=`M${x0} ${m} V${y0+r} A${r} ${r} 0 0 1 ${x0+r} ${y0} H${x1-r} A${r} ${r} 0 0 1 ${x1} ${y0+r} V${m}`;
+      o['c'+i+'ob']=`M${x0} ${m} V${y1-r} A${r} ${r} 0 0 0 ${x0+r} ${y1} H${x1-r} A${r} ${r} 0 0 0 ${x1} ${y1-r} V${m}`;
+      o['c'+i+'dd']=`${sg(p,a,a+0.07).toFixed(4)} 1`;
+      const t=sg(p,a+0.03,a+0.06),d=sg(p,a+0.05,a+0.08)*(1-sg(p,nx+0.02,nx+0.05));
+      o['t'+i+'o']=t;o['t'+i+'b']=(1-t)*8;o['d'+i+'o']=d;o['d'+i+'b']=(1-d)*8;
+      o['n'+i+'o']=sg(p,a+0.05,a+0.07);o['n'+i]=Math.round(HR[i]*sg(p,a+0.05,a+0.12));
+    }
+    const w1=tw('Open role')*1.1,cx=230,ex=sg(p,0.87,0.9),exL=sg(p,0.71,0.74),re=sg(p,0.95,0.977),re2=sg(p,0.97,0.997),o1=sg(p,0,0.04),o2=sg(p,0.61,0.64),late=p>0.9;
+    const bw=L(900,182,k),bh=L(660,134,k);
+    const X1=L(-400,800,sg(p,0.75,0.79)),B=L(-400,900,sg(p,0.76,0.81)),X3=L(-400,800,sg(p,0.78,0.83)),G1=L(-500,1000,sg(p,0.958,0.985)),G2=L(-500,1000,sg(p,0.965,0.992));
+    const c1o=sg(p,0.75,0.83)*(1-sg(p,0.86,0.875)),c2o=sg(p,0.88,0.9)*(1-sg(p,0.925,0.94));
+    return {onScroll:this.sc('f'),...o,co:live,dsh:live*(1-sg(p,0.74,0.8)),sod:`${clamp((p-0.667)/0.016).toFixed(4)} 1`,ddo:p<0.684?1:0,cdo:(p<0.69?1:0)*(1-sg(p,0.71,0.74)),
+      bx:720-bw/2,by:425-bh/2,bw,bh,br:L(30,24,k),fo,
+      clx:cx,clw:40*sg(p,0.04,0.08),slw:40*clamp((p-0.66)/0.007),crw:40*sg(p,0.6,0.62),srw:40*clamp((p-0.683)/0.007),cno:1-exL,
+      l1x:late?720-91-29-w1-12*(1-re):cx-12-w1-24*ex,l2x:late?720+91+29-12*(1-re2):1222+24*ex,ly:late?412:209,
+      l1o:late?re:o1*(1-ex),l1b:late?(1-re)*12:(1-o1*(1-ex))*12,l2o:late?re2:o2*(1-ex),l2b:late?(1-re2)*12:(1-o2*(1-ex))*12,
+      m1:half(X1),m2:band(B-90,B+90),m3:half(X3),m4:band(G1-60,G1+60),m5:band(G2-40,G2+40),
+      c1o,c1b:(1-c1o)*8,c2o,c2b:(1-c2o)*8,hint:1-sg(p,0,0.03)};
+  }
+  G(r){
+    r=r*1.1;const t=r*1.5,t2=0.85+(r-0.92)*0.15/0.18;
+    const A=[0.06,0.2,0.34,0.48],HR=[8,10,14,6],NM=['Source','Assess','Coordinate','Validate'],o={};
+    const k=sg(t2,0.87,1),fo=sg(t,0.72,0.8),mv=sg(r,0.48,0.56),mg=sg(r,0.48,0.54);
+    const tws=NM.map(n=>tw(n)*1.1),gap=64,tot=tws.reduce((x,y)=>x+y,0)+gap*3;let acc=720-tot/2;
+    const TX=tws.map(w=>{const c=acc+w/2;acc+=w+gap;return c;});
+    for(let i=0;i<4;i++){
+      const x0=270,y0=155-20*i,x1=495+225*i,y1=695+20*i,rr=30,m=222.5,a=A[i],nx=i<3?A[i+1]:0.62,re0=465+225*i;
+      o['c'+i+'ot']=`M${x0} ${m} V${y0+rr} A${rr} ${rr} 0 0 1 ${x0+rr} ${y0} H${x1-rr} A${rr} ${rr} 0 0 1 ${x1} ${y0+rr} V${m}`;
+      o['c'+i+'ob']=`M${x0} ${m} V${y1-rr} A${rr} ${rr} 0 0 0 ${x0+rr} ${y1} H${x1-rr} A${rr} ${rr} 0 0 0 ${x1} ${y1-rr} V${m}`;
+      o['c'+i+'dd']=`${sg(t,a,a+0.07).toFixed(4)} 1`;
+      const fi=sg(t,a+0.06,a+0.1);
+      o['c'+i+'fd']=`M${x0+rr} ${y0} H${x1-rr} A${rr} ${rr} 0 0 1 ${x1} ${y0+rr} V${y1-rr} A${rr} ${rr} 0 0 1 ${x1-rr} ${y1} H${x0+rr} A${rr} ${rr} 0 0 1 ${x0} ${y1-rr} V${y0+rr} A${rr} ${rr} 0 0 1 ${x0+rr} ${y0} Z`;
+      o['c'+i+'ff']=mix(DK,['#FFFFFF','#EEF2E1','#DFD7C0','#B7C7A7'][i],fi);o['c'+i+'fo']=fi>0?1:0;o['c'+i+'op']=1-sg(t,a+0.08,a+0.1);
+      o['k'+i]=mix(SG,DK,fi);
+      const tt=sg(t,a+0.03,a+0.06)*(1-sg(r,0.69,0.74)),d=sg(t,a+0.05,a+0.08)*(1-sg(t,nx+0.02,nx+0.05));
+      o['t'+i+'o']=tt;o['t'+i+'b']=(1-tt)*8;o['d'+i+'o']=d;o['d'+i+'b']=(1-d)*8;
+      o['t'+i+'x']=f((TX[i]-(re0-tws[i]/2))*mv);
+      const nw=tw(String(HR[i]))*1.1;
+      o['n'+i+'o']=sg(t,a+0.05,a+0.07)*(1-sg(r,0.48,0.53));o['n'+i]=Math.round(HR[i]*sg(t,a+0.05,a+0.12));
+      o['n'+i+'x']=f((720-(re0-nw/2))*mg);o['n'+i+'y']=f(-40*mg);
+    }
+    const w1=tw('Open role')*1.1,cx=230,ex=sg(t2,0.87,0.9),exL=sg(t,0.71,0.74),re=sg(t2,0.975,0.99),re2=sg(t2,0.986,1),o1=sg(t,0,0.04),o2=sg(t,0.61,0.64),late=t2>0.9;
+    const bw=L(900,182,k),bh=L(660,134,k);
+    const X1=L(-400,800,sg(t2,0.94,0.96)),B=L(-400,900,sg(t2,0.945,0.97)),X3=L(-400,800,sg(t2,0.95,0.975)),G1=L(-500,1000,sg(t2,0.979,0.994)),G2=L(-500,1000,sg(t2,0.983,0.998));
+    const c1o=sg(r,0.7,0.76)*(1-sg(t2,0.86,0.875)),c2o=sg(t2,0.88,0.9)*(1-sg(t2,0.925,0.94));
+    const so=sg(r,0.56,0.59)*(1-sg(r,0.86,0.89));
+    return {onScroll:this.sc('g'),...o,co:1-sg(r,0.86,0.89),dsh:1-sg(t,0.74,0.8),sod:`${clamp((t-0.667)/0.016).toFixed(4)} 1`,ddo:t<0.684?1:0,cdo:(t<0.69?1:0)*(1-sg(t,0.71,0.74)),
+      bx:720-bw/2,by:425-bh/2,bw,bh,br:L(30,24,k),fo,
+      so,sb:(1-so)*8,sum:Math.round(38*sg(r,0.56,0.63)*(1-sg(r,0.72,0.79))),ly0:0,
+      clx:cx,clw:40*sg(t,0.04,0.08),slw:40*clamp((t-0.66)/0.007),crw:40*sg(t,0.6,0.62),srw:40*clamp((t-0.683)/0.007),cno:1-exL,
+      l1x:late?720-91-29-w1-12*(1-re):cx-12-w1-24*ex,l2x:late?720+91+29-12*(1-re2):1222+24*ex,ly:late?412:209,
+      l1o:late?re:o1*(1-ex),l1b:late?(1-re)*12:(1-o1*(1-ex))*12,l2o:late?re2:o2*(1-ex),l2b:late?(1-re2)*12:(1-o2*(1-ex))*12,
+      m1:half(X1),m2:band(B-90,B+90),m3:half(X3),m4:band(G1-60,G1+60),m5:band(G2-40,G2+40),
+      c1o,c1b:(1-c1o)*8,c2o,c2b:(1-c2o)*8,hint:1-sg(r,0,0.02)};
+  }
+  H(p){
+    p=p*1.25;
+    const A=[0.26,0.35,0.44,0.53],HR=[8,10,14,6],o={},FA=mix(DK,GR,0.42);
+    const k=sg(p,1.0,1.16),live=p<0.79?1:0,tint=sg(p,0.2,0.24),mg=sg(p,0.67,0.73),tOut=1-sg(p,0.77,0.8);
+    for(let i=0;i<4;i++){
+      const x0=270,y0=155-20*i,x1=495+225*i,y1=695+20*i,r=30,m=222.5,a=A[i],nx=i<3?A[i+1]:0.62,cx=382.5+225*i;
+      o['c'+i+'ot']=`M${x0} ${m} V${y0+r} A${r} ${r} 0 0 1 ${x0+r} ${y0} H${x1-r} A${r} ${r} 0 0 1 ${x1} ${y0+r} V${m}`;
+      o['c'+i+'ob']=`M${x0} ${m} V${y1-r} A${r} ${r} 0 0 0 ${x0+r} ${y1} H${x1-r} A${r} ${r} 0 0 0 ${x1} ${y1-r} V${m}`;
+      o['c'+i+'dd']=`${sg(p,0.06+0.035*i,0.13+0.035*i).toFixed(4)} 1`;
+      o['c'+i+'fd']=`M${x0+r} ${y0} H${x1-r} A${r} ${r} 0 0 1 ${x1} ${y0+r} V${y1-r} A${r} ${r} 0 0 1 ${x1-r} ${y1} H${x0+r} A${r} ${r} 0 0 1 ${x0} ${y1-r} V${y0+r} A${r} ${r} 0 0 1 ${x0+r} ${y0} Z`;
+      const pv=i>0?A[i-1]+0.03:a-0.06,upc=sg(p,pv,pv+0.04),act=sg(p,a,a+0.03),dn=sg(p,nx,nx+0.03);
+      o['c'+i+'ff']=dn>0?mix(AG,ML,dn):act>0?mix(UP,AG,act):mix(TINT,UP,upc);o['c'+i+'fo']=i>0?sg(p,A[i-1],A[i-1]+0.04):sg(p,a-0.09,a-0.05);
+      o['k'+i]=dn>0?mix(ML,DK,dn):act>0?mix(FA,ML,act):FA;
+      const to=upc*tOut;o['t'+i+'o']=to;
+      const d=sg(p,a+0.01,a+0.04)*(1-sg(p,nx,nx+0.03));o['d'+i+'o']=d;o['d'+i+'b']=(1-d)*8;
+      const nin=sg(p,nx,nx+0.03);o['n'+i]=Math.round(HR[i]*sg(p,nx,nx+0.05));o['n'+i+'o']=nin*(1-sg(mg,0.4,0.9));o['n'+i+'x']=f((720-cx)*mg);o['n'+i+'y']=f(-34*mg);
+    }
+    const w1=tw('Open role')*1.1,cx=230,ex=sg(p,1.0,1.03),re=sg(p,1.19,1.21),re2=sg(p,1.205,1.225),o1=sg(p,0.09,0.13),o2=sg(p,0.61,0.64),late=p>1.03;
+    const bw=L(900,182,k),bh=L(660,134,k),so=sg(p,0.7,0.74)*(1-sg(p,0.91,0.94));
+    const X1=L(-400,800,sg(p,1.12,1.16)),B=L(-400,900,sg(p,1.13,1.18)),X3=L(-400,800,sg(p,1.14,1.19)),G1=L(-500,1000,sg(p,1.196,1.216)),G2=L(-500,1000,sg(p,1.201,1.221));
+    const c1o=sg(p,0.785,0.815)*(1-sg(p,0.97,1.0)),c2o=sg(p,1.02,1.05)*(1-sg(p,1.09,1.12));
+    return {onScroll:this.sc('h'),...o,co:live,dsh:0,hl:1-sg(p,0.66,0.69),
+      so,sb:(1-so)*8,sum:Math.round(38*sg(p,0.69,0.74)*(1-sg(p,0.785,0.835))),
+      bx:720-bw/2,by:425-bh/2,bw,bh,br:L(30,24,k),fo:sg(p,0.655,0.675),
+      clw:0,crw:0,clo:1-sg(p,0.12,0.15),cro:1-sg(p,0.66,0.69),
+      l1x:late?720-91-29-w1-12*(1-re):cx-12-w1-24*ex,l2x:late?720+91+29-12*(1-re2):1222+24*ex,ly:late?412:209,
+      l1o:late?re:o1*(1-ex),l1b:late?(1-re)*12:(1-o1*(1-ex))*12,l2o:late?re2:o2*(1-ex),l2b:late?(1-re2)*12:(1-o2*(1-ex))*12,
+      m1:half(X1),m2:band(B-90,B+90),m3:half(X3),m4:band(G1-60,G1+60),m5:band(G2-40,G2+40),
+      c1o,c1b:(1-c1o)*8,c2o,c2b:(1-c2o)*8,hint:1-sg(p,0,0.03)};
+  }
+  I(p){
+    const A=[0.08,0.2,0.32,0.44],HR=[8,10,14,6],CL=['#EEF2E1','#ADDABC','#6CC396','#009B58'],o={};
+    const k=sg(p,0.78,0.95),fo=sg(p,0.62,0.67),ex=sg(p,0.78,0.81),exL=sg(p,0.62,0.65);
+    for(let i=0;i<4;i++){
+      const a=A[i],nx=i<3?A[i+1]:0.64,fi=sg(p,a,a+0.04);
+      o['c'+i+'f']=mix(DK,CL[i],fi);o['k'+i]=mix(SG,DK,fi);const x0=270,y0=155-20*i,x1=495+225*i,y1=695+20*i,rr=30,m=222.5;o['c'+i+'ot']=`M${x0} ${m} V${y0+rr} A${rr} ${rr} 0 0 1 ${x0+rr} ${y0} H${x1-rr} A${rr} ${rr} 0 0 1 ${x1} ${y0+rr} V${m}`;o['c'+i+'ob']=`M${x0} ${m} V${y1-rr} A${rr} ${rr} 0 0 0 ${x0+rr} ${y1} H${x1-rr} A${rr} ${rr} 0 0 0 ${x1} ${y1-rr} V${m}`;o['c'+i+'dd']=`${sg(p,a-0.05,a+0.005).toFixed(4)} 1`;o['c'+i+'op']=1-sg(p,a+0.025,a+0.045);o['c'+i+'v']=fi>0?1:0;
+      const tt=sg(p,a+0.02,a+0.05),d=sg(p,a+0.04,a+0.07)*(1-sg(p,nx,nx+0.03));
+      o['t'+i+'o']=tt;o['t'+i+'b']=(1-tt)*8;o['d'+i+'o']=d;o['d'+i+'b']=(1-d)*8;
+      o['n'+i+'o']=sg(p,a+0.05,a+0.08)*(1-sg(p,nx,nx+0.03));o['n'+i]=Math.round(HR[i]*sg(p,a+0.05,a+0.1));
+    }
+    const w1=tw('Open role')*1.1,w2=tw('New hire')*1.1,o1=sg(p,0.02,0.05),o2=sg(p,0.53,0.56),re=sg(p,0.94,0.96),re2=sg(p,0.955,0.975),late=p>0.82;
+    const bw=L(900,182,k),bh=L(660,134,k);
+    const X1=L(-400,800,sg(p,0.89,0.92)),B=L(-400,900,sg(p,0.895,0.93)),X3=L(-400,800,sg(p,0.9,0.935)),G1=L(-500,1000,sg(p,0.946,0.966)),G2=L(-500,1000,sg(p,0.951,0.971));
+    const c1o=sg(p,0.645,0.69)*(1-sg(p,0.78,0.8)),c2o=sg(p,0.81,0.83)*(1-sg(p,0.87,0.89)),lo=sg(p,0.08,0.12);
+    return {onScroll:this.sc('i'),...o,co:1-sg(p,0.66,0.69),
+      bx:720-bw/2,by:425-bh/2,bw,bh,br:L(30,24,k),fo,
+      clx:140+130*lo,clw:130*sg(p,0.045,0.08)*(1-lo),crw:130*sg(p,0.54,0.58),cno:1-exL,
+      l1x:late?720-91-29-w1-12*(1-re):140-24*ex,l2x:late?720+91+29-12*(1-re2):1300-w2+24*ex,ly:412,
+      l1o:late?re:o1*(1-ex),l1b:late?(1-re)*12:(1-o1*(1-ex))*12,l2o:late?re2:o2*(1-ex),l2b:late?(1-re2)*12:(1-o2*(1-ex))*12,
+      m1:half(X1),m2:band(B-90,B+90),m3:half(X3),m4:band(G1-60,G1+60),m5:band(G2-40,G2+40),
+      c1o,c1b:(1-c1o)*8,c2o,c2b:(1-c2o)*8,hint:1-sg(p,0,0.02)};
+  }
+  JM(q,V){
+    const H=V?640:580,sa=V?0.4:0.47,sl=V?0.55:0.42;
+    const j=this.J(q,true,{fw:100/sa,fh:100/sl}),k=j._k,p=j._p,cx=195,cy=L(V?229:196,H/2,sg(p,0.56,0.6));
+    const T=(x,y)=>V?[cx-(y-337)*sl,cy+(x-600)*sa]:[cx+(x-600)*sa,cy+(y-337)*sl];
+    const cv=sg(p,0.83,0.87);
+    const dots=j.dots.map(d=>{const [x,y]=T(d.x,d.y),rd=d.rd*0.5;return {x:f(x),y:f(y),o:d.o,c:d.c,rd:f(rd),rn:f(-rd/2),ro:d.ro};});
+    const [e1x,e1y]=T(j.e1x,337),[e2x,e2y]=T(j.e2x,337);
+    const labs=j.labs.map(lb=>{const i=STAGES.findIndex(st=>st[0]===lb.name),[x,y]=T(lb.rx,337),o=lb.o*(1-sg(cv,0,0.4));
+      return V?{name:lb.name,o,b:lb.b,c:lb.c,x:f(x+14),y:f(y),tx:0}:{name:lb.name,o,b:lb.b,c:lb.c,x:f(x),y:f(y+(i%2?-20:20)),tx:-50};});
+    const PT=V?22:26,WIN=V?5:6,LT=V?470:340,notes=[],heads=[];
+    PH.forEach((ph,i)=>{const IT=ph[2].concat(ph[3]),s0=AR[i]+0.025,w=(EN[i]-0.038-s0)/IT.length;
+      const PO=i<3?1-sg(p,AR[i+1],AR[i+1]+0.02):1-sg(p,0.53,0.56);
+      const vis=IT.map((t,jj)=>{const a=s0+w*jj;return sg(p,a,a+w*0.35);});
+      const sh=Math.max(0,vis.reduce((x,y)=>x+y,0)-WIN)*PT,ho=sg(p,AR[i]+0.005,AR[i]+0.025)*PO;
+      if(ho>0.001)heads.push({name:ph[0],o:ho,b:(1-ho)*6});
+      IT.forEach((text,jj)=>{const ry=jj*PT-sh,tf=clamp((ry+PT)/PT),o=vis[jj]*PO*tf;
+        if(o>0.001)notes.push({name:ph[0]+jj,text,o,b:(1-Math.min(1,vis[jj]*PO))*5,top:f(LT+32+ry+8*(1-vis[jj]))});});});
+    const w1=tw(j.l1s);let A1,A2;
+    if(V){A1={x:cx,y:T(j.l1x+w1+4,337)[1]-28,t:-50,o:j.l1o,b:j.l1b};A2={x:cx,y:T(j.l2x-4,337)[1]+4,t:-50,o:j.l2o,b:j.l2b};}
+    else if(k<0.4){const o1=j.l1o*(1-j.l2o),o2=j.l2o*(1-sg(k,0,0.3));A1={x:cx,y:cy-160,t:-50,o:o1,b:(1-o1)*10};A2={x:cx,y:cy-160,t:-50,o:o2,b:(1-o2)*10};}
+    else{const fi=sg(k,0.5,0.9);A1={x:cx-70-w1,y:cy-12,t:0,o:fi,b:(1-fi)*10};A2={x:cx+70,y:cy-12,t:0,o:fi,b:(1-fi)*10};}
+    const t2=sg(p,0.836,0.848)*(1-sg(p,0.856,0.866));
+    return {...j,onScroll:this.sc(V?'ma':'mb'),H,gx:f(cx-600),gy:f(cy-337),tr:V?`rotate(90deg) scale(${sa},${sl})`:`scale(${sa},${sl})`,
+      dots,labs,notes,heads,clo:0,cro:0,e1o:j.e1o*j.po,e2o:j.e2o*j.po,e1x:f(e1x),e1y:f(e1y),e2x:f(e2x),e2y:f(e2y),lx:V?40:32,lt:LT,nf:V?15:16,nl:PT,
+      tt1:V?'Alex handles\nit all':'Alex handles it all',tt2:V?'at agentic speed\nand scale':'at agentic speed and scale',
+      tgx:V?40:0,tgw:V?160:390,tga:V?'left':'center',tgf:V?18:20,tgy:f(V?cy-24:cy-74),t2o:t2,t2b:(1-t2)*8,
+      lgx:f(cx-24.6),lgy:f(cy-21.2),l1x:f(A1.x),l1y:f(A1.y),l1t:f(A1.t),l1o:A1.o,l1b:A1.b,l2x:f(A2.x),l2y:f(A2.y),l2t:f(A2.t),l2o:A2.o,l2b:A2.b};
+  }
+  JG(q){
+    const j=this.J(q,true,{fw:0.001,fh:0.001},true),p=j._p,lo=j.po,fo=sg(p,0.94,0.985);
+    return {...j,onScroll:this.sc('jg'),m1:'0,0',m2:'0,0',m3:'0,0',m4:'0,0',m5:'0,0',clo:0,cro:0,
+      l1o:j.l1o*lo,l1b:(1-j.l1o*lo)*12,l2o:j.l2o*lo,l2b:(1-j.l2o*lo)*12,fo,fb:(1-fo)*10,fy:f(8*(1-fo))};
+  }
+  JM2(q,G){
+    const H=580,sa=0.47,sl=0.40,cx=195,cy=H/2-20;
+    const j=this.J(q,true,G?{fw:0.001,fh:0.001,bh0:900}:{fw:100/sa,fh:100/sl,bh0:900,late:true},G),k=j._k,p=j._p;
+    const T=(x,y)=>[cx+(x-600)*sa,cy+(y-337)*sl],cv=sg(p,0.83,0.87);
+    const dots=j.dots.map(d=>{const [x,y]=T(d.x,d.y),rd=d.rd;return {x:f(x),y:f(y),o:d.o,c:d.c,rd:f(rd),rn:f(-rd/2),ro:d.ro};});
+    const [e1x,e1y]=T(j.e1x,337),[e2x,e2y]=T(j.e2x,337);
+    const labs=j.labs.map(lb=>{const i=STAGES.findIndex(st=>st[0]===lb.name),[x,y]=T(lb.rx,337),o=lb.o*(1-sg(cv,0,0.4));
+      return {name:lb.name,o,b:lb.b,c:lb.c,x:f(x),y:f(y+(i%2?-20:20)),tx:-50};});
+    const PT=22,LT=420,notes=[],heads=[];
+    {const ALL=PH.flatMap(ph=>ph[2].concat(ph[3])),N=ALL.length,s0=0.06,w=(0.518-s0)/(N+7),PO=1;
+      const vis=ALL.map((t,g)=>{const a=s0+w*g;return sg(p,a,a+w*0.35);}),sh=Math.max(0,vis.reduce((x,y)=>x+y,0)+clamp((p-s0)/w-N,0,7)-6)*PT;
+      ALL.forEach((text,g)=>{const v=vis[g],ry=g*PT-sh,o=v*PO*clamp((ry+PT)/PT);if(o>0.001)notes.push({name:'n'+g,text,o,b:(1-Math.min(1,v*PO))*5,x:140,top:f(LT-1+ry+6*(1-v))});});}
+    PH.forEach((ph,i)=>{const AR=j._ar,EN=j._en,IT=ph[2].concat(ph[3]),s0=AR[i]+0.025,w=(EN[i]-0.038-s0)/IT.length;
+      const PO=i<3?1-sg(p,AR[i+1],AR[i+1]+0.02):1-sg(p,0.53,0.56),ho=sg(p,AR[i]+0.005,AR[i]+0.025)*PO;
+      if(ho>0.001)heads.push({name:ph[0],o:ho,b:(1-ho)*6});
+      const vis=IT.map((t,jj)=>{const a=s0+w*jj;return sg(p,a,a+w*0.35);}),sh=Math.max(0,vis.reduce((x,y)=>x+y,0)-6)*PT;
+      if(false)IT.forEach((text,jj)=>{const v=vis[jj],ry=jj*PT-sh,o=v*PO*clamp((ry+PT)/PT);
+        if(o>0.001)notes.push({name:ph[0]+jj,text,o,b:(1-Math.min(1,v*PO))*5,x:140,top:f(LT-1+ry+6*(1-v))});});});
+    const w1=tw(j.l1s);let A1,A2;
+    if(k<0.4){const o1=j.l1o*(1-j.l2o),o2=j.l2o*(1-sg(p,0.575,0.6));A1={x:cx,y:cy-180,t:-50,o:o1,b:(1-o1)*10};A2={x:cx,y:cy-180,t:-50,o:o2,b:(1-o2)*10};}
+    else{const fi=G?0:sg(k,0.75,0.98);A1={x:cx-70-w1,y:cy-12,t:0,o:fi,b:(1-fi)*10};A2={x:cx+70,y:cy-12,t:0,o:fi,b:(1-fi)*10};}
+    const fo=G?sg(p,0.94,0.985):0;
+    return {...j,onScroll:this.sc(G?'mg':'mc'),H,gx:f(cx-600),gy:f(cy-337),tr:`scale(${sa},${sl})`,
+      dots,labs,notes,heads,clo:0,cro:0,e1o:j.e1o*j.po,e2o:j.e2o*j.po,e1x:f(e1x),e1y:f(e1y),e2x:f(e2x),e2y:f(e2y),
+      tgy:f(cy-100),lgx:f(cx-24.6),lgy:f(cy-21.2),lro:clamp(parseFloat(j.lrw)/80),...(()=>{const R=(sa+sl)/2,bw=j.bw*sa,bh=j.bh*sl,lw=parseFloat(j.lrw)*sa;return {sbx:f(cx+(j.bx-600)*sa),sby:f(cy+(j.by-337)*sl),sbw:f(bw),sbh:f(bh),sbr:f(Math.min(parseFloat(j.cbr)*R,bw/2,bh/2)),slw:f(lw),slr:f(Math.min(parseFloat(j.lrr)*R,lw/2))};})(),
+      ...(G?{m1:'0,0',m2:'0,0',m3:'0,0',m4:'0,0',m5:'0,0'}:{m1:half(L(-400,800,sg(p,0.91,0.95))),m2:band(L(-400,900,sg(p,0.92,0.97))-90,L(-400,900,sg(p,0.92,0.97))+90),m3:half(L(-400,800,sg(p,0.94,0.99)))}),fo,fb:(1-fo)*10,fy:f(8*(1-fo)),
+      l1x:f(A1.x),l1y:f(A1.y),l1t:f(A1.t),l1o:A1.o,l1b:A1.b,l2x:f(A2.x),l2y:f(A2.y),l2t:f(A2.t),l2o:A2.o,l2b:A2.b};
+  }
+  renderVals(){const S=this.S;return {a:this.A(S.a.p),b:this.B(S.b.p),c:this.C(S.c.p),e:this.E(S.e.p),f:this.F(S.f.p),g:this.G(S.g.p),h:this.H(S.h.p),i:this.I(S.i.p),j:this.J(S.j.p),jf:this.J(S.jf.p,true),ma:this.JM(S.ma.p,true),mb:this.JM(S.mb.p,false),jg:this.JG(S.jg.p),mc:this.JM2(S.mc.p,false),mg:this.JM2(S.mg.p,true)};}
+}
+
+const PHONE=true,PLAY=24,HOLD=2,FADE=.6,GAP=.4;
+// Timing, Max 2026-12-24. First half (open role to new hire) = his "Faster" pick, 24 s / 1.4 pace, unchanged.
+// From the moment the line starts to straighten, its own much quicker timing: seconds after that moment -> p.
+const CUT=KJ[1][0],PCUT=KJ[1][1],TCUT=CUT*PLAY/1.4;
+const KNOTS=[[0,PCUT],[.55,.64],[1.75,.755],[2.2,.805],[2.55,.832],[2.9,.866],[3.8,.885],[4.8,.975]];
+const LEN=TCUT+KNOTS[KNOTS.length-1][0];
+const KSLOPE=(()=>{const n=KNOTS.length,d=[],h=[],m=[];for(let i=0;i<n-1;i++){h[i]=KNOTS[i+1][0]-KNOTS[i][0];d[i]=(KNOTS[i+1][1]-KNOTS[i][1])/h[i];}
+  m[0]=PCUT/TCUT;m[n-1]=0;for(let i=1;i<n-1;i++){const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i]);}return m;})();
+const pLate=x=>{let i=0;while(i<KNOTS.length-2&&x>KNOTS[i+1][0])i++;const h=KNOTS[i+1][0]-KNOTS[i][0],u=Math.min(1,(x-KNOTS[i][0])/h),u2=u*u,u3=u2*u;
+  return (2*u3-3*u2+1)*KNOTS[i][1]+(u3-2*u2+u)*h*KSLOPE[i]+(3*u2-2*u3)*KNOTS[i+1][1]+(u3-u2)*h*KSLOPE[i+1];};
+const unPJ=p=>{for(let i=1;i<KJ.length;i++)if(p<=KJ[i][1])return KJ[i-1][0]+(KJ[i][0]-KJ[i-1][0])*(p-KJ[i-1][1])/(KJ[i][1]-KJ[i-1][1]);return 1;};
+// The bubble shrinks in one uninterrupted eased move, [start, end] in seconds after the cut. The phone starts
+// later because its narrower bubble would run into the text.
+const BOX=PHONE?[3.4,4.8]:[3,4.7];
+const clockP=t=>t<=TCUT?CUT*t/TCUT:unPJ(pLate(Math.min(t,LEN)-TCUT));
+const speed=parseFloat(new URLSearchParams(location.search).get('speed'))||1;
+const fit=document.querySelector('.fit'),calc=new Component(),parts=[];
+const get=(scope,path)=>{const [a,b]=path.split('.');return b===undefined?scope[a]:scope[a]&&scope[a][b];};
+const tpl=s=>{const c=s.split(/\{\{\s*([\w.]+)\s*\}\}/);return c.length<2?null:scope=>{let o='';for(let i=0;i<c.length;i++)o+=i%2?get(scope,c[i]):c[i];return o;};};
+function bind(node,out){
+  if(node.nodeType===3){const t=tpl(node.data);if(t){let old;out.push(s=>{const v=t(s);if(v!==old)node.data=old=v;});}return;}
+  if(node.nodeType!==1)return;
+  if(node.localName==='sc-for'){
+    const list=node.getAttribute('list').replace(/[{}\s]/g,''),as=node.getAttribute('as'),proto=[...node.childNodes].filter(n=>n.nodeType===1),spot=document.createComment(as),pool=[];
+    node.replaceWith(spot);
+    out.push(s=>{const L=get(s,list)||[];
+      L.forEach((item,i)=>{let r=pool[i];
+        if(!r){const els=proto.map(n=>n.cloneNode(true)),o=[];els.forEach(e=>bind(e,o));r=pool[i]={els,o,shown:true,fresh:true};}
+        if(!r.shown){r.els.forEach(e=>e.style.visibility='');r.shown=true;}
+        const inner=Object.assign({},s);inner[as]=item;r.o.forEach(f=>f(inner));
+        if(r.fresh){r.els.forEach(e=>spot.before(e));r.fresh=false;}});   // filled in before it goes on the page
+      for(let i=L.length;i<pool.length;i++)if(pool[i].shown){pool[i].els.forEach(e=>e.style.visibility='hidden');pool[i].shown=false;}
+    });return;
+  }
+  for(const a of [...node.attributes]){const t=tpl(a.value);if(t){const n=a.name;let old;out.push(s=>{const v=t(s);if(v!==old)node.setAttribute(n,old=v);});}}
+  [...node.childNodes].forEach(c=>bind(c,out));
+}
+// The art sits in a <template> and gets its first values there, so the browser never reads a blank {{ }}.
+const art=document.getElementById('art').content;[...art.childNodes].forEach(c=>bind(c,parts));
+let t=0,last=0,raf=0,on=false,ready=false;
+function draw(){
+  BOXK=io((t-TCUT-BOX[0])/(BOX[1]-BOX[0]));const p=clockP(t),s=PHONE?{mc:calc.JM2(p,false)}:{jf:calc.J(p,true)};parts.forEach(f=>f(s));
+  const out=(t-LEN-HOLD)/FADE;fit.style.opacity=out<=0?1:Math.max(0,1-out);
+}
+draw();fit.append(art);
+function tick(now){raf=0;if(!on)return;
+  if(last)t+=Math.min(.1,(now-last)/1000)*speed;last=now;
+  if(t>=LEN+HOLD+FADE+GAP)t=0;
+  draw();raf=requestAnimationFrame(tick);}
+function run(v){on=v&&ready;last=0;if(on&&!raf)raf=requestAnimationFrame(tick);}
+let seen=false,wanted=false;
+new IntersectionObserver(es=>{const r=es[es.length-1].intersectionRatio;
+  if(!seen&&r>=.5)seen=true;          // first start: wait until half of it is showing
+  wanted=seen&&r>0;run(wanted);},{threshold:[0,.01,.5]}).observe(document.querySelector('.stage'));
+Promise.all(['400','500'].map(w=>document.fonts.load(w+' 20px "DM Sans"'))).catch(()=>{}).then(()=>{ready=true;draw();run(wanted);});
+window.__thread={get t(){return t},get on(){return on},seek(x){t=x;draw();},stop(){ready=false;on=false;},LEN,TCUT,TOTAL:LEN+HOLD+FADE+GAP};
+})();
+</script></body></html>

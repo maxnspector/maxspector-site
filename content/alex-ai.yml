@@ -23,7 +23,7 @@ sections:
   id: brand-identity  # keeps the homepage slideshow link working after the rename (2026-11-24)
   subhead: The foundation of the company voice. Logo, color, typography, and brand expressions.
   blocks:
-  # order (Max 2026-11-24, 12-13, 12-22): animation, social carousel, wall art, stats + sourcing pair, lockups, colors, type, website on a laptop
+  # order (Max 2026-11-24, 12-13, 12-22): animation, social carousel, wall art, stats + sourcing pair, lockups, colors, type, website on a laptop, thread animation (12-24)
   - layout: full
     items:
     # v12 = the alex.com/platform desktop file (same animation as v11, pixel-identical,
@@ -129,6 +129,22 @@ sections:
     - img: website-homepage-mock.jpg
       alt: 'Alex website homepage on a laptop: Interview everyone. Hire the best.'
       aspect: 2400/1924
+  # thread animation (12d), plays by itself, closes the first section (Max 2026-12-24). Pace is built into the files
+  - layout: full
+    items:
+    - embed: anim-thread.html
+      poster: anim-thread-poster.jpg
+      alt: 'Animation: a tangled line of hiring tasks runs from open role to new hire, then straightens as Alex handles it all'
+      aspect: 1200/750
+      w: 1200
+      h: 750
+      bg: '#082900'
+      embed_phone: anim-thread-mobile.html
+      poster_phone: anim-thread-mobile-poster.jpg
+      w_phone: 390
+      h_phone: 580
+      aspect_phone: 390/580
+      bg_phone: '#082900'
 - heading: Product in Motion
   subhead: The key product concepts and value propositions, brought to life.
   blocks:
