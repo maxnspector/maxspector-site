@@ -9,19 +9,10 @@ html,body{margin:0;background:#082900;overflow:hidden;}
 </style></head><body><div class="stage"><div class="fit"></div></div>
 <template id="art"><div style="position:relative;width:1200px;height:675px;overflow:hidden;background:#082900;">
             <div style="position:absolute;left:{{ jf.bx }}px;top:{{ jf.by }}px;width:{{ jf.bw }}px;height:{{ jf.bh }}px;border-radius:{{ jf.cbr }}px;overflow:hidden;background:{{ jf.bbg }};">
-              <svg width="{{ jf.bw }}" height="{{ jf.bh }}" style="position:absolute;left:0;top:0;"><rect x="0" y="0" width="{{ jf.lrw }}" height="{{ jf.bh }}" rx="{{ jf.lrr }}" ry="{{ jf.lrr }}" fill="#EEF2E1"></rect><polygon points="{{ jf.gp }}" fill="#009B58"></polygon></svg>
+              <div style="position:absolute;left:0;top:0;width:{{ jf.lrw }}px;height:{{ jf.bh }}px;border-radius:{{ jf.lrr }}px;background:#EEF2E1;"></div>
             </div>
-            <svg width="{{ jf.bw }}" height="{{ jf.bh }}" style="position:absolute;left:{{ jf.bx }}px;top:{{ jf.by }}px;overflow:visible;opacity:{{ jf.dsh }};pointer-events:none;">
-              <mask id="jf-bd" maskUnits="userSpaceOnUse" x="-20" y="-20" width="1400" height="900"><path d="{{ jf.ot }}" fill="none" stroke="#FFFFFF" stroke-width="4" pathLength="1" stroke-dasharray="{{ jf.dd }}"></path><path d="{{ jf.ob }}" fill="none" stroke="#FFFFFF" stroke-width="4" pathLength="1" stroke-dasharray="{{ jf.dd }}"></path></mask>
-              <g mask="url(#jf-bd)"><path d="{{ jf.ot }}" fill="none" stroke="#B7C7A7" stroke-width="1" stroke-dasharray="4 4"></path><path d="{{ jf.ob }}" fill="none" stroke="#B7C7A7" stroke-width="1" stroke-dasharray="4 4"></path></g>
-            </svg>
-            <svg width="1200" height="675" style="position:absolute;left:0;top:0;pointer-events:none;opacity:{{ jf.po }};">
-              <mask id="jf-dr" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="675"><path d="{{ jf.d }}" fill="none" stroke="#FFFFFF" stroke-width="8" pathLength="1" stroke-dasharray="{{ jf.dra }}"></path></mask>
-              <mask id="jf-L" maskUnits="userSpaceOnUse" x="-3000" y="0" width="7000" height="675"><polygon points="{{ jf.mL }}" fill="#FFFFFF"></polygon></mask>
-              <mask id="jf-R" maskUnits="userSpaceOnUse" x="-3000" y="0" width="7000" height="675"><polygon points="{{ jf.mR }}" fill="#FFFFFF"></polygon></mask>
-              <mask id="jf-gr" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="675"><path d="{{ jf.d }}" fill="none" stroke="#FFFFFF" stroke-width="8" pathLength="1" stroke-dasharray="{{ jf.gda }}"></path></mask>
-              <g mask="url(#jf-dr)"><path d="{{ jf.d }}" fill="none" stroke="#B7C7A7" stroke-width="1.25" stroke-dasharray="4 4" mask="url(#jf-R)"></path><path d="{{ jf.d }}" fill="none" stroke="#009B58" stroke-width="1.25" stroke-dasharray="4 4" mask="url(#jf-L)"></path><path d="{{ jf.d }}" fill="none" stroke="#009B58" stroke-width="1.25" stroke-dasharray="4 4" mask="url(#jf-gr)"></path></g>
-            <circle cx="{{ jf.e1x }}" cy="337" r="3.5" fill="{{ jf.e1c }}" opacity="{{ jf.e1o }}"></circle><circle cx="{{ jf.e2x }}" cy="337" r="3.5" fill="{{ jf.e2c }}" opacity="{{ jf.e2o }}"></circle></svg>
+            
+            <canvas class="line" style="position:absolute;left:0;top:0;width:1200px;height:675px;pointer-events:none;"></canvas>
             <div style="position:absolute;left:{{ jf.clx }}px;top:337px;width:{{ jf.clw }}px;height:1px;background:repeating-linear-gradient(90deg,#B7C7A7 0 4px,transparent 4px 8px);opacity:{{ jf.clo }};"></div>
             <div style="position:absolute;left:{{ jf.crx }}px;top:337px;width:{{ jf.crw }}px;height:1px;background:repeating-linear-gradient(90deg,#B7C7A7 0 4px,transparent 4px 8px);opacity:{{ jf.cro }};"></div>
             <sc-for list="{{ jf.notes }}" as="n" hint-placeholder-count="0">
@@ -41,12 +32,7 @@ html,body{margin:0;background:#082900;overflow:hidden;}
             <sc-for list="{{ jf.labs }}" as="lb" hint-placeholder-count="0">
               <div style="position:absolute;left:{{ lb.x }}px;top:{{ lb.y }}px;transform:translate(-50%,-50%) scale({{ lb.sc }});opacity:{{ lb.o }};filter:blur({{ lb.b }}px);padding:4px 12px;border-radius:6px;font-size:16px;line-height:20px;font-weight:500;color:{{ lb.c }};white-space:nowrap;">{{ lb.name }}</div>
             </sc-for>
-            <svg width="176" height="42.47" viewBox="0 0 1200 289.6" style="position:absolute;left:575.4px;top:315.8px;overflow:visible;pointer-events:none;">
-              <mask id="jf-m1" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ jf.m1 }}" fill="#FFFFFF"></polygon></mask>
-              <mask id="jf-m2" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ jf.m2 }}" fill="#FFFFFF"></polygon></mask>
-              <mask id="jf-m3" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ jf.m3 }}" fill="#FFFFFF"></polygon></mask><mask id="jf-m4" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ jf.m4 }}" fill="#FFFFFF"></polygon></mask><mask id="jf-m5" maskUnits="userSpaceOnUse" x="-3000" y="-400" width="8000" height="1100"><polygon points="{{ jf.m5 }}" fill="#FFFFFF"></polygon></mask>
-              <g mask="url(#jf-m1)"><path fill="#B7C7A7" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#6B7F66" mask="url(#jf-m2)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#082900" mask="url(#jf-m3)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#6B7F66" mask="url(#jf-m4)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path><path fill="#B7C7A7" mask="url(#jf-m5)" d="M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z"></path></g>
-            </svg>
+            <canvas class="mark" style="position:absolute;left:0;top:0;width:1200px;height:675px;pointer-events:none;"></canvas>
             <div style="position:absolute;left:0;right:0;top:255px;text-align:center;font-size:20px;line-height:28px;color:#082900;opacity:{{ jf.t1o }};filter:blur({{ jf.t1b }}px);pointer-events:none;">Alex handles it all</div>
             <div style="position:absolute;left:0;right:0;top:{{ jf.ty }}px;margin-top:-10px;text-align:center;font-size:20px;line-height:28px;color:#082900;opacity:{{ jf.t2o }};filter:blur({{ jf.t2b }}px);pointer-events:none;">at agentic speed and scale</div>
             <div style="position:absolute;left:{{ jf.l1x }}px;top:325px;opacity:{{ jf.l1o }};filter:blur({{ jf.l1b }}px);font-size:20px;line-height:24px;color:#EEF2E1;white-space:nowrap;">{{ jf.l1s }}</div>
@@ -482,17 +468,53 @@ function bind(node,out){
 }
 // The art sits in a <template> and gets its first values there, so the browser never reads a blank {{ }}.
 const art=document.getElementById('art').content;[...art.childNodes].forEach(c=>bind(c,parts));
+// --- the line and the Alex mark, redrawn from nothing on every frame
+const lineC=art.querySelector('canvas.line'),markC=art.querySelector('canvas.mark'),MARKP=new Path2D('M38.76,198.85L0,285.07h94.53c33.77,0,61.15-27.38,61.15-61.15h0c0-33.77-27.38-61.15-61.15-61.15h0c-24.07,0-45.9,14.12-55.77,36.08ZM167.7,0h0c-44.36,0-73.96,45.76-55.78,86.22l73.17,162.77c9.87,21.96,31.7,36.08,55.78,36.08h94.54L223.48,36.08C213.61,14.12,191.78,0,167.7,0Z');
+const VW=PHONE?390:1200,VH=PHONE?580:675;let K=0;
+function sizeUp(){let k=devicePixelRatio||1;try{const e=frameElement;if(e)k*=e.getBoundingClientRect().width/innerWidth;}catch(e){}
+  k=Math.min(4,Math.max(1,k));if(Math.abs(k-K)<.001)return;K=k;for(const c of [lineC,markC]){c.width=Math.round(VW*k);c.height=Math.round(VH*k);}}
+const pts=d=>d.slice(1).split('L').map(q=>q.trim().split(/\s+/).map(Number));
+const nums=q=>q.split(/\s+/).map(q=>q.split(',').map(Number));
+function drawLine(j){
+  const c=lineC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,lineC.width,lineC.height);
+  const po=+j.po;if(po<=0)return;lineC.style.opacity=po;
+  c.setTransform(K,0,0,K,0,0);
+  const [LWID,DASH]=PHONE?[2.9,9.2]:[1.25,4];
+  if(PHONE){const m=j.tr.match(/[\d.]+/g).map(Number);c.translate(+j.gx+600,+j.gy+337);c.scale(m[0],m[1]);c.translate(-600,-337);}
+  const P=pts(j.d),S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+  const T=S[S.length-1],cur=Math.min(1,parseFloat(j.dra))*T,XC=nums(j.mL)[1][0],g=j.gda.split(' ').map(Number);
+  // the stretch of line between lengths a and b, dashes kept in step with the start of the line
+  const run=(a,b,col)=>{if(b-a<.01)return;c.beginPath();let first=true;
+    for(let i=1;i<P.length;i++){if(S[i]<=a)continue;const l=S[i]-S[i-1]||1,at=s=>{const u=(s-S[i-1])/l;return [L(P[i-1][0],P[i][0],u),L(P[i-1][1],P[i][1],u)];};
+      if(first){c.moveTo(...at(Math.max(a,S[i-1])));first=false;}
+      if(S[i]>=b){c.lineTo(...at(b));break;}c.lineTo(P[i][0],P[i][1]);}
+    c.lineWidth=LWID;c.strokeStyle=col;c.setLineDash([DASH,DASH]);c.lineDashOffset=a%(2*DASH);c.stroke();};
+  const side=(x,w,fn)=>{c.save();c.beginPath();c.rect(x,-2000,w,5000);c.clip();fn();c.restore();};
+  side(XC,9000,()=>run(0,cur,SG));                      // right of the sweep: gray
+  side(XC-9000,9000,()=>run(0,cur,AG));                 // left of it: green
+  if(g.length>2)run(g[1]*T,Math.min(cur,(g[1]+g[2])*T),AG);  // since the last stage dot: green
+  if(!PHONE)for(const [x,col,o] of [[j.e1x,j.e1c,j.e1o],[j.e2x,j.e2c,j.e2o]])if(o>0){c.globalAlpha=o;c.fillStyle=col;c.beginPath();c.arc(x,337,3.5,0,7);c.fill();c.globalAlpha=1;}
+}
+function drawMark(j){
+  const c=markC.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,markC.width,markC.height);
+  const k=176/1200,poly=q=>{const a=nums(q);c.beginPath();a.forEach((v,i)=>i?c.lineTo(v[0],v[1]):c.moveTo(v[0],v[1]));c.closePath();c.clip();};
+  c.setTransform(K,0,0,K,0,0);c.translate(PHONE?+j.lgx:575.4,PHONE?+j.lgy:315.8);c.scale(k,k);
+  c.save();poly(j.m1);c.fillStyle='#B7C7A7';c.fill(MARKP);
+  c.save();poly(j.m2);c.fillStyle='#6B7F66';c.fill(MARKP);c.restore();
+  c.save();poly(j.m3);c.fillStyle='#082900';c.fill(MARKP);c.restore();c.restore();
+}
+try{if(parent!==window)parent.addEventListener('resize',()=>{sizeUp();draw();},{passive:true});}catch(e){}
 let t=0,last=0,raf=0,on=false,ready=false;
 function draw(){
-  BOXK=io((t-TCUT-BOX[0])/(BOX[1]-BOX[0]));const p=clockP(t),s=PHONE?{mc:calc.JM2(p,false)}:{jf:calc.J(p,true)};parts.forEach(f=>f(s));
+  BOXK=io((t-TCUT-BOX[0])/(BOX[1]-BOX[0]));const p=clockP(t),s=PHONE?{mc:calc.JM2(p,false)}:{jf:calc.J(p,true)};parts.forEach(f=>f(s));const j=s.jf||s.mc;drawLine(j);drawMark(j);
   const out=(t-LEN-HOLD)/FADE;fit.style.opacity=out<=0?1:Math.max(0,1-out);
 }
-draw();fit.append(art);
+sizeUp();draw();fit.append(art);
 function tick(now){raf=0;if(!on)return;
   if(last)t+=Math.min(.1,(now-last)/1000)*speed;last=now;
   if(t>=LEN+HOLD+FADE+GAP)t=0;
   draw();raf=requestAnimationFrame(tick);}
-function run(v){on=v&&ready;last=0;if(on&&!raf)raf=requestAnimationFrame(tick);}
+function run(v){on=v&&ready;last=0;if(on)sizeUp();if(on&&!raf)raf=requestAnimationFrame(tick);}
 let seen=false,wanted=false;
 new IntersectionObserver(es=>{const r=es[es.length-1].intersectionRatio;
   if(!seen&&r>=.5)seen=true;          // first start: wait until half of it is showing
